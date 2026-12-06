@@ -1,5 +1,11 @@
 # Student Hub for UPNG (unofficial)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+![Platform: Android](https://img.shields.io/badge/Platform-Android-3DDC84.svg)
+![Language: Kotlin](https://img.shields.io/badge/Language-Kotlin-7F52FF.svg)
+
+**Offline-first Android app for UPNG students with guides, FAQs and official links — Kotlin, Jetpack Compose, Room FTS4.**
+
 An offline-first Android app that helps University of Papua New Guinea students find information and official links fast: how to register, pay fees, activate student email, find the right Moodle site, and more.
 
 > **Unofficial.** This app is not made or endorsed by UPNG and does not use the UPNG crest. It links to UPNG's official systems and tells students to follow official notices.
@@ -91,3 +97,11 @@ These links also work inside guide and notice Markdown, so notices can point to 
 ```bash
 adb shell am start -a android.intent.action.VIEW -d "upnghub://notice/welcome-notices" app.upnghub.debug
 ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+## Author
+
+**Neo Malesa** — [n30dyn4m1c](https://github.com/n30dyn4m1c)
