@@ -20,7 +20,10 @@ val contentBaseUrl: String = providers.gradleProperty("upng.contentBaseUrl").orN
 
 android {
     namespace = "app.upnghub"
-    compileSdk = 37
+    compileSdk {
+        // Compose 1.13 requires compileSdk 37.1 or later.
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "app.upnghub"
