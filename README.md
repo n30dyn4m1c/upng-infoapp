@@ -6,6 +6,8 @@ An offline-first Android app that helps University of Papua New Guinea students 
 
 This repository follows the [technical plan](https://claude.ai/artifact/4sCmz6MzSLahghRKZiovWH). It currently implements **phase 1 (read-only hub)**.
 
+A proposal for an **official**, multi-platform UPNG student app that builds on this one is in [docs/official-app-redesign-proposal.md](docs/official-app-redesign-proposal.md).
+
 ## What's in phase 1
 
 | Feature | Where |
