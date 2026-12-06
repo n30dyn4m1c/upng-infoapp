@@ -1,0 +1,11 @@
+<resources>
+    <string name="ui_open_guide">Open guide</string>
+    <string name="ui_open_link">Open in browser</string>
+    <string name="ui_opens_in_browser">Opens in your browser</string>
+    <string name="ui_login_help">How to log in</string>
+    <string name="ui_expanded">Expanded</string>
+    <string name="ui_collapsed">Collapsed</string>
+    <string name="ui_back">Back</string>
+    <string name="ui_offline_seed">Showing the information built into the app.</string>
+    <string name="ui_content_updated">Content updated %1$s</string>
+</resources>

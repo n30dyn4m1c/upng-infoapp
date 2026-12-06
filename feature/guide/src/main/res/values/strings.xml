@@ -1,0 +1,9 @@
+<resources>
+    <string name="guide_share">Share guide</string>
+    <string name="guide_last_checked">Last checked %1$s</string>
+    <string name="guide_source">Source: %1$s</string>
+    <string name="guide_related">Related guides</string>
+    <string name="guide_disclaimer">Student Hub is unofficial. If anything here differs from an official UPNG notice, follow the notice.</string>
+    <string name="guide_not_found_title">Guide not found</string>
+    <string name="guide_not_found_message">It may have been removed or renamed in a content update.</string>
+</resources>
