@@ -1,0 +1,9 @@
+<resources>
+    <string name="surveys_title">Surveys</string>
+    <string name="surveys_open">Open now</string>
+    <string name="surveys_closed">Recently closed</string>
+    <string name="surveys_closes">Closes %1$s</string>
+    <string name="surveys_closed_on">Closed %1$s</string>
+    <string name="surveys_empty_title">No surveys right now</string>
+    <string name="surveys_empty_message">When a student survey opens, it will appear here and on the Home screen.</string>
+</resources>

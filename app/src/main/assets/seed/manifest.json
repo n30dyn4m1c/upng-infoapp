@@ -1,0 +1,32 @@
+{
+ "schemaVersion": 1,
+ "builtAt": "2026-12-06T02:05:27Z",
+ "minAppVersion": 1,
+ "collections": {
+  "topics": {
+   "file": "topics.1011913b143a.json",
+   "hash": "1011913b143a",
+   "count": 10
+  },
+  "guides": {
+   "file": "guides.ee168ef87625.json",
+   "hash": "ee168ef87625",
+   "count": 9
+  },
+  "faqs": {
+   "file": "faqs.e14747670969.json",
+   "hash": "e14747670969",
+   "count": 17
+  },
+  "links": {
+   "file": "links.43d3cebdc108.json",
+   "hash": "43d3cebdc108",
+   "count": 12
+  },
+  "surveys": {
+   "file": "surveys.4f53cda18c2b.json",
+   "hash": "4f53cda18c2b",
+   "count": 0
+  }
+ }
+}

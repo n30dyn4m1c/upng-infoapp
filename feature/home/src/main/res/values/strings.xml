@@ -1,0 +1,11 @@
+<resources>
+    <string name="home_title">Student Hub</string>
+    <string name="home_search_hint">Search guides, FAQs and links</string>
+    <string name="home_systems">UPNG systems</string>
+    <string name="home_all_systems">See all systems in Explore</string>
+    <string name="home_popular_guides">Popular guides</string>
+    <string name="home_status_seed">Built-in information from %1$s. Pull down to check for updates.</string>
+    <string name="home_status_updated">Information updated %1$s</string>
+    <string name="home_surveys_open">%1$d survey(s) open</string>
+    <string name="home_surveys_cta">Have your say</string>
+</resources>

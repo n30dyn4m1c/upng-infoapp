@@ -1,0 +1,72 @@
+[
+ {
+  "icon": "start",
+  "order": 1,
+  "slug": "getting-started",
+  "summary": "First steps, orientation and where to find official news",
+  "title": "Getting started"
+ },
+ {
+  "icon": "registration",
+  "order": 2,
+  "slug": "registration",
+  "summary": "Paying fees, registering for courses and getting help",
+  "title": "Registration and enrolment"
+ },
+ {
+  "icon": "fees",
+  "order": 3,
+  "slug": "fees",
+  "summary": "Compulsory fees, payment options and sponsors",
+  "title": "Fees and finance"
+ },
+ {
+  "icon": "academic",
+  "order": 4,
+  "slug": "academic",
+  "summary": "Moodle, online learning, timetables and exams",
+  "title": "Academic information"
+ },
+ {
+  "icon": "library",
+  "order": 5,
+  "slug": "library",
+  "summary": "Borrowing, opening hours and online resources",
+  "title": "Library"
+ },
+ {
+  "icon": "ict",
+  "order": 6,
+  "slug": "ict",
+  "summary": "Student email, the student portal and staying safe online",
+  "title": "ICT and accounts"
+ },
+ {
+  "icon": "services",
+  "order": 7,
+  "slug": "student-services",
+  "summary": "Health, counselling, careers and support",
+  "title": "Student services"
+ },
+ {
+  "icon": "accommodation",
+  "order": 8,
+  "slug": "accommodation",
+  "summary": "Halls of residence and living on campus",
+  "title": "Accommodation"
+ },
+ {
+  "icon": "campus",
+  "order": 9,
+  "slug": "campus-life",
+  "summary": "Clubs, events and keeping safe",
+  "title": "Campus life and safety"
+ },
+ {
+  "icon": "contacts",
+  "order": 10,
+  "slug": "campuses-contacts",
+  "summary": "Waigani, Taurama, Open College and key phone numbers",
+  "title": "Campuses and contacts"
+ }
+]
