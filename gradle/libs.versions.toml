@@ -1,7 +1,8 @@
 [versions]
 # Checked against official release notes on 6 Dec 2026.
 agp = "9.5.3"
-kotlin = "2.5.0"
+# Hilt 2.61 reads Kotlin metadata up to 2.4, so stay on Kotlin 2.4.x until Dagger supports 2.5.
+kotlin = "2.4.21"
 ksp = "2.3.15"
 hilt = "2.61"
 androidxHilt = "1.4.0"
