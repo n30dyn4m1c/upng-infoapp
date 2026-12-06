@@ -10,6 +10,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -49,6 +52,20 @@ jobs:
           name: student-hub-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      - name: Publish preview APK as a pre-release
+        # Rolling "preview" pre-release so testers can grab the latest debug APK from a phone.
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/*.apk student-hub-preview.apk
+          gh release delete preview --cleanup-tag --yes || true
+          gh release create preview student-hub-preview.apk \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Student Hub preview (debug build)" \
+            --notes "Debug build of ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}, built $(date -u +'%Y-%m-%d %H:%M UTC'). Unofficial test build: install on Android by allowing installs from your browser or file manager."
 
       - name: Upload reports
         if: always()
