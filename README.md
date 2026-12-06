@@ -38,6 +38,8 @@ See [docs/notices-and-push.md](docs/notices-and-push.md).
 
 Not yet: "Was this helpful?" and "Report an error" (also listed under phase 2 in the plan), the `upng-hub-content` repository and its publish workflow, native surveys and Google sign-in (phase 3), bookmarks (phase 4). Baseline Profiles are also still to do.
 
+Project docs: [CLAUDE.md](CLAUDE.md) and [docs/](docs/) (status, decisions, architecture, reference, condensed plan).
+
 ## Build
 
 Requirements: JDK 17+, Android SDK with platform 37 (Android Studio will install it).
@@ -49,7 +51,7 @@ Requirements: JDK 17+, Android SDK with platform 37 (Android Studio will install
 
 The build works **without Firebase**. When `app/google-services.json` is missing, the Google Services and Crashlytics plugins are skipped, Crashlytics stays inactive, and push alerts are off (notices still work). See [docs/firebase-setup.md](docs/firebase-setup.md).
 
-GitHub Actions builds debug and release APKs, runs unit tests and lint on every push, and uploads the debug APK as a build artifact you can install on a phone.
+GitHub Actions builds debug and release APKs, runs unit tests and lint on every push, and uploads the debug APK as a build artifact. Each build of `main` also refreshes the `preview` pre-release on the Releases page, so testers can download `student-hub-preview.apk` straight to a phone.
 
 ### Content server (optional)
 
