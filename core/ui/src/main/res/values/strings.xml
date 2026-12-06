@@ -8,4 +8,16 @@
     <string name="ui_back">Back</string>
     <string name="ui_offline_seed">Showing the information built into the app.</string>
     <string name="ui_content_updated">Content updated %1$s</string>
+    <string name="ui_open_notice">Open notice</string>
+    <string name="ui_notice_unread">Unread</string>
+    <string name="ui_notice_urgent">Urgent</string>
+    <string name="ui_notice_pinned">Pinned</string>
+    <string name="ui_notice_category_general">General</string>
+    <string name="ui_notice_category_academic">Academic</string>
+    <string name="ui_notice_category_registration">Registration</string>
+    <string name="ui_notice_category_fees">Fees</string>
+    <string name="ui_notice_category_exams">Exams</string>
+    <string name="ui_notice_category_events">Events</string>
+    <string name="ui_notice_category_campus">Campus</string>
+    <string name="ui_notice_category_app">About this app</string>
 </resources>

@@ -84,7 +84,7 @@ class ContentRepository @Inject internal constructor(
         val fts = toFtsQuery(query) ?: return emptyList()
         return dao.search(fts, SearchResult.SNIPPET_MARK_START, SearchResult.SNIPPET_MARK_END)
             .mapNotNull { it.toModel() }
-            // Topics first, then guides, FAQs and links, like the grouped results screen.
+            // Topics first, then guides, FAQs, links and notices, like the grouped results screen.
             .sortedBy { RESULT_ORDER.indexOf(it.type) }
     }
 
@@ -120,4 +120,5 @@ private val RESULT_ORDER = listOf(
     SearchResultType.GUIDE,
     SearchResultType.FAQ,
     SearchResultType.LINK,
+    SearchResultType.NOTICE,
 )

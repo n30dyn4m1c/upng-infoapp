@@ -8,17 +8,24 @@ manifest.json plus one JSON array per collection. Run it after editing seed-cont
 
 Guides are Markdown files with a small YAML-style front matter block (key: value,
 lists as [a, b]). Other collections are plain JSON arrays.
+
+Notices are validated here and by the publish pipeline (scripts/push_notices.py reads the
+same fields). The bundle keeps only notices published in the last NOTICE_MAX_AGE_DAYS days.
 """
 import hashlib
 import json
 import pathlib
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "seed-content"
 OUT = ROOT / "app" / "src" / "main" / "assets" / "seed"
 SCHEMA_VERSION = 1
+COLLECTIONS = ("topics", "guides", "faqs", "links", "surveys", "notices")
+NOTICE_CATEGORIES = {"general", "academic", "registration", "fees", "exams", "events", "campus", "app"}
+PUSH_TOPICS = {"all", "campus-waigani", "campus-taurama", "first-year", "postgraduate"}
+NOTICE_MAX_AGE_DAYS = 180
 
 
 def parse_front_matter(path: pathlib.Path) -> dict:
@@ -42,7 +49,7 @@ def parse_front_matter(path: pathlib.Path) -> dict:
 
 def load() -> dict:
     collections = {name: json.loads((SRC / f"{name}.json").read_text(encoding="utf-8"))
-                   for name in ("topics", "faqs", "links", "surveys")}
+                   for name in ("topics", "faqs", "links", "surveys", "notices")}
     collections["guides"] = [parse_front_matter(p) for p in sorted((SRC / "guides").glob("*.md"))]
     return collections
 
@@ -51,7 +58,8 @@ def validate(c: dict) -> None:
     errors = []
     topics = {t["slug"] for t in c["topics"]}
     guides = {g["slug"] for g in c["guides"]}
-    for name, key in (("topics", "slug"), ("guides", "slug"), ("faqs", "id"), ("links", "id"), ("surveys", "id")):
+    for name, key in (("topics", "slug"), ("guides", "slug"), ("faqs", "id"), ("links", "id"), ("surveys", "id"),
+                      ("notices", "id")):
         ids = [i[key] for i in c[name]]
         dupes = {i for i in ids if ids.count(i) > 1}
         if dupes:
@@ -75,18 +83,65 @@ def validate(c: dict) -> None:
             errors.append(f"link {link['id']}: unknown loginGuide {link['loginGuide']}")
         if not link["url"].startswith("https://"):
             errors.append(f"link {link['id']}: url must be https")
+    errors += validate_notices(c["notices"], guides)
     if errors:
         sys.exit("Seed content is invalid:\n  " + "\n  ".join(errors))
+
+
+def parse_instant(value: str):
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except (AttributeError, ValueError):
+        return None
+
+
+def validate_notices(notices: list, guides: set) -> list:
+    """Checks notice fields. Shared with scripts/push_notices.py."""
+    errors = []
+    for n in notices:
+        nid = n.get("id", "?")
+        for field in ("id", "title", "body", "publishedAt"):
+            if not n.get(field):
+                errors.append(f"notice {nid}: missing {field}")
+        published = parse_instant(n.get("publishedAt", ""))
+        if n.get("publishedAt") and (published is None or published.tzinfo is None):
+            errors.append(f"notice {nid}: publishedAt must be an ISO-8601 instant such as 2027-01-15T00:00:00Z")
+        if n.get("expiresAt"):
+            expires = parse_instant(n["expiresAt"])
+            if expires is None or expires.tzinfo is None:
+                errors.append(f"notice {nid}: expiresAt must be an ISO-8601 instant")
+            elif published and expires <= published:
+                errors.append(f"notice {nid}: expiresAt is before publishedAt")
+        if n.get("category", "general") not in NOTICE_CATEGORIES:
+            errors.append(f"notice {nid}: unknown category {n.get('category')} (use one of {sorted(NOTICE_CATEGORIES)})")
+        if n.get("pushTopic", "all") not in PUSH_TOPICS:
+            errors.append(f"notice {nid}: unknown pushTopic {n.get('pushTopic')} (use one of {sorted(PUSH_TOPICS)})")
+        if n.get("sourceUrl") and not n["sourceUrl"].startswith("https://"):
+            errors.append(f"notice {nid}: sourceUrl must be https")
+        for link in n.get("links", []):
+            url = link.get("url", "")
+            if not link.get("title") or not (url.startswith("https://") or url.startswith("upnghub://")):
+                errors.append(f"notice {nid}: each link needs a title and an https:// or upnghub:// url")
+            if url.startswith("upnghub://guide/") and url.removeprefix("upnghub://guide/") not in guides:
+                errors.append(f"notice {nid}: link to unknown guide {url}")
+    return errors
+
+
+def recent_notices(notices: list, now: datetime) -> list:
+    cutoff = now - timedelta(days=NOTICE_MAX_AGE_DAYS)
+    return [n for n in notices if parse_instant(n["publishedAt"]) >= cutoff]
 
 
 def main() -> None:
     c = load()
     validate(c)
+    # Like the hosted bundle, carry only recent notices (the plan's 180-day window).
+    c["notices"] = recent_notices(c["notices"], datetime.now(timezone.utc))
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.json"):
         old.unlink()
     refs = {}
-    for name in ("topics", "guides", "faqs", "links", "surveys"):
+    for name in COLLECTIONS:
         data = json.dumps(c[name], ensure_ascii=False, indent=1, sort_keys=True).encode("utf-8")
         digest = hashlib.sha256(data).hexdigest()[:12]
         file = f"{name}.{digest}.json"

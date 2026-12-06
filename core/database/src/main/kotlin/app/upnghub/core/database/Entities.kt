@@ -60,6 +60,38 @@ data class SurveyEntity(
     val requiresSignIn: Boolean,
 )
 
+@Entity(tableName = "notices")
+data class NoticeEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    val bodyMarkdown: String,
+    val category: String,
+    val publishedAtEpochMs: Long,
+    val expiresAtEpochMs: Long?,
+    val pinned: Boolean,
+    val urgent: Boolean,
+    val source: String,
+    val sourceUrl: String?,
+    /** Attachments as a JSON array of {"title", "url"} objects. */
+    val linksJson: String,
+)
+
+/**
+ * Notices the student has opened. This is user data, not content: content syncs never clear it.
+ * Rows for notices that no longer exist are pruned after each sync.
+ */
+@Entity(tableName = "notice_reads")
+data class NoticeReadEntity(
+    @PrimaryKey val noticeId: String,
+    val readAtEpochMs: Long,
+)
+
+/** A notice row joined with its read state. */
+data class NoticeWithReadState(
+    @androidx.room.Embedded val notice: NoticeEntity,
+    val isRead: Boolean,
+)
+
 /** The content hash of each collection currently stored, as listed in the bundle manifest. */
 @Entity(tableName = "collection_state")
 data class CollectionStateEntity(

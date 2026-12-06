@@ -26,7 +26,8 @@ object Collections {
     const val FAQS = "faqs"
     const val LINKS = "links"
     const val SURVEYS = "surveys"
-    val ALL = listOf(TOPICS, GUIDES, FAQS, LINKS, SURVEYS)
+    const val NOTICES = "notices"
+    val ALL = listOf(TOPICS, GUIDES, FAQS, LINKS, SURVEYS, NOTICES)
 }
 
 const val SUPPORTED_SCHEMA_VERSION = 1
@@ -102,4 +103,35 @@ data class SurveyDto(
     val type: String = "external",
     val url: String? = null,
     val requiresSignIn: Boolean = false,
+)
+
+/**
+ * A dated announcement. The publish pipeline also reads `push` (send an FCM message when the
+ * notice is first published) and `pushTopic` (default "all"); the app ignores those fields.
+ */
+@Serializable
+data class NoticeDto(
+    val id: String,
+    val title: String,
+    val body: String,
+    /** One of the categories listed in docs/content.md; unknown values show as "General". */
+    val category: String = "general",
+    /** ISO-8601 instant. */
+    val publishedAt: String,
+    /** ISO-8601 instant after which the app hides the notice. */
+    val expiresAt: String? = null,
+    val pinned: Boolean = false,
+    val urgent: Boolean = false,
+    /** Who issued the original notice, for example "UPNG Registrar". */
+    val source: String = "",
+    /** Where students can read the original, official notice. */
+    val sourceUrl: String? = null,
+    /** Attachments and related pages, shown as buttons under the notice. */
+    val links: List<NoticeLinkDto> = emptyList(),
+)
+
+@Serializable
+data class NoticeLinkDto(
+    val title: String,
+    val url: String,
 )

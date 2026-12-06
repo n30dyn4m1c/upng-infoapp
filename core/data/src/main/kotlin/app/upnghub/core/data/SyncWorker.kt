@@ -5,7 +5,9 @@ import androidx.hilt.work.HiltWorker
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
@@ -29,7 +31,7 @@ class SyncWorker @AssistedInject constructor(
     }
 }
 
-/** Schedules the 12-hourly background sync. With data saver on, it waits for Wi-Fi. */
+/** Schedules background syncs. With data saver on, they wait for Wi-Fi. */
 @Singleton
 class SyncScheduler @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -54,7 +56,26 @@ class SyncScheduler @Inject constructor(
         workManager.enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, request)
     }
 
+    /**
+     * Syncs as soon as there is a connection, for example after a push about a new notice.
+     * Not expedited: on Android 11 and older that would need a foreground service, and a
+     * normal one-off job usually runs within seconds anyway.
+     */
+    suspend fun syncSoon() {
+        if (!config.syncEnabled) return
+        val dataSaver = preferences.dataSaver.first()
+        val request = OneTimeWorkRequestBuilder<SyncWorker>()
+            .setConstraints(
+                Constraints.Builder()
+                    .setRequiredNetworkType(if (dataSaver) NetworkType.UNMETERED else NetworkType.CONNECTED)
+                    .build(),
+            )
+            .build()
+        WorkManager.getInstance(context).enqueueUniqueWork(ONE_OFF_WORK_NAME, ExistingWorkPolicy.REPLACE, request)
+    }
+
     private companion object {
         const val WORK_NAME = "content-sync"
+        const val ONE_OFF_WORK_NAME = "content-sync-now"
     }
 }

@@ -46,6 +46,7 @@ import app.upnghub.core.model.ContentSource
 import app.upnghub.core.model.ContentStatus
 import app.upnghub.core.model.Link
 import app.upnghub.core.ui.GuideRow
+import app.upnghub.core.ui.NoticeRow
 import app.upnghub.core.ui.formattedDate
 import app.upnghub.core.ui.openExternalUrl
 
@@ -55,10 +56,21 @@ fun HomeScreen(
     onOpenGuide: (String) -> Unit,
     onOpenSystems: () -> Unit,
     onOpenSurveys: () -> Unit,
+    onOpenNotice: (String) -> Unit,
+    onOpenNotices: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    HomeContent(state, onOpenSearch, onOpenGuide, onOpenSystems, onOpenSurveys, viewModel::refresh)
+    HomeContent(
+        state = state,
+        onOpenSearch = onOpenSearch,
+        onOpenGuide = onOpenGuide,
+        onOpenSystems = onOpenSystems,
+        onOpenSurveys = onOpenSurveys,
+        onOpenNotice = onOpenNotice,
+        onOpenNotices = onOpenNotices,
+        onRefresh = viewModel::refresh,
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -69,6 +81,8 @@ private fun HomeContent(
     onOpenGuide: (String) -> Unit,
     onOpenSystems: () -> Unit,
     onOpenSurveys: () -> Unit,
+    onOpenNotice: (String) -> Unit,
+    onOpenNotices: () -> Unit,
     onRefresh: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -87,6 +101,18 @@ private fun HomeContent(
             ) {
                 fullWidth { SearchField(onOpenSearch) }
                 state.status?.let { status -> fullWidth { StatusLine(status) } }
+
+                if (state.notices.isNotEmpty()) {
+                    fullWidth { SectionHeader(stringResource(R.string.home_notices)) }
+                    state.notices.forEach { notice ->
+                        fullWidth { NoticeRow(notice, onClick = { onOpenNotice(notice.id) }) }
+                    }
+                    fullWidth {
+                        TextButton(onClick = onOpenNotices, modifier = Modifier.padding(horizontal = Spacing.s)) {
+                            Text(stringResource(R.string.home_all_notices))
+                        }
+                    }
+                }
 
                 if (state.openSurveys.isNotEmpty()) {
                     fullWidth { SurveyCard(count = state.openSurveys.size, onClick = onOpenSurveys) }

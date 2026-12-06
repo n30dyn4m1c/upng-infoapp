@@ -11,6 +11,7 @@ import app.upnghub.core.network.GuideDto
 import app.upnghub.core.network.LinkDto
 import app.upnghub.core.network.ManifestDto
 import app.upnghub.core.network.ManifestResult
+import app.upnghub.core.network.NoticeDto
 import app.upnghub.core.network.SurveyDto
 import app.upnghub.core.network.TopicDto
 import app.upnghub.core.network.changedCollections
@@ -157,6 +158,7 @@ class SyncManager @Inject internal constructor(
             faqs = load(Collections.FAQS, FaqDto.serializer()),
             links = load(Collections.LINKS, LinkDto.serializer()),
             surveys = load(Collections.SURVEYS, SurveyDto.serializer()),
+            notices = load(Collections.NOTICES, NoticeDto.serializer()),
             states = names.map { name ->
                 val ref = manifest.collections.getValue(name)
                 CollectionStateEntity(name, ref.hash, ref.count)

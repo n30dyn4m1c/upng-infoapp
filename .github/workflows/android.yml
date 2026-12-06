@@ -29,6 +29,10 @@ jobs:
           python3 scripts/build_seed.py
           # builtAt changes on every run, so compare everything except the manifest timestamp.
           git diff --exit-code -- app/src/main/assets/seed ':!app/src/main/assets/seed/manifest.json'
+          git status --porcelain -- app/src/main/assets/seed | (! grep '^??')
+
+      - name: Check the notice push script
+        run: python3 scripts/push_notices.py --notices seed-content/notices.json --dry-run
 
       - name: Unit tests
         run: ./gradlew testDebugUnitTest :core:network:test --stacktrace

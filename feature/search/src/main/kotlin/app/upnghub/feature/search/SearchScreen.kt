@@ -56,12 +56,13 @@ import app.upnghub.core.ui.MarkdownText
 import app.upnghub.core.ui.openExternalUrl
 import kotlinx.coroutines.launch
 
-/** Offline full-text search across topics, guides, FAQs and links. */
+/** Offline full-text search across topics, guides, FAQs, links and notices. */
 @Composable
 fun SearchScreen(
     onBack: () -> Unit,
     onOpenGuide: (String) -> Unit,
     onOpenTopic: (String) -> Unit,
+    onOpenNotice: (String) -> Unit,
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val query by viewModel.query.collectAsStateWithLifecycle()
@@ -134,6 +135,7 @@ fun SearchScreen(
                                 when (result.type) {
                                     SearchResultType.GUIDE -> onOpenGuide(result.refId)
                                     SearchResultType.TOPIC -> onOpenTopic(result.refId)
+                                    SearchResultType.NOTICE -> onOpenNotice(result.refId)
                                     SearchResultType.FAQ -> scope.launch { openFaq = viewModel.faq(result.refId) }
                                     SearchResultType.LINK -> scope.launch {
                                         viewModel.link(result.refId)?.let { context.openExternalUrl(it.url) }
@@ -153,6 +155,7 @@ private fun SearchResultType.label() = when (this) {
     SearchResultType.GUIDE -> R.string.search_group_guides
     SearchResultType.FAQ -> R.string.search_group_faqs
     SearchResultType.LINK -> R.string.search_group_links
+    SearchResultType.NOTICE -> R.string.search_group_notices
 }
 
 private fun SearchResultType.icon() = when (this) {
@@ -160,6 +163,7 @@ private fun SearchResultType.icon() = when (this) {
     SearchResultType.GUIDE -> HubIcons.Guide
     SearchResultType.FAQ -> HubIcons.Faq
     SearchResultType.LINK -> HubIcons.Link
+    SearchResultType.NOTICE -> HubIcons.Notice
 }
 
 /** Bolds the matched terms marked by the FTS snippet() function. */
