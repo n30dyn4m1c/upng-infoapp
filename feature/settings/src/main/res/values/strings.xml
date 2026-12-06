@@ -12,6 +12,8 @@
     <string name="more_last_checked">Checked %1$s. Tap to check now.</string>
     <string name="more_never_checked">Tap to check for updates</string>
     <string name="more_check_updates">Check for updates</string>
+    <string name="more_notifications">Notice alerts</string>
+    <string name="more_notifications_summary">Choose which notices send an alert</string>
     <string name="more_data_saver">Data saver</string>
     <string name="more_data_saver_summary">Only update in the background on Wi-Fi</string>
     <string name="more_about_section">About</string>
@@ -33,7 +35,8 @@ Version %1$s</string>
     <string name="privacy_markdown">**Short version: Student Hub doesn\'t collect personal information.**
 
 - You don\'t need an account to use the app.
-- The app downloads updated content (guides, questions and links) from its content server. Like any web request, this reveals your IP address to the hosting provider.
+- The app downloads updated content (guides, questions, links and notices) from its content server. Like any web request, this reveals your IP address to the hosting provider.
+- If you allow notice alerts, Firebase Cloud Messaging gives this install a random ID so alerts can reach it. Alerts are sent to groups ("topics", such as all students or one campus), never to you by name. Firebase knows which topics the ID follows; which notices you have read stays on your phone.
 - If crash reporting is enabled in this build, anonymous crash reports (device model, Android version and the error) are sent to Firebase Crashlytics to help fix bugs.
 - Links to UPNG systems open in your browser. What happens there is covered by UPNG\'s own privacy policy.
 

@@ -4,6 +4,8 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 13+: asked after the student reads their first notice, never on first launch. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- Custom Tabs: lets the app find a browser that supports them on Android 11+. -->
     <queries>
@@ -30,7 +32,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- upnghub://guide/{slug}, upnghub://topic/{slug}, upnghub://search -->
+            <!-- upnghub://notice/{id}, upnghub://guide/{slug}, upnghub://topic/{slug}, ... (see NavKeys.kt) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -38,6 +40,25 @@
                 <data android:scheme="upnghub" />
             </intent-filter>
         </activity>
+
+        <!-- Notice pushes (Firebase Cloud Messaging). Inactive without app/google-services.json. -->
+        <service
+            android:name=".push.HubMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <!-- Used when Android shows a console-sent push itself (app in the background). -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="general" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_stat_notice" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/notification_accent" />
 
         <!-- WorkManager is initialised on demand with Hilt's worker factory (see HubApplication). -->
         <provider

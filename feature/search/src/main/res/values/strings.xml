@@ -1,5 +1,5 @@
 <resources>
-    <string name="search_hint">Search guides, FAQs and links</string>
+    <string name="search_hint">Search guides, FAQs, links and notices</string>
     <string name="search_back">Back</string>
     <string name="search_clear">Clear search</string>
     <string name="search_no_results_title">No matches</string>
@@ -8,5 +8,6 @@
     <string name="search_group_guides">Guides</string>
     <string name="search_group_faqs">Questions</string>
     <string name="search_group_links">Links</string>
+    <string name="search_group_notices">Notices</string>
     <string name="search_close">Close</string>
 </resources>

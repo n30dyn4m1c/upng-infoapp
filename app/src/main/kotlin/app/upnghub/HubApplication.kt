@@ -3,8 +3,10 @@ package app.upnghub
 import android.app.Application
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
+import app.upnghub.core.data.NotificationSettingsRepository
 import app.upnghub.core.data.SyncManager
 import app.upnghub.core.data.SyncScheduler
+import app.upnghub.push.NoticeNotifier
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -17,6 +19,8 @@ class HubApplication : Application(), Configuration.Provider {
     @Inject lateinit var workerFactory: HiltWorkerFactory
     @Inject lateinit var syncManager: SyncManager
     @Inject lateinit var syncScheduler: SyncScheduler
+    @Inject lateinit var noticeNotifier: NoticeNotifier
+    @Inject lateinit var notificationSettings: NotificationSettingsRepository
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -25,6 +29,12 @@ class HubApplication : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        // Channels must exist before any push arrives, including console-sent ones.
+        noticeNotifier.createChannels()
+        appScope.launch {
+            // Catch up on topic changes that failed earlier (for example with no signal).
+            notificationSettings.applySubscriptions()
+        }
         appScope.launch {
             // First launch: import the bundled snapshot so the app is useful with no signal.
             syncManager.ensureSeeded()

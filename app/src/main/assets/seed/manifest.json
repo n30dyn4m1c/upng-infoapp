@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "builtAt": "2026-12-06T02:05:27Z",
+ "builtAt": "2026-12-06T03:43:57Z",
  "minAppVersion": 1,
  "collections": {
   "topics": {
@@ -27,6 +27,11 @@
    "file": "surveys.4f53cda18c2b.json",
    "hash": "4f53cda18c2b",
    "count": 0
+  },
+  "notices": {
+   "file": "notices.7c541bbdcc8d.json",
+   "hash": "7c541bbdcc8d",
+   "count": 1
   }
  }
 }

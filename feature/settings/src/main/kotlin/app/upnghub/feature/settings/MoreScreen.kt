@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DataSaverOn
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.Poll
 import androidx.compose.material.icons.outlined.Sync
@@ -48,6 +49,7 @@ fun MoreScreen(
     onOpenFaqs: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenPrivacy: () -> Unit,
+    onOpenNotificationSettings: () -> Unit,
     viewModel: MoreViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -103,6 +105,12 @@ fun MoreScreen(
                 } else {
                     Modifier
                 },
+            )
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.more_notifications)) },
+                supportingContent = { Text(stringResource(R.string.more_notifications_summary)) },
+                leadingContent = { Icon(Icons.Outlined.Notifications, contentDescription = null) },
+                modifier = Modifier.clickable(onClick = onOpenNotificationSettings),
             )
             ListItem(
                 headlineContent = { Text(stringResource(R.string.more_data_saver)) },

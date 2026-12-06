@@ -51,4 +51,5 @@ object HubIcons {
     val Guide: ImageVector get() = Icons.AutoMirrored.Outlined.Article
     val Faq: ImageVector get() = Icons.AutoMirrored.Outlined.HelpOutline
     val Link: ImageVector get() = Icons.Outlined.Link
+    val Notice: ImageVector get() = Icons.Outlined.Campaign
 }

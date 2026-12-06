@@ -6,9 +6,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.mutableStateOf
-import app.upnghub.core.designsystem.HubTheme
-import app.upnghub.navigation.parseDeepLink
 import androidx.navigation3.runtime.NavKey
+import app.upnghub.core.designsystem.HubTheme
+import app.upnghub.navigation.intentDeepLink
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        if (savedInstanceState == null) pendingDeepLink.value = parseDeepLink(intent?.data)
+        if (savedInstanceState == null) pendingDeepLink.value = intentDeepLink(intent)
         setContent {
             HubTheme {
                 HubApp(
@@ -32,6 +32,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        parseDeepLink(intent.data)?.let { pendingDeepLink.value = it }
+        intentDeepLink(intent)?.let { pendingDeepLink.value = it }
     }
 }

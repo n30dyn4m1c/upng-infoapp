@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
@@ -37,6 +38,9 @@ class HubPreferences @Inject constructor(
         val lastSyncedAt = longPreferencesKey("last_synced_at")
         val source = stringPreferencesKey("content_source")
         val dataSaver = booleanPreferencesKey("data_saver")
+        val pushTopics = stringSetPreferencesKey("push_topics")
+        val appliedPushTopics = stringSetPreferencesKey("applied_push_topics")
+        val notificationPromptShown = booleanPreferencesKey("notification_prompt_shown")
     }
 
     internal val syncMetadata: Flow<SyncMetadata> = store.data.map {
@@ -63,5 +67,25 @@ class HubPreferences @Inject constructor(
 
     suspend fun setDataSaver(enabled: Boolean) {
         store.edit { it[Keys.dataSaver] = enabled }
+    }
+
+    /** FCM topic ids the student wants. Null until they change anything (then defaults apply). */
+    internal val pushTopics: Flow<Set<String>?> = store.data.map { it[Keys.pushTopics] }
+
+    internal suspend fun setPushTopics(topics: Set<String>) {
+        store.edit { it[Keys.pushTopics] = topics }
+    }
+
+    /** FCM topic ids this install is currently subscribed to, as far as the app knows. */
+    internal suspend fun appliedPushTopics(): Set<String> = store.data.first()[Keys.appliedPushTopics] ?: emptySet()
+
+    internal suspend fun setAppliedPushTopics(topics: Set<String>?) {
+        store.edit { if (topics == null) it.remove(Keys.appliedPushTopics) else it[Keys.appliedPushTopics] = topics }
+    }
+
+    internal val notificationPromptShown: Flow<Boolean> = store.data.map { it[Keys.notificationPromptShown] ?: false }
+
+    internal suspend fun setNotificationPromptShown() {
+        store.edit { it[Keys.notificationPromptShown] = true }
     }
 }

@@ -9,6 +9,7 @@ import app.upnghub.core.model.SearchResultType
 import app.upnghub.core.network.FaqDto
 import app.upnghub.core.network.GuideDto
 import app.upnghub.core.network.LinkDto
+import app.upnghub.core.network.NoticeDto
 import app.upnghub.core.network.SurveyDto
 import app.upnghub.core.network.TopicDto
 import javax.inject.Inject
@@ -21,6 +22,7 @@ internal data class ContentUpdate(
     val faqs: List<FaqDto>? = null,
     val links: List<LinkDto>? = null,
     val surveys: List<SurveyDto>? = null,
+    val notices: List<NoticeDto>? = null,
     val states: List<CollectionStateEntity>,
 )
 
@@ -39,6 +41,11 @@ internal class ContentWriter @Inject constructor(
         update.faqs?.let { dao.clearFaqs(); dao.insertFaqs(it.map(FaqDto::toEntity)) }
         update.links?.let { dao.clearLinks(); dao.insertLinks(it.map(LinkDto::toEntity)) }
         update.surveys?.let { dao.clearSurveys(); dao.insertSurveys(it.map(SurveyDto::toEntity)) }
+        update.notices?.let {
+            dao.clearNotices()
+            dao.insertNotices(it.mapNotNull(NoticeDto::toEntity))
+            dao.pruneNoticeReads()
+        }
         update.states.forEach { dao.upsertCollectionState(it) }
         rebuildSearchIndex()
     }
@@ -57,6 +64,9 @@ internal class ContentWriter @Inject constructor(
             }
             dao.allLinks().forEach {
                 add(SearchIndexEntity(SearchResultType.LINK.name, it.id, it.title, it.description))
+            }
+            dao.allNotices().forEach {
+                add(SearchIndexEntity(SearchResultType.NOTICE.name, it.id, it.title, it.bodyMarkdown.stripMarkdown()))
             }
         }
         dao.insertSearchIndex(rows)
