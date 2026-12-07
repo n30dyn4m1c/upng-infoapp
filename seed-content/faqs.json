@@ -1,19 +1,104 @@
 [
-  {"id": "reg-order", "topic": "registration", "question": "Can I register for courses before paying my fees?", "answer": "No. You must pay your compulsory fees first. Online course registration opens for you only after your payment is recorded in the Student Portal (UIS)."},
-  {"id": "reg-dates", "topic": "registration", "question": "When are the fee payment and registration deadlines?", "answer": "Deadlines change each semester and differ by school and student category. Check the latest registration notice on the [UPNG announcements page](https://www.upng.ac.pg/announcements)."},
-  {"id": "reg-help", "topic": "registration", "question": "Who can help me if I get stuck registering?", "answer": "A Registration Help Desk runs during the registration period. For fee and overpayment questions you can call the Bursary's Office or the Registrar's Office on **3267321**, **3267604** or **3267249**."},
-  {"id": "reg-manual", "topic": "registration", "question": "Is there an official step-by-step manual?", "answer": "Yes. UPNG publishes a [manual on how to pay and register online](https://upng.ac.pg/images/documents/Steps_to_pay_and_register_online.pdf)."},
-  {"id": "fees-how", "topic": "fees", "question": "How do I pay my compulsory fees?", "answer": "Compulsory fees are paid online with **BSP Pay** through the Student Portal (UIS), using the amount the portal shows. Other payment methods are not accepted for compulsory fees."},
-  {"id": "fees-no-bsp", "topic": "fees", "question": "I don't have a BSP account. What should I do?", "answer": "BSP Pay works with BSP bank accounts in Papua New Guinea, so UPNG advises students without one to open a BSP account before the payment deadline."},
-  {"id": "fees-outstanding", "topic": "fees", "question": "How do I pay outstanding fees from previous years?", "answer": "Outstanding fees from earlier years can be paid by BSP Mobile Banking, EFTPOS or Internet Banking."},
-  {"id": "fees-sponsor", "topic": "fees", "question": "My sponsor is paying my fees. How does that work?", "answer": "Sponsors should credit the money to your own BSP account, and you then pay through the Student Portal. The university does not accept third-party or sponsor payments directly for these fees."},
-  {"id": "fees-transfer", "topic": "fees", "question": "Can I use my excess fees from an earlier year, or transfer fees to another student?", "answer": "Check the current registration notice. Recent notices have said that excess fees from earlier years cannot be used for this year's compulsory fees, and that fee transfers between students are not allowed."},
-  {"id": "email-when", "topic": "ict", "question": "When will my student email account be ready?", "answer": "Your account is created only after you have paid your compulsory fees and completed registration. Accounts are created in batches after registration closes, so allow some time."},
-  {"id": "email-address", "topic": "ict", "question": "What is my student email address?", "answer": "It is your student ID number followed by **@student.upng.ac.pg**. You sign in through Gmail."},
-  {"id": "email-password", "topic": "ict", "question": "What is my first email password?", "answer": "Your first password is formed from your personal details as described in the [official activation steps](https://www.upng.ac.pg/images/documents/Steps-to-Activate-UPNG-Student-Email-Account.pdf.pdf). Change it as soon as you sign in, and never share it."},
-  {"id": "moodle-which", "topic": "academic", "question": "Which Moodle site should I use?", "answer": "Use the one for your campus: **Waigani** (moodle.upng.ac.pg), **Taurama / School of Medicine and Health Sciences** (smhs.upng.ac.pg) or **Open College** (ocmoodle.upng.ac.pg). All three are in the Systems list."},
-  {"id": "moodle-faq", "topic": "academic", "question": "Where can I find more help with online learning?", "answer": "UPNG has an [Online Learning FAQ](https://upng.ac.pg/online-learning/online-learning-faq)."},
-  {"id": "app-official", "topic": "getting-started", "question": "Is this an official UPNG app?", "answer": "No. Student Hub is an independent, unofficial guide. It links to UPNG's official systems and notices, which always take priority over anything in this app."},
-  {"id": "app-offline", "topic": "getting-started", "question": "Does this app need mobile data?", "answer": "No. Guides, FAQs and the systems list are stored on your phone and work offline. The app uses a very small amount of data to check for updated content, and external systems such as the Student Portal need a connection."},
-  {"id": "contacts-phones", "topic": "campuses-contacts", "question": "Which numbers can I call about fees and registration?", "answer": "The Bursary's Office and the Registrar's Office can be reached on **3267321**, **3267604** or **3267249**."}
+  {
+    "id": "reg-order",
+    "topic": "start",
+    "question": "Can I register for courses before paying my fees?",
+    "answer": "No. You must pay your compulsory fees first. Online course registration opens for you only after your payment is recorded in the Student Portal (UIS)."
+  },
+  {
+    "id": "reg-dates",
+    "topic": "start",
+    "question": "When are the fee payment and registration deadlines?",
+    "answer": "Deadlines change each semester and differ by school and student category. Check the latest registration notice on the [UPNG announcements page](https://www.upng.ac.pg/announcements)."
+  },
+  {
+    "id": "reg-help",
+    "topic": "start",
+    "question": "Who can help me if I get stuck registering?",
+    "answer": "A Registration Help Desk runs during the registration period. For fee and overpayment questions you can call the Bursary's Office or the Registrar's Office on **3267321**, **3267604** or **3267249**."
+  },
+  {
+    "id": "reg-manual",
+    "topic": "start",
+    "question": "Is there an official step-by-step manual?",
+    "answer": "Yes. UPNG publishes a [manual on how to pay and register online](https://upng.ac.pg/images/documents/Steps_to_pay_and_register_online.pdf)."
+  },
+  {
+    "id": "fees-how",
+    "topic": "money",
+    "question": "How do I pay my compulsory fees?",
+    "answer": "Compulsory fees are paid online with **BSP Pay** through the Student Portal (UIS), using the amount the portal shows. Other payment methods are not accepted for compulsory fees."
+  },
+  {
+    "id": "fees-no-bsp",
+    "topic": "money",
+    "question": "I don't have a BSP account. What should I do?",
+    "answer": "BSP Pay works with BSP bank accounts in Papua New Guinea, so UPNG advises students without one to open a BSP account before the payment deadline."
+  },
+  {
+    "id": "fees-outstanding",
+    "topic": "money",
+    "question": "How do I pay outstanding fees from previous years?",
+    "answer": "Outstanding fees from earlier years can be paid by BSP Mobile Banking, EFTPOS or Internet Banking."
+  },
+  {
+    "id": "fees-sponsor",
+    "topic": "money",
+    "question": "My sponsor is paying my fees. How does that work?",
+    "answer": "Sponsors should credit the money to your own BSP account, and you then pay through the Student Portal. The university does not accept third-party or sponsor payments directly for these fees."
+  },
+  {
+    "id": "fees-transfer",
+    "topic": "money",
+    "question": "Can I use my excess fees from an earlier year, or transfer fees to another student?",
+    "answer": "Check the current registration notice. Recent notices have said that excess fees from earlier years cannot be used for this year's compulsory fees, and that fee transfers between students are not allowed."
+  },
+  {
+    "id": "email-when",
+    "topic": "accounts",
+    "question": "When will my student email account be ready?",
+    "answer": "Your account is created only after you have paid your compulsory fees and completed registration. Accounts are created in batches after registration closes, so allow some time."
+  },
+  {
+    "id": "email-address",
+    "topic": "accounts",
+    "question": "What is my student email address?",
+    "answer": "It is your student ID number followed by **@student.upng.ac.pg**. You sign in through Gmail."
+  },
+  {
+    "id": "email-password",
+    "topic": "accounts",
+    "question": "What is my first email password?",
+    "answer": "Your first password is formed from your personal details as described in the [official activation steps](https://www.upng.ac.pg/images/documents/Steps-to-Activate-UPNG-Student-Email-Account.pdf.pdf). Change it as soon as you sign in, and never share it."
+  },
+  {
+    "id": "moodle-which",
+    "topic": "study",
+    "question": "Which Moodle site should I use?",
+    "answer": "Use the one for your campus: **Waigani** (moodle.upng.ac.pg), **Taurama / School of Medicine and Health Sciences** (smhs.upng.ac.pg) or **Open College** (ocmoodle.upng.ac.pg). All three are in the Systems list."
+  },
+  {
+    "id": "moodle-faq",
+    "topic": "study",
+    "question": "Where can I find more help with online learning?",
+    "answer": "UPNG has an [Online Learning FAQ](https://upng.ac.pg/online-learning/online-learning-faq)."
+  },
+  {
+    "id": "app-official",
+    "topic": "start",
+    "question": "Is this the official UPNG app?",
+    "answer": "This app is being developed as the official student app of the University of Papua New Guinea. Official notices on the [UPNG website](https://www.upng.ac.pg/announcements) always take priority. If something here looks different from an official notice, follow the notice and use **Report a problem** in Settings."
+  },
+  {
+    "id": "app-offline",
+    "topic": "start",
+    "question": "Does this app need mobile data?",
+    "answer": "No. Guides, FAQs and the systems list are stored on your phone and work offline. The app uses a very small amount of data to check for updated content, and external systems such as the Student Portal need a connection."
+  },
+  {
+    "id": "contacts-phones",
+    "topic": "start",
+    "question": "Which numbers can I call about fees and registration?",
+    "answer": "The Bursary's Office and the Registrar's Office can be reached on **3267321**, **3267604** or **3267249**."
+  }
 ]

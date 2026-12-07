@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.upnghub.core.data.ContentRepository
 import app.upnghub.core.model.Faq
+import app.upnghub.core.model.Guide
 import app.upnghub.core.model.Link
 import app.upnghub.core.model.SearchResult
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -34,6 +35,10 @@ class SearchViewModel @Inject constructor(
         .debounce(150)
         .mapLatest { q -> SearchUiState(q, if (q.isBlank()) emptyList() else repository.search(q)) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SearchUiState())
+
+    /** Suggested tasks shown before the student types. */
+    val suggestions: StateFlow<List<Guide>> = repository.popularGuides()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun onQueryChange(value: String) {
         _query.value = value

@@ -1,0 +1,8 @@
+<resources>
+    <string name="help_title">Get help now</string>
+    <string name="help_intro">If you or someone else is in danger, call for help now. Tap a number to open your phone\'s dialler.</string>
+    <string name="help_all_contacts">See all offices and contacts</string>
+    <string name="contacts_title">Offices and contacts</string>
+    <string name="contacts_intro">Tap a number to call. Hours and numbers come from official UPNG pages.</string>
+    <string name="contacts_empty">No contacts yet</string>
+</resources>

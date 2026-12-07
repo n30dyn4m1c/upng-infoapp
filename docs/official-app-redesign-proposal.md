@@ -17,7 +17,7 @@
 | 1 | **Content first, accounts later.** Phase 1 needs no login. It ships accurate guides, a systems directory, contacts, key dates and urgent help, all offline. | Most student questions are "how do I…" and "who do I ask". Integrating with the UIS takes longer and depends on others. Value ships first, risk comes later. |
 | 2 | **Task-based information architecture.** Organise around what students are trying to do ("Pay my fees", "I can't log in"), not around UPNG's org chart. Add one always-visible **Get help now** entry. | Students don't know which office owns their problem. Lower cognitive load, fewer wrong turns. |
 | 3 | **Kotlin Multiplatform for logic and Compose Multiplatform for the Android and iOS UI. The web is a separate lightweight static site with a PWA, built from the same content bundle.** | Keeps the existing Kotlin investment. One codebase for sync, search and offline behaviour. The web stays tiny (under 50 KB first load), indexable and shareable. Compose for Web/Wasm would cost megabytes per visit. |
-| 4 | **A headless CMS with an editorial workflow, publishing to immutable, versioned, signed content bundles on a CDN.** Staff edit in a browser with Google sign-in. Nothing reaches students without a named reviewer. Every published version is archived. | Realistic for non-technical staff. Auditable, and every change can be rolled back. No app release is needed for content changes. |
+| 4 | **Content is maintained by the app's content team in a version-controlled content repository, built into immutable, versioned content bundles on a CDN.** Offices send changes and sign them off. They don't publish directly. **Staff self-publishing (a CMS) is deferred to a later phase.** | Fewest moving parts for launch. Every change is reviewed, attributed and can be rolled back through version control. No app release is needed for content changes. The same bundle format lets a CMS be added later without changing the apps. |
 | 5 | **Every piece of content has an owner, a reviewer and an expiry.** Out-of-date content is flagged automatically, to staff first and then to students. | In a university app, stale information does more harm than missing information. Governance is built into the product, not left to policy documents. |
 | 6 | **Formal brand, modern components.** Use the crest only where it signals authority (launch, header, About, official notices), always from approved master artwork. The palette is built on UPNG blue, gold and brown, with accessible tints for text. | Signals "this is official" and guards against fake apps, but keeps everyday screens light and readable. |
 
@@ -30,7 +30,7 @@
 - Fewer than 5% of searches return no results. Zero-result terms are reviewed every week.
 - Crash-free sessions are at least 99.5%.
 
-**What we need from UPNG before build starts:** written authority to use the crest and name, named content owners for each topic, access to the publisher accounts (UPNG-owned Play and App Store accounts and a `upng.ac.pg` subdomain), and a decision on CMS hosting. See [section 7](#7-assumptions-open-questions-risks-and-confirmations).
+**What we need from UPNG before build starts:** written authority to use the crest and name, named content owners for each topic, access to the publisher accounts (UPNG-owned Play and App Store accounts and a `upng.ac.pg` subdomain), and a named content lead who receives change requests from offices. See [section 7](#7-assumptions-open-questions-risks-and-confirmations).
 
 ---
 
@@ -44,7 +44,7 @@ The existing app ("Student Hub for UPNG") is a well-built Android-only phase-1 h
 |---|---|
 | **Offline-first by design.** Seed content is bundled, so the app works on first launch with no signal. | Keep. Make it a non-negotiable principle on all platforms, the PWA included. |
 | **Efficient sync.** A small manifest, per-collection hashes and content-addressed files that can be cached forever. Only changed collections download. | Keep the protocol. Add signing, per-item deltas for big collections, and a "Wi-Fi only" option. |
-| **Content is data, not code.** Topics, guides, FAQs, links and surveys change without an app release. | Keep. Replace hand-edited JSON and Markdown with a CMS (section 4). |
+| **Content is data, not code.** Topics, guides, FAQs, links and surveys change without an app release. | Keep. For now the content team keeps editing Markdown and JSON in the repository. Staff self-publishing comes later, through a CMS (section 4). |
 | **Trust signals.** Each guide shows its source, its owner and a "Last checked" date. Unverified topics show "Coming soon" and link to the official site instead of guessing. | Keep and strengthen with expiry rules, reviewer names and a "Report a problem" link. |
 | **Safe link handling.** External systems open in Custom Tabs, never a WebView, so credentials are typed into the real site. | Keep, and add a domain allowlist and a "you are leaving the app" notice for non-UPNG domains. |
 | **Clean modular architecture.** Core and feature modules, convention plugins, and pure Kotlin `core/model` and `core/network`. | Keep. The pure Kotlin modules move almost directly into a KMP `shared` module. |
@@ -56,7 +56,7 @@ The existing app ("Student Hub for UPNG") is a well-built Android-only phase-1 h
 - **The information architecture follows topics, not tasks.** "Registration and enrolment", "Fees and finance" and "Academic information" mirror office boundaries. A student with a goal such as "I need my transcript" has to guess the topic.
 - **Guides are free-form Markdown.** That allows inconsistent structure, makes "In short" answers and step progress hard to show, and gives no structured fields for audience (campus, student type), forms, fees or contacts.
 - **No time awareness.** The app can't tell a student "Registration closes in 5 days". There are no key dates and no notices yet.
-- **The editing workflow is developer-only** (Git, JSON, a Python script). Decap CMS was planned, but it would make staff hold GitHub accounts, which is a barrier at UPNG.
+- **The editing workflow is developer-only** (Git, JSON, a Python script). That is acceptable while a small content team owns all edits (this phase), but not once offices publish their own content. Decap CMS was planned, but it would make staff hold GitHub accounts, which is a barrier at UPNG.
 - **Dynamic colour (Material You)** means the app looks different on every phone. That is fine for an unofficial tool but wrong for an official identity.
 - **No feedback loop.** There is no "Was this helpful?", no content-gap analytics, and no clear way to report wrong information.
 
@@ -193,7 +193,7 @@ Systems grid → Moodle → [Can't log in?]
 ```
 
 - "Site won't load" checks whether the device has any connection and says so in plain words ("Your phone has no internet" or "The Moodle site may be down. Check Notices").
-- Phase 2: the system status published in the CMS ("Moodle maintenance Sat 8 am to 12 pm") appears on the system tile.
+- Phase 2: a system status message added to the content ("Moodle maintenance Sat 8 am to 12 pm") appears on the system tile.
 
 **Flow E: Get help now (urgent, fully offline)**
 
@@ -231,7 +231,7 @@ A saved PDF lives in **Saved**. When a newer version is published, Saved shows "
 | Right now (0–2 cards) | Time-based cards from Key dates or Notices, such as "Registration closes in 5 days" | Shown only when something is time-critical. Never filler |
 | Your systems | 4 tiles (UIS, Moodle for your campus, Email, Library) plus "All systems" | Each tile opens the system. A long press, or the ⓘ icon, opens "How to log in" |
 | Checklist (new students) | Progress card | Hidden once complete or dismissed |
-| Popular right now | 4 to 6 tasks | Edited in the CMS by season, not calculated by an algorithm (predictable and official) |
+| Popular right now | 4 to 6 tasks | Set in the content by the content team each season, not calculated by an algorithm (predictable and official) |
 | Footer line | "Content updated 2 days ago · Check for updates" | Builds trust in offline content |
 
 **Browse**: task-group cards (icon, title, a 1-line summary) → task list → guide. Two levels at most before content appears. Systems and Contacts are pinned at the top.
@@ -253,7 +253,7 @@ Who can help         (contact card)
 Related              (≤ 3 tasks)
 ───────────────────────────────────────────────────
 Source: Registrar's Office · Checked 6 Dec 2026 · Review due Jun 2027
-Was this helpful?  👍 👎     Report a problem
+Report a problem          ("Was this helpful?" votes come in Phase 2)
 ```
 
 **Freshness states** (computed from the content's `reviewDueAt` field):
@@ -261,7 +261,7 @@ Was this helpful?  👍 👎     Report a problem
 | State | Student sees |
 |---|---|
 | Within the review window | "Checked 6 Dec 2026" |
-| Past due by less than 30 days | No change for students. The owner is nagged in the CMS |
+| Past due by less than 30 days | No change for students. The build lists it in the weekly overdue report for the content lead |
 | Past due by 30 days or more | Amber note: "This page may be out of date. Check with {office} or the official notice." |
 | Withdrawn | Removed at the next sync. A slug that was bookmarked shows "This page was removed on {date}" with a link to the topic |
 
@@ -270,7 +270,7 @@ Was this helpful?  👍 👎     Report a problem
 **Search**
 
 - Uses on-device FTS on all platforms (SQLite FTS on mobile, a prebuilt index on the web) and works offline.
-- **Synonyms and local terms** are maintained in the CMS. For example: "uis, portal, erp"; "fees, school fees, payment, bsp"; "results, grades, marks"; "moodle, elearning, online class". Common misspellings are covered too.
+- **Synonyms and local terms** are maintained in the content repository. For example: "uis, portal, erp"; "fees, school fees, payment, bsp"; "results, grades, marks"; "moodle, elearning, online class". Common misspellings are covered too.
 - Results are grouped by type (Tasks, Offices, Systems, FAQs) with a matched snippet.
 - A zero-result search shows the top tasks plus a "Tell us what you were looking for" link (Phase 2). Zero-result terms are logged without any user identifiers.
 
@@ -304,7 +304,7 @@ Was this helpful?  👍 👎     Report a problem
 
 ```
                     ┌──────────────── Content pipeline ───────────────┐
- Staff (browser) →  │ Headless CMS → validate → build bundle → sign → │ → CDN (app.upng.ac.pg)
+ Content team    →  │ Content repo → validate → build bundle → sign → │ → CDN (app.upng.ac.pg)
                     └───────────────┬─────────────────────────────────┘      │        │
                                     │ same bundle                            │        │
           ┌─────────────────────────┴───────────┐                            │        │
@@ -325,7 +325,7 @@ Was this helpful?  👍 👎     Report a problem
 | Web | **Static site (Astro or Eleventy) generated from the same bundle**, **Pagefind** for chunked client-side search, a **Workbox** service worker for offline and "Save for offline", installable as a PWA | First load under 50 KB, no app framework runtime, readable on any browser including old Android browsers and Opera Mini–style proxies. Every guide gets a real URL that can be shared, and Google can index it |
 | Why not Compose for Web (Wasm) | Rejected for students | Multi-megabyte runtime downloads, weak SEO and text selection, and poor performance on low-end devices |
 | Why not Flutter or React Native | Rejected for now | Would throw away the working Kotlin core, and neither improves the web story enough to justify a rewrite |
-| Backend | **No custom backend in Phase 1.** CMS plus build pipeline plus static CDN | The least moving parts and the cheapest to run. Phase 2 adds a small push service. Phase 3 adds an auth and integration API |
+| Backend | **No custom backend in Phase 1.** Content repository plus build pipeline plus static CDN | The least moving parts and the cheapest to run. Phase 2 adds a small push service. Phase 3 adds an auth and integration API |
 
 ### 3.2 Repository structure
 
@@ -373,12 +373,12 @@ Set up a **device lab** of 4–6 phones that match what UPNG students actually u
 
 | Concern | Approach |
 |---|---|
-| Analytics | Privacy-first and aggregate only: screen views, search terms, zero-result terms, helpful votes and sync size. No advertising IDs and no cross-app tracking. Opt-out in Settings. A self-hosted option (for example Matomo, or the CMS's own event store) is preferred over ad-tech SDKs |
+| Analytics | Privacy-first and aggregate only: screen views, search terms, zero-result terms, sync size. No advertising IDs and no cross-app tracking. Opt-out in Settings. A self-hosted option (for example Matomo, or the CMS's own event store) is preferred over ad-tech SDKs |
 | Crash reporting | Crashlytics (already wired as optional) or Sentry. Strip personal data |
-| Push (Phase 2) | FCM plus APNs through a small service. Topics by campus and audience. Web Push for installed PWAs. Notices are written in the CMS and pushed only after approval, and urgent pushes need a second approver |
+| Push (Phase 2) | FCM plus APNs through a small service. Topics by campus and audience. Web Push for installed PWAs. Notices are added to the content and pushed only after approval, and urgent pushes need a second approver |
 | Deep links | `https://app.upng.ac.pg/guides/{slug}` serves as the web page, the Android App Link and the iOS Universal Link. One link works everywhere |
 | Distribution | Google Play and App Store under **UPNG-owned organisation accounts** (the publisher name must be the university). Also publish a verified APK, with a checksum, on `upng.ac.pg` for students who install by sharing between phones |
-| Security | Links outside the allowlist get a "You are leaving the UPNG app" notice. No credentials are ever typed into the app in Phase 1. CMS accounts use SSO with two-factor authentication. Dependency scanning runs in CI |
+| Security | Links outside the allowlist get a "You are leaving the UPNG app" notice. No credentials are ever typed into the app in Phase 1. Write access to the content repository use SSO with two-factor authentication. Dependency scanning runs in CI |
 | Accessibility | WCAG 2.2 AA: text scales to 200%, 48 dp minimum targets, full TalkBack and VoiceOver labels, no colour-only meaning, and reduced motion is respected |
 
 ---
@@ -387,11 +387,12 @@ Set up a **device lab** of 4–6 phones that match what UPNG students actually u
 
 ### 4.1 Principles
 
-- **Structured over free-form.** Staff fill in labelled fields ("In short", "Steps", "You'll need"). The app decides the layout. This keeps 40 editors consistent without design skills.
-- **Single source of truth.** One CMS feeds the Android app, the iOS app and the website. No copying.
-- **Every item has an owner, a reviewer and an expiry.**
-- **Nothing publishes without a second person.**
-- **Every published version is kept**, both in the CMS revision history and as an archived immutable bundle.
+- **Offices own the facts, the content team owns the words.** In this phase, UPNG staff do **not** publish into the app themselves. Each office sends changes to a small central content team and signs them off. The content team writes, validates and publishes.
+- **Structured over free-form.** Content uses labelled fields ("In short", "You'll need", "Who can help") plus a short Markdown body. The app decides the layout, so every guide reads the same way.
+- **Single source of truth.** One content repository feeds the Android app, the iOS app and the website. No copying.
+- **Every item has an owner, a sign-off and an expiry.**
+- **Nothing publishes without a second person.** A second member of the content team reviews every change, and the owning office's sign-off is recorded with it.
+- **Every published version is kept**, both in version-control history and as an archived immutable bundle.
 
 ### 4.2 Content types
 
@@ -410,57 +411,46 @@ Set up a **device lab** of 4–6 phones that match what UPNG students actually u
 | **Synonym set** | terms [ ] | Maintained by the central content team using the zero-result report |
 | **Unit** | name, editors[ ], reviewers[ ] | Drives permissions and nagging |
 
-### 4.3 Roles
+### 4.3 Roles (this phase)
 
-| Role | Who | Can |
+| Role | Who | Does |
 |---|---|---|
-| **Contributor** | Staff in an office (for example the Registrar's Office, Finance, ICT, the Library, Student Services) | Draft and edit items owned by their unit, and submit them for review |
-| **Unit reviewer** | Office head or delegate | Approve or return their unit's items. Accountable for accuracy |
-| **Central editor** | Content lead (Marketing, Public Relations or the Registrar's Office, to be confirmed) | Check plain language and style, publish, manage task groups, synonyms and Home picks |
-| **Emergency publisher** | 2–3 named people | Publish urgent notices and urgent-contact changes with one co-approver. Each use is logged and reviewed afterwards |
-| **ICT status editor** | ICT Help Desk | Change system status messages only |
-| **Admin** | UPNG ICT plus the product team | Users, schema and pipeline |
+| **Office owner** | Head of each office or a named delegate (for example the Registrar's Office, Finance, ICT, the Library, Student Services, Uniforce Security) | Sends new information and corrections. Signs off changes to their own items (by email or a short form). Re-confirms items when their review date comes up |
+| **Content lead** | A named UPNG staff member (Marketing and Public Relations or the Registrar's Office, to be confirmed) | Receives requests, sets priorities, checks plain language, and approves what goes live |
+| **Content editor** | 1–2 people in the app team | Edits the Markdown and JSON in the content repository, runs validation, and opens a change for review |
+| **Reviewer** | A second content editor or the content lead | Reviews every change before it merges. Checks the office sign-off is recorded |
+| **Admin** | The app team plus UPNG ICT | Hosting, signing keys, the build pipeline and rollbacks |
 
 ### 4.4 Workflow
 
 ```
-Draft ──submit──▶ In review (unit reviewer) ──approve──▶ Ready (central editor: plain language, style)
-  ▲                    │ return with comment                     │ publish (now or scheduled)
-  └────────────────────┘                                         ▼
-                                          Pipeline: validate → link-check → build bundle → sign
-                                                   → deploy to CDN → archive bundle (immutable, dated)
-                                                   → devices pick it up on the next sync (≤ 12 h, or on demand)
+Office request (email / form) ─▶ Content editor drafts the change in the content repository
+      ▲                                    │  validation runs automatically (schema, links, references, size)
+      │ questions                          ▼
+      └──────────────────── Office owner signs off ─▶ Reviewer approves and merges
+                                                            │
+                                    Pipeline: build bundle → sign → deploy to CDN → archive (immutable, dated)
+                                            → phones pick it up on the next sync (≤ 12 h, or on demand)
 ```
 
-- **Preview before publishing.** Each item has a "Preview on phone" link: a staging web build plus a QR code that opens the staging content in a debug or preview build of the app.
-- **Scheduled publish and unpublish.** Useful for registration-season guides and notices.
-- **Rollback.** Re-point the CDN manifest to any archived bundle in one click (the admin role). Phones move back on their next sync.
-- **Validation blocks publishing when:** a required field is missing, "In short" is over its limit, a link is not HTTPS, a link is outside the allowlist without justification, a reference is broken, a review date is in the past, or the bundle is over its size budget.
-- **Automated reminders.** Owners get an email 30 days and 7 days before an item's review date, and then a weekly digest of overdue items with a direct "Confirm still accurate" button. If nothing has changed, re-confirming takes one click and still records who confirmed and when.
-- **Student feedback loop.** "Report a problem" and 👎 votes create tickets in the CMS assigned to the owning unit, with a 5-working-day response target.
+- **Turnaround targets:** urgent contact or safety changes the same working day. Corrections within 2 working days. New guides within 5 working days.
+- **Recording sign-off.** Every guide keeps `owner` and `reviewedAt` in its front matter. The change description names who signed it off and when, so the version history is the audit trail.
+- **Preview before publishing.** Each change builds a preview APK and preview web pages that the office owner can check on a phone before sign-off.
+- **Rollback.** Revert the change and republish, or re-point the CDN manifest to any archived bundle. Phones move back on their next sync.
+- **Validation blocks publishing when:** a required field is missing, "In short" is over its limit, a link is not HTTPS, a reference is broken, a review date is in the past, or the bundle is over its size budget.
+- **Overdue report.** The build prints items that are near or past their review date. The content lead emails the owning offices each week and records each "still accurate" confirmation by updating `reviewedAt`.
+- **Student feedback.** "Report a problem" in the app sends an email to the content team, which routes it to the owning office.
 
-**Content health dashboard (Phase 1 if possible, otherwise Phase 2).** It shows, per unit: items overdue for review, items with many 👎 votes, top zero-result searches, and broken links found by the nightly crawl.
+### 4.5 Later: staff self-publishing (deferred)
 
-### 4.5 CMS recommendation
+Staff self-publishing is **out of scope for this phase**. When the content team becomes a bottleneck, or offices are ready to own their own pages, add a headless CMS in front of the same pipeline:
 
-**Recommended: Directus** (open source, self-hostable on UPNG infrastructure or as Directus Cloud).
+- **Recommended then: Directus** (open source, self-hostable or Directus Cloud). It has custom content types with validation, roles and revision history, an activity log, approval "flows", and Google Workspace sign-in for staff.
+- **Alternatives:** Strapi (review workflows are a paid feature), Payload CMS, or Sanity or Contentful as SaaS (per-seat costs, data offshore). Git-based CMSs that need GitHub accounts are not recommended for staff.
+- **Roles to add then:** contributor (office staff), unit reviewer, central editor, emergency publisher (urgent notices with a co-approver), and an ICT status editor.
+- **Nothing in the apps changes.** The CMS writes the same signed bundle the content repository builds today, so moving to it is a back-office change only.
 
-- Custom content types with validation, fine-grained roles and permissions, and revision history.
-- An activity log for audit. "Flows" support review, approval and scheduled publishing.
-- Google Workspace SSO (OIDC), so staff sign in with their existing UPNG Google accounts.
-- A webhook on publish triggers the pipeline.
-
-**Alternatives, if hosting or skills point elsewhere:**
-
-- **Strapi**: similar, but its review workflows are a paid feature.
-- **Payload CMS**: developer-friendly, needs Node hosting.
-- **Sanity or Contentful (SaaS)**: polished, but have ongoing per-seat costs and keep data offshore.
-
-**Not recommended for staff:** Git-based CMSs (Decap or Sveltia) that need GitHub accounts and Git concepts.
-
-**Whatever the CMS, the published artefact is the signed static bundle.** If the CMS goes down, students are unaffected, and the CMS can be replaced later without changing the apps.
-
-### 4.6 Writing standards (a one-page style guide for editors)
+### 4.6 Writing standards (a one-page style guide for the content team)
 
 - Write the "In short" answer as if replying to a text message: what to do and the key date or amount.
 - Write steps as one action per step, starting with a verb ("Log in to UIS").
@@ -472,7 +462,7 @@ Draft ──submit──▶ In review (unit reviewer) ──approve──▶ Rea
 
 ### 4.7 Migrating the existing content
 
-The existing 9 guides, FAQs and links are mapped into the new types by script (front matter becomes fields, and Markdown sections are split into steps and callouts where the headings allow). The central editor then reviews them, and owning units re-approve them before launch. Nothing migrates as "official" without a UPNG reviewer's sign-off.
+The existing 9 guides, FAQs and links are mapped into the new types by script (front matter becomes fields, and Markdown sections are split into steps and callouts where the headings allow). The content lead then reviews them, and owning offices sign them off again before launch. Nothing migrates as "official" without a UPNG reviewer's sign-off.
 
 ---
 
@@ -589,9 +579,9 @@ Durations assume a core team of: a product owner (UPNG), a product designer, 2 K
 
 | Phase | Duration | Focus | Exit criteria |
 |---|---|---|---|
-| **0. Discovery and governance** | 6–8 weeks | **Governance:** written brand authority; named owners for each content area; store accounts and domain; CMS hosting decision. **Research:** survey of students' devices, data plans and needs (target 300+ responses across Waigani, Taurama and Open College); 12–15 interviews; tree test of the IA; content audit of existing official pages and PDFs. **Technical spike:** Compose MP on iOS with Room KMP FTS; bundle signing | IA labels validated. Top 30 tasks and their owners agreed. Brand approval received. Device lab bought |
-| **1. Core UX and content system (MVP)** | ~5 months | KMP shared core. Android, iOS and the static web/PWA. Home, Browse, guides (structured), decision helpers, FAQs, Systems, Contacts, **Get help now**, **Key dates**, offline search with synonyms, Saved (guides and PDFs), new-student checklist, 2-question setup, Settings, freshness rules, feedback ("Was this helpful?" and "Report a problem"). **CMS with roles, workflow, preview, scheduled publish, signed bundle pipeline, archive and rollback.** Privacy-first analytics. Accessibility audit. Beta with about 100 students and staff for 4 weeks | Top 30 tasks published and approved. Performance budgets met on the device lab. WCAG 2.2 AA audit passed. Store approval under UPNG accounts. Editors trained, with at least 2 per unit able to publish unaided |
-| **2. Notices and engagement** | ~3 months | Notices with audience targeting. Push (FCM, APNs, Web Push) with two-person approval for urgent notices. System status. Content health dashboard. Office "open now" with exceptions (holidays). Tok Pisin for Get help now and the most-used guides, *if confirmed*. Zero-rating talks with mobile operators | Notices replace ad-hoc channels for at least one office. Push opt-in rate at least 50%. Median time to publish a notice under 1 hour |
+| **0. Discovery and governance** | 6–8 weeks | **Governance:** written brand authority; named owners for each content area; store accounts and domain; content lead named. **Research:** survey of students' devices, data plans and needs (target 300+ responses across Waigani, Taurama and Open College); 12–15 interviews; tree test of the IA; content audit of existing official pages and PDFs. **Technical spike:** Compose MP on iOS with Room KMP FTS; bundle signing | IA labels validated. Top 30 tasks and their owners agreed. Brand approval received. Device lab bought |
+| **1. Core UX and content system (MVP)** | ~5 months | KMP shared core. Android, iOS and the static web/PWA. Home, Browse, guides (structured), decision helpers, FAQs, Systems, Contacts, **Get help now**, **Key dates**, offline search with synonyms, Saved (guides and PDFs), new-student checklist, 2-question setup, Settings, freshness rules, feedback ("Report a problem" by email). **Content repository with validation, office sign-off records, preview builds, signed bundle pipeline, archive and rollback** (no staff self-publishing). Privacy-first analytics. Accessibility audit. Beta with about 100 students and staff for 4 weeks | Top 30 tasks published and approved. Performance budgets met on the device lab. WCAG 2.2 AA audit passed. Store approval under UPNG accounts. Every office with content has a named owner who has signed off its items. The content team meets its turnaround targets during the beta |
+| **2. Notices and engagement** | ~3 months | Notices with audience targeting. Push (FCM, APNs, Web Push) with two-person approval for urgent notices. System status. "Was this helpful?" votes. Content health dashboard. Office "open now" with exceptions (holidays). Tok Pisin for Get help now and the most-used guides, *if confirmed*. Zero-rating talks with mobile operators | Notices replace ad-hoc channels for at least one office. Push opt-in rate at least 50%. Median time from an office's request to a published notice under 1 working day |
 | **3. Sign-in and personal information** | 4–6 months, **depending on UIS and API readiness** | Sign in with the UPNG Google account (OIDC) and Passkeys. A small integration API (backend-for-frontend) in front of the UIS: **my fee balance and holds, my registration status, my timetable, my results** (read-only, cached and encrypted on the device with a "last updated" time). Library account (loans and due dates) if the library system exposes an API. Digital student ID *if* UPNG security policy allows it. Deep links into the official Moodle mobile app instead of rebuilding Moodle | Privacy impact assessment approved. Security review and penetration test passed. Personal data works read-only offline with clear staleness labels |
 | **4. Deeper services** | Ongoing | Campus maps (offline vector, small). Events and clubs. Service requests (transcript requests, ID replacement) with status tracking. Native surveys (replacing external forms). Staff-facing view. Wider translation | Decided by Phase 1–3 analytics and student feedback |
 
@@ -599,12 +589,12 @@ Durations assume a core team of: a product owner (UPNG), a product designer, 2 K
 
 ### Phase 1 build order (suggested 2-week sprints)
 
-1. Design tokens, theme, top bar, nav shell on Android, iOS and the web. CMS schema v1 live with seed migration.
-2. Shared sync, signing and database. Bundle pipeline end to end (CMS → CDN → app) with a single guide type.
+1. Design tokens, theme, top bar, nav shell on Android, iOS and the web. Content schema v1 with seed migration.
+2. Shared sync, signing and database. Bundle pipeline end to end (content repository → CDN → app) with a single guide type.
 3. Home, Browse, the Guide template, Systems and Contacts. Web pages generated.
 4. Search with synonyms (mobile FTS and web Pagefind). Get help now. Key dates.
 5. Saved, offline PDFs, the checklist, setup, Settings, Data saver.
-6. Freshness, feedback, analytics. CMS reminders and preview.
+6. Freshness, feedback, analytics. Overdue report and preview builds.
 7. Accessibility and performance hardening, Baseline Profiles, device-lab fixes.
 8. Beta, content sprint (owners write and approve the top 30 tasks), store submission.
 
@@ -618,12 +608,12 @@ Content work runs **in parallel from sprint 1**. In practice, content readiness,
 
 1. UPNG wants an official app and will name a **product owner** with authority across offices.
 2. Phase 1 can launch **without integrating with the UIS or any personal data**. Its value comes from accurate, findable, offline information.
-3. Staff have **Google Workspace accounts**, so they can use SSO for the CMS. (Students already use Google-based email. Confirm that staff do too.)
+3. Offices can respond to change requests and sign-off emails within the turnaround targets in §4.4, with a deputy when the owner is away.
 4. Most students use **Android phones on prepaid mobile data**, with a meaningful minority on iPhone. The Phase 0 survey will confirm this.
 5. **English** is the primary language of content. Tok Pisin is valuable for urgent and welfare content but needs confirmation and translation capacity.
 6. UPNG can provide or approve a **subdomain** (for example `app.upng.ac.pg`) and CDN hosting.
 7. The existing open-source code can be reused. Its licence allows this, and the original author agrees to transfer or coordinate.
-8. Hosting costs stay low because Phase 1 is static (a CDN plus a small CMS server).
+8. Hosting costs stay low because Phase 1 is static (a CDN and a build pipeline, with no servers to run).
 
 ### 7.2 Open questions for UPNG stakeholders
 
@@ -653,7 +643,8 @@ Content work runs **in parallel from sprint 1**. In practice, content readiness,
 **Technology and integration**
 
 - Which system is the UIS (ERP) built on? Does it have, or could it gain, APIs for fee status, registration, timetables and results? Who owns it?
-- Will UPNG ICT host the CMS, or should it use a managed service? Are there data-residency requirements?
+- Who hosts the content bundle and website (UPNG ICT or a managed CDN)? Are there data-residency requirements?
+- When should staff self-publishing (§4.5) be reconsidered, and would UPNG ICT host a CMS then?
 - Who will maintain the app after launch: UPNG ICT, a vendor on contract, or both? What handover is expected?
 - Is the code to be open source? (Recommended: yes for the code, with the brand assets restricted.)
 - Would UPNG approach mobile operators about **zero-rating** the app's domain and CDN?
@@ -668,17 +659,17 @@ Content work runs **in parallel from sprint 1**. In practice, content readiness,
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
 | **No written brand authority**, or slow approval | Medium | High (store rejection, reputation) | Make it a Phase 0 gate. Design so the crest can be swapped in late (it is isolated in the `brand-assets` module). Prepare a wordmark-only fallback |
-| **Content goes stale** (owners leave, nobody reviews) | High | High (wrong deadlines or fees cause real harm) | Named owners with deputies. Expiry rules shown to students. Automated reminders. A health dashboard reported to the product owner every month. One-click re-confirmation. The central editor can unpublish overdue critical items |
-| **Staff capacity and adoption of the CMS** | High | High | A structured, simple editor with Google sign-in. Two trained editors per unit. A 1-page style guide. Short video tutorials. The central team drafts and units approve where that is easier |
+| **Content goes stale** (owners leave, nobody reviews) | High | High (wrong deadlines or fees cause real harm) | Named owners with deputies. Expiry rules shown to students. A weekly overdue report to offices. A monthly content health summary to the product owner. The content lead can unpublish overdue critical items |
+| **The central content team becomes a bottleneck** (staff don't publish themselves in this phase) | Medium | Medium | Turnaround targets, a simple request form, a deputy content editor, and the deferred CMS (§4.5) ready to add without app changes |
 | **Connectivity and data costs** stop installs or updates | High | Medium | A ≤ 10 MB install, full offline seed, tiny deltas, Wi-Fi-only option, a web version with no install needed, an APK for sharing between phones, and zero-rating talks |
 | **Low-end device performance** | Medium | Medium | Performance budgets enforced in CI. A physical device lab. Baseline Profiles. No heavy images or animation |
 | **Compose Multiplatform on iOS** has gaps (accessibility, Dynamic Type, platform feel) | Medium | Medium | A Phase 0 spike. Native SwiftUI screens for any area that fails QA (Compose MP interoperates with SwiftUI). The shared KMP logic is unaffected either way |
 | **Fake or phishing apps** use UPNG branding | Medium | High | UPNG-owned store accounts. Signed content. Official download links published on `upng.ac.pg`. IPOPNG registration. A monitoring and takedown process. No credential entry inside the app |
-| **CMS account compromise** publishes false official content | Low | High | SSO with two-factor authentication, least-privilege roles, two-person approval for urgent notices, an audit log, and one-click rollback to an archived bundle |
+| **Content repository or pipeline compromise** publishes false official content | Low | High | Two-factor authentication, protected branches with required review, signed bundles, an audit trail in version history, and rollback to an archived bundle |
 | **UIS integration is delayed** or has no API (Phase 3) | High | Medium | Phase 1 and 2 don't depend on it. A backend-for-frontend layer isolates the apps from the UIS. Start the conversation with UIS owners in Phase 0 |
 | **Confusion with the unofficial app** | Medium | Medium | Agree a transition with its author: either it gets an update that points to the official app, or it is unpublished. The code can be contributed upstream |
 | **Unplanned disruptions** (closures, strikes, system outages) are exactly when students need answers | Medium | High | Get help now and urgent notices are designed for this. An emergency publisher role. System status messages. The web version is reachable without an install |
-| **Vendor lock-in or loss of maintainers** | Medium | High | Open standards (JSON Schema, a static bundle). An open-source CMS. Documented pipelines. UPNG owns all accounts and repositories. Handover is part of each phase's exit criteria |
+| **Vendor lock-in or loss of maintainers** | Medium | High | Open standards (JSON Schema, a static bundle). Plain Markdown and JSON content. Documented pipelines. UPNG owns all accounts and repositories. Handover is part of each phase's exit criteria |
 
 ### 7.4 What needs UPNG sign-off before build (Phase 0 gates)
 
@@ -686,7 +677,7 @@ Content work runs **in parallel from sprint 1**. In practice, content readiness,
 - [ ] Product owner and central content lead named
 - [ ] Owner and reviewer named for each of the top 30 tasks
 - [ ] Store accounts (Google Play, Apple) under UPNG, and a `upng.ac.pg` subdomain allocated
-- [ ] CMS hosting decision (UPNG ICT or managed) and an SSO arrangement
+- [ ] Content hosting decision (UPNG ICT or managed CDN) and a change-request channel for offices
 - [ ] Review windows and urgent-publishing policy approved
 - [ ] Privacy policy for the app approved (Phase 1 collects no personal data, only aggregate analytics)
 - [ ] Transition plan agreed with the author of the unofficial app
@@ -701,7 +692,7 @@ Content work runs **in parallel from sprint 1**. In practice, content readiness,
 | Self-contained and actionable for tech and design teams | Decisions in §0; architecture, repository layout and budgets in §3; content types and workflow in §4; tokens and component specs in §5; sprint order in §6 |
 | Concrete, student-centred UX for low-data and variable connectivity | Task-based IA (§2.2), six concrete flows (§2.4), screen templates (§2.5), the connectivity behaviour table (§2.6), performance budgets (§3.4) |
 | Branding that respects official identity and is practical | Crest rules, caveats and licensing (§5.1); a contrast-checked palette and tokens (§5.2); formal-but-light typography (§5.3) |
-| A content system staff can realistically run | Structured fields, Google SSO, role-based review, reminders, one-click re-confirmation, preview and rollback (§4) |
+| A content system staff can realistically run | Offices only send and sign off changes; a small content team edits, reviews and publishes with validation, preview and rollback. Staff self-publishing is deferred but designed for (§4) |
 | A coherent, maintainable multi-platform strategy | KMP shared core, Compose MP for mobile, a static web from the same signed bundle, schema-generated types, no custom backend in Phase 1 (§3) |
 | Explicit assumptions and open questions | §7.1–7.4 |
 | Goes beyond the existing app where students clearly benefit | Get help now, key dates and "Right now" cards, decision helpers, the new-student checklist, freshness expiry, signed content, shareable web URLs, a feedback loop and a content health dashboard |

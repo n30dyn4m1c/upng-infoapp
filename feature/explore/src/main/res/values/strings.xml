@@ -1,15 +1,21 @@
 <resources>
-    <string name="explore_title">Explore</string>
-    <string name="explore_topics">Topics</string>
+    <string name="explore_title">Browse</string>
+    <string name="explore_search">Search</string>
+    <string name="explore_topics">What do you need to do?</string>
     <string name="explore_all_systems">All UPNG systems</string>
-    <string name="explore_all_systems_summary">Student Portal, Moodle, email and more</string>
-    <string name="explore_all_faqs">All FAQs</string>
+    <string name="explore_all_systems_summary">Student Portal, Moodle, email, library catalogue</string>
+    <string name="explore_contacts">Offices and contacts</string>
+    <string name="explore_contacts_summary">Phone numbers, hours and where to go</string>
+    <string name="explore_checklist">New student checklist</string>
+    <string name="explore_checklist_summary">Everything to do at the start of the year</string>
+    <string name="explore_all_faqs">All questions</string>
     <string name="explore_all_faqs_summary">Common questions, answered</string>
     <string name="topic_guides">Guides</string>
     <string name="topic_faqs">Questions</string>
+    <string name="topic_contacts">Who can help</string>
     <string name="topic_links">Official links</string>
     <string name="topic_empty_title">Coming soon</string>
-    <string name="topic_empty_message">There are no guides for this topic yet. Until there are, check the official UPNG website.</string>
+    <string name="topic_empty_message">There are no guides here yet. Until there are, check the official UPNG website.</string>
     <string name="topic_empty_action">Open the UPNG website</string>
     <string name="systems_intro">These open in your browser, so you can see the address and use saved passwords. This app never asks for your passwords.</string>
     <string name="not_found_title">Not found</string>

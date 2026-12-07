@@ -1,6 +1,17 @@
 # Content
 
-All student-facing content (topics, guides, FAQs, links, surveys) is data, not code. Editors can change it without an app release.
+All student-facing content (task groups, guides, FAQs, links, contacts, key dates, the checklist and surveys) is data, not code. The content team can change it without an app release.
+
+## Who changes content (this phase)
+
+UPNG staff do **not** publish into the app themselves yet (proposal section 4). Offices send changes to the content team and sign them off:
+
+1. An office emails or sends a form to the content lead with the change.
+2. A content editor edits `seed-content/` and runs `python3 scripts/build_seed.py`.
+3. The change is reviewed by a second person. The description records who in the office signed it off, and when.
+4. On merge, the bundle is rebuilt and published. Phones pick it up on their next sync.
+
+`build_seed.py` prints guides that are past or near their `reviewDue` date. Send that list to the owning offices each week, and update `reviewedAt` (and `reviewDue`) when they confirm a guide is still accurate.
 
 ## Bundle format (schema version 1)
 
@@ -13,6 +24,9 @@ guides.<hash>.json
 faqs.<hash>.json
 links.<hash>.json
 surveys.<hash>.json
+contacts.<hash>.json
+dates.<hash>.json
+checklist.<hash>.json
 ```
 
 `manifest.json`:
@@ -30,14 +44,26 @@ surveys.<hash>.json
 
 The app fetches `manifest.json` with `If-None-Match`, compares each collection's `hash` with the one stored on the phone, downloads only changed files, and replaces those tables in one Room transaction. Collection files are content-addressed, so hosting can cache them forever. A bundle with a higher `schemaVersion` or a `minAppVersion` above the installed app is skipped.
 
-Item fields are defined by the DTOs in `core/network/src/main/kotlin/app/upnghub/core/network/BundleDtos.kt`. Unknown fields are ignored, so new optional fields don't break older apps.
+Item fields are defined by the DTOs in `core/network/src/main/kotlin/app/upnghub/core/network/BundleDtos.kt`. Unknown fields and collections are ignored, so new optional fields don't break older apps. The `contacts`, `dates` and `checklist` collections and the new guide fields were added this way, without changing the schema version.
 
 ## Seed content (bundled in the APK)
 
 The app ships a snapshot in `app/src/main/assets/seed/`, imported on first launch and whenever an app update brings a newer snapshot. Its source is `seed-content/`:
 
-- `topics.json`, `faqs.json`, `links.json`, `surveys.json`: JSON arrays.
-- `guides/*.md`: one Markdown file per guide, with front matter (`slug`, `topic`, `title`, `summary`, `owner`, `reviewedAt`, `related`, `popular`).
+- `topics.json`: the task groups shown in Browse (for example "Start and enrol", "Money and fees").
+- `guides/*.md`: one Markdown file per guide, with front matter:
+  - `slug`, `topic` (task group), `title`, `summary`, `owner` (the office), `reviewedAt`
+  - `inShort` (required, at most 300 characters): the answer shown first, in a gold card
+  - `reviewDue`: when the owning office must re-check it. Students see a warning 30 days after this date
+  - `links`, `contacts`: ids shown under "Forms and links" and "Who can help"
+  - `keywords`: local terms and synonyms for search ("uis, portal, erp"). Indexed, never shown
+  - `campuses` (`waigani`, `taurama`, `open-college`) and `students` (`new`, `continuing`, `postgraduate`): leave out for everyone
+  - `related`, `popular`
+- `faqs.json`, `surveys.json`: JSON arrays.
+- `links.json`: systems and documents. `campuses` limits a link to some campuses (for example one Moodle site each). For documents, set `fileType` and `sizeBytes` so students see the download size first.
+- `contacts.json`: offices and emergency services. `urgent: true` puts a contact on **Get help now**. Use `note` for caveats such as a number that is still being confirmed. Always set `source` and `reviewedAt`.
+- `dates.json`: key dates from official notices (`start`, optional `end`, `detail`, `guide`, `source`). Dates within 21 days appear on Home under "Right now".
+- `checklist.json`: the new-student checklist, in order, each step linking to a guide.
 
 After editing, regenerate and commit the assets:
 
@@ -45,12 +71,12 @@ After editing, regenerate and commit the assets:
 python3 scripts/build_seed.py
 ```
 
-The script checks for duplicate ids, unknown topics, broken `related` and `loginGuide` references, and non-HTTPS links. CI fails if the committed assets are out of date.
+The script checks for duplicate ids, unknown topics, campuses and student types, broken references between guides, links, contacts, dates and the checklist, a missing or too-long `inShort`, bad dates, phone numbers that aren't digits, and non-HTTPS links. It also fails if the compressed bundle is over its 300 KB budget. CI fails if the committed assets are out of date.
 
 ## Sources and accuracy
 
-The seed is drawn from UPNG's public pages (registration instructions, the student email activation guide). Every guide shows a "Last checked" date and its source. Topics without verified information show a "Coming soon" state that links to the official website rather than guessing.
+The seed is drawn from UPNG's public pages (registration instructions, the student email activation guide). Every guide shows its owning office, a "Checked" date and its review date. Task groups without verified information show a "Coming soon" state that links to the official website rather than guessing. Never add a phone number, date or amount that isn't on an official UPNG page or confirmed by the owning office. The national emergency numbers come from the Australian Government's Smartraveller service and are marked as being confirmed by UPNG Security.
 
-## Next step: the content repository
+## Later: staff self-publishing
 
-The plan moves content to its own repository (`upng-hub-content`) with Decap CMS, JSON Schemas, and a GitHub Actions workflow that builds this same bundle format and deploys it to Firebase Hosting. `scripts/build_seed.py` is a minimal version of that build step.
+When offices are ready to publish their own content, a headless CMS (Directus is recommended) can be put in front of the same pipeline. It writes the same bundle, so the apps don't change. See proposal section 4.5.

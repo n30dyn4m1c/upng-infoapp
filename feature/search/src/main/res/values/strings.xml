@@ -1,10 +1,12 @@
 <resources>
-    <string name="search_hint">Search guides, FAQs and links</string>
+    <string name="search_hint">Search guides, offices and systems</string>
     <string name="search_back">Back</string>
     <string name="search_clear">Clear search</string>
     <string name="search_no_results_title">No matches</string>
-    <string name="search_no_results_message">Try fewer or shorter words, such as \"fees\" or \"email\".</string>
-    <string name="search_group_topics">Topics</string>
+    <string name="search_no_results_message">Try fewer or shorter words, such as \"fees\", \"email\" or \"clinic\".</string>
+    <string name="search_group_topics">Task groups</string>
+    <string name="search_group_contacts">Offices and contacts</string>
+    <string name="search_suggestions">Popular right now</string>
     <string name="search_group_guides">Guides</string>
     <string name="search_group_faqs">Questions</string>
     <string name="search_group_links">Links</string>

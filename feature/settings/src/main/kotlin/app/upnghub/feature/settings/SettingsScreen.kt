@@ -8,19 +8,17 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DataSaverOn
+import androidx.compose.material.icons.outlined.Feedback
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.Poll
 import androidx.compose.material.icons.outlined.Sync
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,27 +30,43 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.upnghub.core.data.SyncResult
 import app.upnghub.core.designsystem.HubIcons
+import app.upnghub.core.designsystem.MetaText
 import app.upnghub.core.designsystem.SectionHeader
 import app.upnghub.core.designsystem.Spacing
 import app.upnghub.core.model.ContentSource
+import app.upnghub.core.ui.HubTopBar
+import app.upnghub.core.ui.ProfileQuestions
 import app.upnghub.core.ui.formattedDate
 import app.upnghub.core.ui.formattedDateTime
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** Settings, opened from Home's top bar. */
 @Composable
-fun MoreScreen(
+fun SettingsScreen(
     appVersion: String,
+    onBack: () -> Unit,
     onOpenSurveys: () -> Unit,
     onOpenFaqs: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenPrivacy: () -> Unit,
+    onReportProblem: () -> Unit,
     viewModel: MoreViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.more_title)) }) }) { padding ->
+    Scaffold(topBar = { HubTopBar(stringResource(R.string.more_title), onBack = onBack) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState())) {
+            SectionHeader(stringResource(R.string.settings_you))
+            MetaText(
+                stringResource(R.string.settings_you_summary),
+                Modifier.padding(horizontal = Spacing.m),
+            )
+            ProfileQuestions(
+                profile = state.profile,
+                onChange = viewModel::setProfile,
+                modifier = Modifier.padding(Spacing.m),
+            )
+            HorizontalDivider()
             ListItem(
                 headlineContent = { Text(stringResource(R.string.more_surveys)) },
                 leadingContent = { Icon(Icons.Outlined.Poll, contentDescription = null) },
@@ -119,6 +133,12 @@ fun MoreScreen(
 
             SectionHeader(stringResource(R.string.more_about_section))
             ListItem(
+                headlineContent = { Text(stringResource(R.string.settings_report)) },
+                supportingContent = { Text(stringResource(R.string.settings_report_summary)) },
+                leadingContent = { Icon(Icons.Outlined.Feedback, contentDescription = null) },
+                modifier = Modifier.clickable(onClick = onReportProblem),
+            )
+            ListItem(
                 headlineContent = { Text(stringResource(R.string.more_about)) },
                 supportingContent = { Text(stringResource(R.string.more_version, appVersion)) },
                 leadingContent = { Icon(Icons.Outlined.Info, contentDescription = null) },
@@ -129,12 +149,7 @@ fun MoreScreen(
                 leadingContent = { Icon(Icons.Outlined.Policy, contentDescription = null) },
                 modifier = Modifier.clickable(onClick = onOpenPrivacy),
             )
-            Text(
-                stringResource(R.string.more_unofficial),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(Spacing.m),
-            )
+            MetaText(stringResource(R.string.more_official_notices), Modifier.padding(Spacing.m))
         }
     }
 }

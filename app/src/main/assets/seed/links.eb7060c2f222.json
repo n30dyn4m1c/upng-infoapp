@@ -6,17 +6,20 @@
   "order": 1,
   "system": true,
   "title": "Student Portal (UIS)",
-  "topic": "registration",
+  "topic": "start",
   "url": "https://uis.upng.ac.pg/"
  },
  {
+  "campuses": [
+   "waigani"
+  ],
   "description": "Online learning for Waigani campus courses",
   "id": "moodle-waigani",
   "loginGuide": "using-moodle",
   "order": 2,
   "system": true,
   "title": "Moodle (Waigani)",
-  "topic": "academic",
+  "topic": "study",
   "url": "https://moodle.upng.ac.pg"
  },
  {
@@ -26,7 +29,7 @@
   "order": 3,
   "system": true,
   "title": "Student email",
-  "topic": "ict",
+  "topic": "accounts",
   "url": "https://mail.google.com/"
  },
  {
@@ -36,27 +39,33 @@
   "order": 4,
   "system": true,
   "title": "Announcements",
-  "topic": "getting-started",
+  "topic": "start",
   "url": "https://www.upng.ac.pg/announcements"
  },
  {
+  "campuses": [
+   "taurama"
+  ],
   "description": "Online learning for the School of Medicine and Health Sciences, Taurama campus",
   "id": "moodle-taurama",
   "loginGuide": "using-moodle",
   "order": 5,
   "system": true,
   "title": "Moodle (Taurama)",
-  "topic": "academic",
+  "topic": "study",
   "url": "https://smhs.upng.ac.pg"
  },
  {
+  "campuses": [
+   "open-college"
+  ],
   "description": "Online learning for Open College students",
   "id": "moodle-open-college",
   "loginGuide": "using-moodle",
   "order": 6,
   "system": true,
   "title": "Moodle (Open College)",
-  "topic": "academic",
+  "topic": "study",
   "url": "https://ocmoodle.upng.ac.pg/login/index.php"
  },
  {
@@ -66,7 +75,7 @@
   "order": 7,
   "system": true,
   "title": "UPNG website",
-  "topic": "campuses-contacts",
+  "topic": null,
   "url": "https://www.upng.ac.pg/"
  },
  {
@@ -76,47 +85,125 @@
   "order": 8,
   "system": true,
   "title": "Online Learning FAQ",
-  "topic": "academic",
+  "topic": "study",
   "url": "https://upng.ac.pg/online-learning/online-learning-faq"
  },
  {
   "description": "UPNG's step-by-step manual for fee payment and online registration",
+  "fileType": "pdf",
   "id": "pay-and-register-manual",
   "loginGuide": null,
   "order": 20,
+  "sizeBytes": 1236187,
   "system": false,
   "title": "How to pay and register online (PDF)",
-  "topic": "registration",
+  "topic": "start",
   "url": "https://upng.ac.pg/images/documents/Steps_to_pay_and_register_online.pdf"
  },
  {
   "description": "Official instructions, including how your first password is formed",
+  "fileType": "pdf",
   "id": "email-activation-pdf",
   "loginGuide": null,
   "order": 21,
+  "sizeBytes": 53609,
   "system": false,
   "title": "Steps to activate your student email (PDF)",
-  "topic": "ict",
+  "topic": "accounts",
   "url": "https://www.upng.ac.pg/images/documents/Steps-to-Activate-UPNG-Student-Email-Account.pdf.pdf"
  },
  {
   "description": "Terms that apply to paying fees online",
+  "fileType": "pdf",
   "id": "online-payment-terms",
   "loginGuide": null,
   "order": 22,
+  "sizeBytes": 425953,
   "system": false,
   "title": "Online payment terms and conditions (PDF)",
-  "topic": "fees",
+  "topic": "money",
   "url": "https://upng.ac.pg/images/documents/Onlinepaymenttermsandconditions.pdf"
  },
  {
   "description": "How the university handles personal information online",
+  "fileType": "pdf",
   "id": "upng-privacy-policy",
   "loginGuide": null,
   "order": 23,
+  "sizeBytes": 703697,
   "system": false,
   "title": "UPNG online privacy policy (PDF)",
-  "topic": "getting-started",
+  "topic": "start",
   "url": "https://upng.ac.pg/images/documents/UPNG_Privacy_Policy.pdf"
+ },
+ {
+  "description": "Search books and resources in all UPNG libraries",
+  "id": "library-catalogue",
+  "loginGuide": "using-the-library",
+  "order": 9,
+  "system": true,
+  "title": "Library catalogue",
+  "topic": "library",
+  "url": "https://upng.softlinkhosting.com.au"
+ },
+ {
+  "description": "Official answers about 2027 fees, scholarships and what changed",
+  "id": "fees-2027-faq",
+  "loginGuide": null,
+  "order": 24,
+  "system": false,
+  "title": "2027 Fee Structure FAQs",
+  "topic": "money",
+  "url": "https://www.upng.ac.pg/admissions/2027-fee-structure-faqs"
+ },
+ {
+  "description": "The University Clinic's services, hours and fees",
+  "id": "health-services-page",
+  "loginGuide": null,
+  "order": 25,
+  "system": false,
+  "title": "Health Services",
+  "topic": "wellbeing",
+  "url": "https://www.upng.ac.pg/about-upng/facilities-services/health-services"
+ },
+ {
+  "description": "About UPNG's libraries and e-resources",
+  "id": "library-services-page",
+  "loginGuide": null,
+  "order": 26,
+  "system": false,
+  "title": "Library Services",
+  "topic": "library",
+  "url": "https://www.upng.ac.pg/about-upng/facilities-services/library-services"
+ },
+ {
+  "description": "Housing, counselling, chaplaincy, catering, sport and student support",
+  "id": "student-services-page",
+  "loginGuide": null,
+  "order": 27,
+  "system": false,
+  "title": "Student Services",
+  "topic": "wellbeing",
+  "url": "https://www.upng.ac.pg/about-upng/facilities-services/student-services"
+ },
+ {
+  "description": "Living on campus",
+  "id": "halls-of-residence-page",
+  "loginGuide": null,
+  "order": 28,
+  "system": false,
+  "title": "Halls of Residence",
+  "topic": "campus-life",
+  "url": "https://www.upng.ac.pg/about-upng/facilities-services/student-services/halls-of-residence"
+ },
+ {
+  "description": "Campus security, 24 hours a day",
+  "id": "security-page",
+  "loginGuide": null,
+  "order": 29,
+  "system": false,
+  "title": "Uniforce Security Services",
+  "topic": "campus-life",
+  "url": "https://www.upng.ac.pg/about-upng/facilities-services/uniforce-security-services"
  }
 ]

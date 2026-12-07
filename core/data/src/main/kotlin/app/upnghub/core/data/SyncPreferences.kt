@@ -7,6 +7,10 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import app.upnghub.core.model.Campus
+import app.upnghub.core.model.StudentProfile
+import app.upnghub.core.model.StudentType
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
@@ -24,7 +28,10 @@ internal data class SyncMetadata(
     val source: String?,
 )
 
-/** Small key-value settings: sync bookkeeping and user preferences. */
+/**
+ * Small key-value settings: sync bookkeeping, and the student's own data (setup answers, saved
+ * guides, checklist progress). Student data stays on the phone and is never sent anywhere.
+ */
 @Singleton
 class HubPreferences @Inject constructor(
     @ApplicationContext context: Context,
@@ -37,6 +44,12 @@ class HubPreferences @Inject constructor(
         val lastSyncedAt = longPreferencesKey("last_synced_at")
         val source = stringPreferencesKey("content_source")
         val dataSaver = booleanPreferencesKey("data_saver")
+        val campus = stringPreferencesKey("profile_campus")
+        val studentType = stringPreferencesKey("profile_student_type")
+        val setupDone = booleanPreferencesKey("setup_done")
+        val savedGuides = stringSetPreferencesKey("saved_guides")
+        val checklistDone = stringSetPreferencesKey("checklist_done")
+        val checklistHidden = booleanPreferencesKey("checklist_hidden")
     }
 
     internal val syncMetadata: Flow<SyncMetadata> = store.data.map {
@@ -63,5 +76,45 @@ class HubPreferences @Inject constructor(
 
     suspend fun setDataSaver(enabled: Boolean) {
         store.edit { it[Keys.dataSaver] = enabled }
+    }
+
+    val profile: Flow<StudentProfile> = store.data.map {
+        StudentProfile(Campus.fromId(it[Keys.campus]), StudentType.fromId(it[Keys.studentType]))
+    }
+
+    /** Whether the student has answered or skipped the two setup questions. */
+    val setupDone: Flow<Boolean> = store.data.map { it[Keys.setupDone] ?: false }
+
+    suspend fun saveProfile(profile: StudentProfile) {
+        store.edit {
+            if (profile.campus != null) it[Keys.campus] = profile.campus.id else it.remove(Keys.campus)
+            if (profile.studentType != null) it[Keys.studentType] = profile.studentType.id else it.remove(Keys.studentType)
+            it[Keys.setupDone] = true
+        }
+    }
+
+    val savedGuides: Flow<Set<String>> = store.data.map { it[Keys.savedGuides] ?: emptySet() }
+
+    suspend fun setGuideSaved(slug: String, saved: Boolean) {
+        store.edit {
+            val current = it[Keys.savedGuides] ?: emptySet()
+            it[Keys.savedGuides] = if (saved) current + slug else current - slug
+        }
+    }
+
+    val checklistDone: Flow<Set<String>> = store.data.map { it[Keys.checklistDone] ?: emptySet() }
+
+    suspend fun setChecklistItemDone(id: String, done: Boolean) {
+        store.edit {
+            val current = it[Keys.checklistDone] ?: emptySet()
+            it[Keys.checklistDone] = if (done) current + id else current - id
+        }
+    }
+
+    /** The student dismissed the checklist card on Home. It stays available from Browse and Saved. */
+    val checklistHidden: Flow<Boolean> = store.data.map { it[Keys.checklistHidden] ?: false }
+
+    suspend fun setChecklistHidden(hidden: Boolean) {
+        store.edit { it[Keys.checklistHidden] = hidden }
     }
 }
