@@ -502,7 +502,7 @@ The existing 9 guides, FAQs and links are mapped into the new types by script (f
    - "UPNG" lettering in brand blue.
 
    Each option needs explicit approval, so prepare all three for stakeholders.
-8. **Motto.** Show the university motto on the launch screen footer and on About, in the official wording and language exactly as supplied by UPNG. Do not translate it, paraphrase it, or use it in marketing-style headlines. *(The exact wording still has to be supplied. This proposal deliberately does not reproduce it from unofficial sources.)*
+8. **Motto: "Premier University of PNG and the Pacific".** Show it in exactly this wording (no abbreviation, paraphrase or translation) in three places: under the wordmark on the launch screen, on About, and as the subtitle of the store listings and the website's footer. Set it in the body sans-serif, in `text.muted` or brown, at Small size (14 sp). It sits below the crest and wordmark and never above them. Don't put it on everyday screens, inside notices, or in marketing-style headlines. When it appears next to the crest, it follows the same clear-space rule.
 
 **Licensing and usage caveats**
 
@@ -630,7 +630,7 @@ Content work runs **in parallel from sprint 1**. In practice, content readiness,
 **Brand and authority**
 
 - Which office approves use of the crest, name and motto? Is there a written brand guideline with exact colour values, a reversed crest, minimum sizes and an official typeface?
-- What is the exact official wording of the motto, and in which language should it appear?
+- The motto "Premier University of PNG and the Pacific" is confirmed. Does the brand guideline say how to style it (capitalisation, "PNG" or "Papua New Guinea", placement with the crest)?
 - Is the crest registered with IPOPNG? Who handles takedowns of fake apps?
 - Which app icon option is approved (section 5.1, rule 7)?
 - Who owns the Google Play and Apple developer accounts? Do these accounts exist, and is the D-U-N-S number or organisation verification in place?
