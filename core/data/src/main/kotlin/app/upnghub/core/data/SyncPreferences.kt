@@ -87,8 +87,8 @@ class HubPreferences @Inject constructor(
 
     suspend fun saveProfile(profile: StudentProfile) {
         store.edit {
-            if (profile.campus != null) it[Keys.campus] = profile.campus.id else it.remove(Keys.campus)
-            if (profile.studentType != null) it[Keys.studentType] = profile.studentType.id else it.remove(Keys.studentType)
+            profile.campus?.let { c -> it[Keys.campus] = c.id } ?: it.remove(Keys.campus)
+            profile.studentType?.let { t -> it[Keys.studentType] = t.id } ?: it.remove(Keys.studentType)
             it[Keys.setupDone] = true
         }
     }

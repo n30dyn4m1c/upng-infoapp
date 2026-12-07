@@ -23,6 +23,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
@@ -93,12 +94,13 @@ fun HubApp(deepLink: NavKey?, onDeepLinkHandled: () -> Unit, appVersion: String,
     // The tab that owns the current screen: the last top-level key on the stack.
     val currentTab = backStack.lastOrNull { it in TopLevelKeys } ?: HomeKey
     val openGetHelp: () -> Unit = { if (backStack.lastOrNull() != GetHelpKey) backStack.add(GetHelpKey) }
+    val resources = LocalResources.current
     val reportSubject = stringResource(R.string.report_subject_general)
     val reportBody = stringResource(R.string.report_body, appVersion)
     val reportProblem: (String?) -> Unit = { page ->
         context.reportProblem(
             feedbackEmail = feedbackEmail,
-            subject = page?.let { context.getString(R.string.report_subject, it) } ?: reportSubject,
+            subject = page?.let { resources.getString(R.string.report_subject, it) } ?: reportSubject,
             body = reportBody,
         )
     }
