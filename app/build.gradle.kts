@@ -17,6 +17,8 @@ if (hasFirebaseConfig) {
 }
 
 val contentBaseUrl: String = providers.gradleProperty("upng.contentBaseUrl").orNull.orEmpty()
+// Where "Report a problem" sends email. Blank opens UPNG's Contact Us page instead.
+val feedbackEmail: String = providers.gradleProperty("upng.feedbackEmail").orNull.orEmpty()
 
 android {
     namespace = "app.upnghub"
@@ -32,6 +34,7 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         buildConfigField("String", "CONTENT_BASE_URL", "\"$contentBaseUrl\"")
+        buildConfigField("String", "FEEDBACK_EMAIL", "\"$feedbackEmail\"")
         buildConfigField("boolean", "FIREBASE_CONFIGURED", hasFirebaseConfig.toString())
     }
 
@@ -74,6 +77,10 @@ dependencies {
     implementation(project(":feature:search"))
     implementation(project(":feature:surveys"))
     implementation(project(":feature:settings"))
+    implementation(project(":feature:help"))
+    implementation(project(":feature:dates"))
+    implementation(project(":feature:saved"))
+    implementation(project(":feature:onboarding"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

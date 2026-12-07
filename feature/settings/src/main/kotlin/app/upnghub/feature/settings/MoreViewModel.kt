@@ -8,6 +8,7 @@ import app.upnghub.core.data.SyncManager
 import app.upnghub.core.data.SyncResult
 import app.upnghub.core.data.SyncScheduler
 import app.upnghub.core.model.ContentStatus
+import app.upnghub.core.model.StudentProfile
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -22,6 +23,7 @@ data class MoreUiState(
     val dataSaver: Boolean = false,
     val syncing: Boolean = false,
     val lastResult: SyncResult? = null,
+    val profile: StudentProfile = StudentProfile(),
 )
 
 @HiltViewModel
@@ -38,8 +40,9 @@ class MoreViewModel @Inject constructor(
         preferences.dataSaver,
         syncManager.state,
         lastResult,
-    ) { status, dataSaver, sync, result ->
-        MoreUiState(status, dataSaver, sync.isSyncing, result)
+        preferences.profile,
+    ) { status, dataSaver, sync, result, profile ->
+        MoreUiState(status, dataSaver, sync.isSyncing, result, profile)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MoreUiState())
 
     fun setDataSaver(enabled: Boolean) {
@@ -47,6 +50,10 @@ class MoreViewModel @Inject constructor(
             preferences.setDataSaver(enabled)
             scheduler.schedule()
         }
+    }
+
+    fun setProfile(profile: StudentProfile) {
+        viewModelScope.launch { preferences.saveProfile(profile) }
     }
 
     fun checkForUpdates() {

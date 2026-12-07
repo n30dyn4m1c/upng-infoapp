@@ -6,7 +6,10 @@ import app.upnghub.core.database.CollectionStateEntity
 import app.upnghub.core.database.ContentDao
 import app.upnghub.core.network.Collections
 import app.upnghub.core.network.ContentClient
+import app.upnghub.core.network.ChecklistItemDto
+import app.upnghub.core.network.ContactDto
 import app.upnghub.core.network.FaqDto
+import app.upnghub.core.network.KeyDateDto
 import app.upnghub.core.network.GuideDto
 import app.upnghub.core.network.LinkDto
 import app.upnghub.core.network.ManifestDto
@@ -157,6 +160,9 @@ class SyncManager @Inject internal constructor(
             faqs = load(Collections.FAQS, FaqDto.serializer()),
             links = load(Collections.LINKS, LinkDto.serializer()),
             surveys = load(Collections.SURVEYS, SurveyDto.serializer()),
+            contacts = load(Collections.CONTACTS, ContactDto.serializer()),
+            dates = load(Collections.DATES, KeyDateDto.serializer()),
+            checklist = load(Collections.CHECKLIST, ChecklistItemDto.serializer()),
             states = names.map { name ->
                 val ref = manifest.collections.getValue(name)
                 CollectionStateEntity(name, ref.hash, ref.count)

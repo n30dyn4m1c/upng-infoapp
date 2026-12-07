@@ -26,6 +26,19 @@ data class GuideEntity(
     /** Related guide slugs, comma separated. */
     val related: String,
     val popular: Boolean,
+    val inShort: String,
+    /** ISO-8601 date, or null. */
+    val reviewDue: String?,
+    /** Link ids, comma separated. */
+    val links: String,
+    /** Contact ids, comma separated. */
+    val contacts: String,
+    /** Campus ids, comma separated. Empty means every campus. */
+    val campuses: String,
+    /** Student type ids, comma separated. Empty means every student. */
+    val students: String,
+    /** Search terms and synonyms, comma separated. Indexed, never shown. */
+    val keywords: String,
 )
 
 @Entity(tableName = "faqs")
@@ -45,6 +58,53 @@ data class LinkEntity(
     val topic: String?,
     val isSystem: Boolean,
     val loginGuide: String?,
+    val sortOrder: Int,
+    /** Campus ids, comma separated. Empty means every campus. */
+    val campuses: String,
+    val fileType: String?,
+    val sizeBytes: Long?,
+)
+
+@Entity(tableName = "contacts")
+data class ContactEntity(
+    @PrimaryKey val id: String,
+    val name: String,
+    val summary: String,
+    /** Newline separated. */
+    val phones: String,
+    /** Newline separated. */
+    val emails: String,
+    /** Newline separated. */
+    val hours: String,
+    val location: String,
+    val topic: String?,
+    val guide: String?,
+    val urgent: Boolean,
+    val sortOrder: Int,
+    val note: String,
+    val source: String?,
+    val reviewedAt: String?,
+)
+
+@Entity(tableName = "key_dates")
+data class KeyDateEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    /** ISO-8601 dates, so they sort as text. */
+    val start: String,
+    val end: String?,
+    val detail: String,
+    val guide: String?,
+    val source: String?,
+    val campuses: String,
+    val students: String,
+)
+
+@Entity(tableName = "checklist")
+data class ChecklistItemEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    val guide: String?,
     val sortOrder: Int,
 )
 

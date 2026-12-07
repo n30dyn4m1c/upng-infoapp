@@ -18,10 +18,13 @@ import javax.inject.Singleton
         FaqEntity::class,
         LinkEntity::class,
         SurveyEntity::class,
+        ContactEntity::class,
+        KeyDateEntity::class,
+        ChecklistItemEntity::class,
         CollectionStateEntity::class,
         SearchIndexEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class HubDatabase : RoomDatabase() {
@@ -36,8 +39,9 @@ object DatabaseModule {
     fun provideDatabase(@ApplicationContext context: Context): HubDatabase =
         Room.databaseBuilder(context, HubDatabase::class.java, "upng-hub.db")
             // All content can be re-imported from the seed and the network, so a destructive
-            // migration loses nothing that matters. User data (bookmarks, survey drafts) will
-            // need real migrations once it exists.
+            // migration loses nothing that matters (the seed is re-imported on the next launch).
+            // Student data (saved guides, checklist progress, setup answers) lives in DataStore,
+            // not in this database, so it survives.
             .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
 

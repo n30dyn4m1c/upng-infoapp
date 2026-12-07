@@ -9,11 +9,15 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.ContactPhone
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Construction
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -30,9 +34,12 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.upnghub.core.designsystem.EmptyState
 import app.upnghub.core.designsystem.HubIcons
+import app.upnghub.core.designsystem.HubThemeTokens
 import app.upnghub.core.designsystem.SectionHeader
 import app.upnghub.core.designsystem.Spacing
+import app.upnghub.core.ui.ContactCard
 import app.upnghub.core.ui.FaqItem
+import app.upnghub.core.ui.GetHelpAction
 import app.upnghub.core.ui.GuideRow
 import app.upnghub.core.ui.HubTopBar
 import app.upnghub.core.ui.LinkRow
@@ -44,10 +51,25 @@ fun ExploreScreen(
     onOpenTopic: (String) -> Unit,
     onOpenSystems: () -> Unit,
     onOpenFaqs: () -> Unit,
+    onOpenContacts: () -> Unit,
+    onOpenChecklist: () -> Unit,
+    onOpenSearch: () -> Unit,
     viewModel: ExploreViewModel = hiltViewModel(),
 ) {
     val topics by viewModel.topics.collectAsStateWithLifecycle()
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.explore_title)) }) }) { padding ->
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.explore_title)) },
+                actions = {
+                    IconButton(onClick = onOpenSearch) {
+                        Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.explore_search))
+                    }
+                    GetHelpAction()
+                },
+            )
+        },
+    ) { padding ->
         val list = topics
         if (list == null) {
             Loading(Modifier.padding(padding))
@@ -60,6 +82,22 @@ fun ExploreScreen(
                     supportingContent = { Text(stringResource(R.string.explore_all_systems_summary)) },
                     leadingContent = { Icon(Icons.Outlined.Apps, contentDescription = null) },
                     modifier = Modifier.clickable(onClick = onOpenSystems),
+                )
+            }
+            item {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.explore_contacts)) },
+                    supportingContent = { Text(stringResource(R.string.explore_contacts_summary)) },
+                    leadingContent = { Icon(Icons.Outlined.ContactPhone, contentDescription = null) },
+                    modifier = Modifier.clickable(onClick = onOpenContacts),
+                )
+            }
+            item {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.explore_checklist)) },
+                    supportingContent = { Text(stringResource(R.string.explore_checklist_summary)) },
+                    leadingContent = { Icon(Icons.Outlined.Checklist, contentDescription = null) },
+                    modifier = Modifier.clickable(onClick = onOpenChecklist),
                 )
             }
             item {
@@ -77,7 +115,7 @@ fun ExploreScreen(
                     headlineContent = { Text(topic.title) },
                     supportingContent = topic.summary.takeIf { it.isNotBlank() }?.let { { Text(it) } },
                     leadingContent = {
-                        Icon(HubIcons.topic(topic.icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Icon(HubIcons.topic(topic.icon), contentDescription = null, tint = HubThemeTokens.brand.formalAccent)
                     },
                     trailingContent = { Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null) },
                     modifier = Modifier.clickable { onOpenTopic(topic.slug) },
@@ -115,7 +153,7 @@ fun TopicScreen(
                             )
                         }
                     }
-                    if (detail.guides.isEmpty() && detail.faqs.isEmpty() && detail.links.isEmpty()) {
+                    if (detail.guides.isEmpty() && detail.faqs.isEmpty() && detail.links.isEmpty() && detail.contacts.isEmpty()) {
                         item {
                             EmptyState(
                                 icon = Icons.Outlined.Construction,
@@ -136,6 +174,16 @@ fun TopicScreen(
                     if (detail.faqs.isNotEmpty()) {
                         item { SectionHeader(stringResource(R.string.topic_faqs)) }
                         items(detail.faqs, key = { "f-" + it.id }) { FaqItem(it) }
+                    }
+                    if (detail.contacts.isNotEmpty()) {
+                        item { SectionHeader(stringResource(R.string.topic_contacts)) }
+                        items(detail.contacts, key = { "c-" + it.id }) {
+                            ContactCard(
+                                it,
+                                onOpenGuide = onOpenGuide,
+                                modifier = Modifier.padding(horizontal = Spacing.m, vertical = Spacing.xs),
+                            )
+                        }
                     }
                     if (detail.links.isNotEmpty()) {
                         item { SectionHeader(stringResource(R.string.topic_links)) }

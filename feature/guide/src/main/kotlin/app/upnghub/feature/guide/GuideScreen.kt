@@ -1,13 +1,17 @@
 package app.upnghub.feature.guide
 
 import android.content.Intent
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Construction
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.CircularProgressIndicator
@@ -17,6 +21,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -25,14 +30,21 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.upnghub.core.designsystem.EmptyState
+import app.upnghub.core.designsystem.InShortCard
+import app.upnghub.core.designsystem.MetaText
 import app.upnghub.core.designsystem.SectionHeader
 import app.upnghub.core.designsystem.Spacing
+import app.upnghub.core.designsystem.WarningBanner
+import app.upnghub.core.model.Freshness
 import app.upnghub.core.model.Guide
+import app.upnghub.core.ui.ContactCard
 import app.upnghub.core.ui.GuideRow
 import app.upnghub.core.ui.HubTopBar
+import app.upnghub.core.ui.LinkRow
 import app.upnghub.core.ui.MarkdownText
 import app.upnghub.core.ui.formatted
 
@@ -41,12 +53,14 @@ fun GuideScreen(
     slug: String,
     onBack: () -> Unit,
     onOpenGuide: (String) -> Unit,
+    onReportProblem: (title: String) -> Unit,
     viewModel: GuideViewModel = hiltViewModel<GuideViewModel, GuideViewModel.Factory> { it.create(slug) },
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val ready = state as? GuideUiState.Ready
     val shareTitle = stringResource(R.string.guide_share)
+    val shareFooter = stringResource(R.string.guide_share_footer)
     Scaffold(
         topBar = {
             HubTopBar(
@@ -54,11 +68,17 @@ fun GuideScreen(
                 onBack = onBack,
                 actions = {
                     if (ready != null) {
+                        IconButton(onClick = { viewModel.setSaved(!ready.saved) }) {
+                            Icon(
+                                if (ready.saved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                                contentDescription = stringResource(if (ready.saved) R.string.guide_unsave else R.string.guide_save),
+                            )
+                        }
                         IconButton(onClick = {
                             val send = Intent(Intent.ACTION_SEND)
                                 .setType("text/plain")
                                 .putExtra(Intent.EXTRA_SUBJECT, ready.guide.title)
-                                .putExtra(Intent.EXTRA_TEXT, ready.guide.shareText())
+                                .putExtra(Intent.EXTRA_TEXT, ready.guide.shareText(shareFooter))
                             context.startActivity(Intent.createChooser(send, shareTitle))
                         }) {
                             Icon(Icons.Outlined.Share, contentDescription = shareTitle)
@@ -78,49 +98,92 @@ fun GuideScreen(
                 message = stringResource(R.string.guide_not_found_message),
                 modifier = Modifier.padding(padding),
             )
-            is GuideUiState.Ready -> GuideBody(s, onOpenGuide, Modifier.padding(padding))
+            is GuideUiState.Ready -> GuideBody(s, onOpenGuide, onReportProblem, Modifier.padding(padding))
         }
     }
 }
 
+/** The structured guide template (proposal section 2.5): answer first, detail after. */
 @Composable
-private fun GuideBody(state: GuideUiState.Ready, onOpenGuide: (String) -> Unit, modifier: Modifier) {
+private fun GuideBody(
+    state: GuideUiState.Ready,
+    onOpenGuide: (String) -> Unit,
+    onReportProblem: (String) -> Unit,
+    modifier: Modifier,
+) {
     val guide = state.guide
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        Column(Modifier.padding(horizontal = Spacing.m, vertical = Spacing.s)) {
+        Column(
+            Modifier.padding(horizontal = Spacing.m, vertical = Spacing.s),
+            verticalArrangement = Arrangement.spacedBy(Spacing.m),
+        ) {
             Text(
                 guide.title,
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.semantics { heading() },
             )
-            Text(
-                text = buildString {
-                    append(stringResource(R.string.guide_last_checked, guide.reviewedAt.formatted()))
-                    if (guide.owner.isNotBlank()) append(" · ").append(stringResource(R.string.guide_source, guide.owner))
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = Spacing.xs, bottom = Spacing.m),
-            )
+            if (state.freshness == Freshness.OUT_OF_DATE) {
+                WarningBanner(
+                    stringResource(
+                        R.string.guide_out_of_date,
+                        guide.owner.ifBlank { stringResource(R.string.guide_owner_fallback) },
+                    ),
+                )
+            }
+            if (guide.inShort.isNotBlank()) {
+                InShortCard(title = stringResource(R.string.guide_in_short), text = guide.inShort)
+            }
             MarkdownText(guide.bodyMarkdown)
-            Text(
-                stringResource(R.string.guide_disclaimer),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = Spacing.l),
-            )
         }
+
+        if (state.links.isNotEmpty()) {
+            SectionHeader(stringResource(R.string.guide_links))
+            state.links.forEach { LinkRow(it, onLoginHelp = { slug -> if (slug != guide.slug) onOpenGuide(slug) }) }
+        }
+
+        if (state.contacts.isNotEmpty()) {
+            SectionHeader(stringResource(R.string.guide_who_can_help))
+            Column(
+                Modifier.padding(horizontal = Spacing.m),
+                verticalArrangement = Arrangement.spacedBy(Spacing.s),
+            ) {
+                state.contacts.forEach { contact ->
+                    ContactCard(contact, onOpenGuide = { slug -> if (slug != guide.slug) onOpenGuide(slug) })
+                }
+            }
+        }
+
         if (state.related.isNotEmpty()) {
-            HorizontalDivider(Modifier.padding(top = Spacing.m))
-            SectionHeader(stringResource(R.string.guide_related))
+            SectionHeader(stringResource(R.string.guide_related), Modifier.padding(top = Spacing.s))
             state.related.forEach { GuideRow(it, onClick = { onOpenGuide(it.slug) }) }
+        }
+
+        HorizontalDivider(Modifier.padding(top = Spacing.m))
+        Column(
+            Modifier.padding(Spacing.m),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+        ) {
+            MetaText(
+                buildString {
+                    if (guide.owner.isNotBlank()) append(guide.owner).append(" · ")
+                    append(stringResource(R.string.guide_last_checked, guide.reviewedAt.formatted()))
+                    guide.reviewDue?.let { append(" · ").append(stringResource(R.string.guide_review_due, it.formatted())) }
+                },
+            )
+            MetaText(stringResource(R.string.guide_disclaimer))
+            TextButton(
+                onClick = { onReportProblem(guide.title) },
+                contentPadding = PaddingValues(0.dp),
+            ) {
+                Text(stringResource(R.string.guide_report_problem))
+            }
         }
     }
 }
 
-private fun Guide.shareText(): String = buildString {
+private fun Guide.shareText(footer: String): String = buildString {
     append(title).append("\n\n")
-    if (summary.isNotBlank()) append(summary).append("\n\n")
+    if (inShort.isNotBlank()) append(inShort).append("\n\n")
     append(bodyMarkdown.trim())
-    append("\n\n(Shared from Student Hub, an unofficial guide for UPNG students. Check official UPNG notices for the latest information.)")
+    append("\n\n").append(footer)
 }

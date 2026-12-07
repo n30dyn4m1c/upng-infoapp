@@ -1,11 +1,15 @@
 ---
 slug: staying-safe-online
-topic: ict
+topic: accounts
 title: Staying safe online
 summary: Protect your student accounts from scams and look-alike sites.
-owner: Student Hub editors
+owner: Student app content team
 reviewedAt: 2026-12-06
 related: [activating-your-student-email, logging-in-to-the-student-portal]
+inShort: Official UPNG sites end in upng.ac.pg. Check the address before typing a password, and never share passwords or pay fees outside the Student Portal.
+reviewDue: 2027-06-30
+links: [upng-privacy-policy]
+keywords: [scam, phishing, password, security, fake]
 popular: false
 ---
 ## Check the address

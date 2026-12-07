@@ -1,0 +1,102 @@
+[
+  {
+    "id": "emergency-police",
+    "name": "Police",
+    "summary": "National emergency number for the police",
+    "phones": ["112"],
+    "urgent": true,
+    "order": 1,
+    "note": "National number listed by the Australian Government's Smartraveller service. Some sources also list 000. Being confirmed by UPNG Security.",
+    "source": "https://www.smartraveller.gov.au/destinations/papua-new-guinea",
+    "reviewedAt": "2026-12-07"
+  },
+  {
+    "id": "emergency-ambulance",
+    "name": "Ambulance (St John)",
+    "summary": "Emergency ambulance in Port Moresby",
+    "phones": ["111"],
+    "urgent": true,
+    "order": 2,
+    "note": "National number listed by the Australian Government's Smartraveller service. Being confirmed by UPNG Security.",
+    "source": "https://www.smartraveller.gov.au/destinations/papua-new-guinea",
+    "reviewedAt": "2026-12-07"
+  },
+  {
+    "id": "emergency-fire",
+    "name": "Fire",
+    "summary": "Fire and rescue in Port Moresby",
+    "phones": ["110"],
+    "urgent": true,
+    "order": 3,
+    "note": "National number listed by the Australian Government's Smartraveller service. Being confirmed by UPNG Security.",
+    "source": "https://www.smartraveller.gov.au/destinations/papua-new-guinea",
+    "reviewedAt": "2026-12-07"
+  },
+  {
+    "id": "uniforce-security",
+    "name": "Uniforce Security",
+    "summary": "Guards UPNG's campus and facilities 24 hours a day, 7 days a week",
+    "hours": ["24 hours, 7 days a week"],
+    "topic": "campus-life",
+    "urgent": true,
+    "order": 4,
+    "note": "A direct phone number for Uniforce is being added. Until then, go to the nearest Uniforce officer.",
+    "source": "https://www.upng.ac.pg/about-upng/facilities-services/uniforce-security-services",
+    "reviewedAt": "2026-12-07"
+  },
+  {
+    "id": "health-clinic",
+    "name": "University Clinic",
+    "summary": "Free health care for registered students. Has an ambulance for emergency transport to hospital",
+    "hours": ["Mon–Fri 8:00 am – 4:06 pm (lunch 12–1 pm)", "Weekends and after hours: emergencies only"],
+    "topic": "wellbeing",
+    "guide": "university-clinic",
+    "urgent": true,
+    "order": 5,
+    "source": "https://www.upng.ac.pg/about-upng/facilities-services/health-services",
+    "reviewedAt": "2026-12-07"
+  },
+  {
+    "id": "registrar-bursary",
+    "name": "Registrar's Office and Bursary",
+    "summary": "Fees, overpayments and registration questions",
+    "phones": ["3267321", "3267604", "3267249"],
+    "topic": "start",
+    "guide": "getting-help-with-registration",
+    "order": 10,
+    "source": "https://www.upng.ac.pg/announcements",
+    "reviewedAt": "2026-12-06"
+  },
+  {
+    "id": "asad",
+    "name": "Academic and Student Administration Division (ASAD)",
+    "summary": "Academic records, transcripts, name corrections and graduation applications",
+    "topic": "study",
+    "guide": "graduation",
+    "order": 11,
+    "source": "https://www.upng.ac.pg/announcements/485-2027-graduation-applications-now-open",
+    "reviewedAt": "2026-12-07"
+  },
+  {
+    "id": "library",
+    "name": "Michael Somare Library",
+    "summary": "UPNG's main library, at the Waigani campus",
+    "hours": ["Mon–Thu 8:00 am – 8:00 pm", "Fri 8:00 am – 4:00 pm", "Sat and Sun 12:00 pm – 4:00 pm"],
+    "location": "Waigani campus",
+    "topic": "library",
+    "guide": "using-the-library",
+    "order": 12,
+    "source": "https://www.upng.ac.pg/about-upng/facilities-services/library-services",
+    "reviewedAt": "2026-12-07"
+  },
+  {
+    "id": "student-services",
+    "name": "Student Services",
+    "summary": "Housing, counselling, catering, chaplaincy, sport and student welfare. Based at Waigani, with an office at Taurama",
+    "location": "Waigani campus, and an office at Taurama",
+    "topic": "wellbeing",
+    "order": 13,
+    "source": "https://www.upng.ac.pg/about-upng/facilities-services/student-services",
+    "reviewedAt": "2026-12-07"
+  }
+]

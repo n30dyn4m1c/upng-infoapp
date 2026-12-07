@@ -1,0 +1,51 @@
+[
+ {
+  "icon": "start",
+  "order": 1,
+  "slug": "start",
+  "summary": "First steps, paying fees, registering and official news",
+  "title": "Start and enrol"
+ },
+ {
+  "icon": "fees",
+  "order": 2,
+  "slug": "money",
+  "summary": "Fee amounts, how to pay, sponsors and scholarships",
+  "title": "Money and fees"
+ },
+ {
+  "icon": "academic",
+  "order": 3,
+  "slug": "study",
+  "summary": "Moodle, exams, results and graduation",
+  "title": "Study"
+ },
+ {
+  "icon": "ict",
+  "order": 4,
+  "slug": "accounts",
+  "summary": "Student email, the Student Portal and staying safe online",
+  "title": "Accounts and tech"
+ },
+ {
+  "icon": "library",
+  "order": 5,
+  "slug": "library",
+  "summary": "Opening hours, the catalogue and e-resources",
+  "title": "Library"
+ },
+ {
+  "icon": "services",
+  "order": 6,
+  "slug": "wellbeing",
+  "summary": "The University Clinic, counselling and student services",
+  "title": "Health and support"
+ },
+ {
+  "icon": "campus",
+  "order": 7,
+  "slug": "campus-life",
+  "summary": "Accommodation, safety and getting around",
+  "title": "Campus life"
+ }
+]

@@ -1,11 +1,15 @@
 ---
 slug: getting-help-with-registration
-topic: registration
+topic: start
 title: Getting help with registration and fees
 summary: Where to go and who to call when something goes wrong.
 owner: Registrar's Office
 reviewedAt: 2026-12-06
 related: [how-to-register-online, paying-compulsory-fees]
+inShort: A Registration Help Desk runs during registration. For fee and overpayment questions, call the Bursary's Office or the Registrar's Office.
+reviewDue: 2027-06-30
+contacts: [registrar-bursary]
+keywords: [help desk, phone, call, problem, stuck]
 popular: false
 ---
 ## Registration Help Desk

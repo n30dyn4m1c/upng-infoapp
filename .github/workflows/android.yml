@@ -31,7 +31,7 @@ jobs:
           git diff --exit-code -- app/src/main/assets/seed ':!app/src/main/assets/seed/manifest.json'
 
       - name: Unit tests
-        run: ./gradlew testDebugUnitTest :core:network:test --stacktrace
+        run: ./gradlew testDebugUnitTest :core:network:test :core:model:test --stacktrace
 
       - name: Build debug and release APKs
         run: ./gradlew assembleDebug assembleRelease --stacktrace

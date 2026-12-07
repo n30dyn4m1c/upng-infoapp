@@ -1,12 +1,9 @@
 [
-  {"slug": "getting-started", "title": "Getting started", "icon": "start", "summary": "First steps, orientation and where to find official news", "order": 1},
-  {"slug": "registration", "title": "Registration and enrolment", "icon": "registration", "summary": "Paying fees, registering for courses and getting help", "order": 2},
-  {"slug": "fees", "title": "Fees and finance", "icon": "fees", "summary": "Compulsory fees, payment options and sponsors", "order": 3},
-  {"slug": "academic", "title": "Academic information", "icon": "academic", "summary": "Moodle, online learning, timetables and exams", "order": 4},
-  {"slug": "library", "title": "Library", "icon": "library", "summary": "Borrowing, opening hours and online resources", "order": 5},
-  {"slug": "ict", "title": "ICT and accounts", "icon": "ict", "summary": "Student email, the student portal and staying safe online", "order": 6},
-  {"slug": "student-services", "title": "Student services", "icon": "services", "summary": "Health, counselling, careers and support", "order": 7},
-  {"slug": "accommodation", "title": "Accommodation", "icon": "accommodation", "summary": "Halls of residence and living on campus", "order": 8},
-  {"slug": "campus-life", "title": "Campus life and safety", "icon": "campus", "summary": "Clubs, events and keeping safe", "order": 9},
-  {"slug": "campuses-contacts", "title": "Campuses and contacts", "icon": "contacts", "summary": "Waigani, Taurama, Open College and key phone numbers", "order": 10}
+  {"slug": "start", "title": "Start and enrol", "icon": "start", "summary": "First steps, paying fees, registering and official news", "order": 1},
+  {"slug": "money", "title": "Money and fees", "icon": "fees", "summary": "Fee amounts, how to pay, sponsors and scholarships", "order": 2},
+  {"slug": "study", "title": "Study", "icon": "academic", "summary": "Moodle, exams, results and graduation", "order": 3},
+  {"slug": "accounts", "title": "Accounts and tech", "icon": "ict", "summary": "Student email, the Student Portal and staying safe online", "order": 4},
+  {"slug": "library", "title": "Library", "icon": "library", "summary": "Opening hours, the catalogue and e-resources", "order": 5},
+  {"slug": "wellbeing", "title": "Health and support", "icon": "services", "summary": "The University Clinic, counselling and student services", "order": 6},
+  {"slug": "campus-life", "title": "Campus life", "icon": "campus", "summary": "Accommodation, safety and getting around", "order": 7}
 ]

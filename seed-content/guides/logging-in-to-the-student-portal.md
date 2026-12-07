@@ -1,11 +1,16 @@
 ---
 slug: logging-in-to-the-student-portal
-topic: ict
+topic: accounts
 title: Logging in to the Student Portal (UIS)
 summary: What the Student Portal is for and what to do if you can't log in.
 owner: Registrar's Office
 reviewedAt: 2026-12-06
 related: [how-to-register-online, paying-compulsory-fees]
+inShort: The Student Portal is at uis.upng.ac.pg. Sign in with the details the university issued to you, and only ever type your password on that site.
+reviewDue: 2027-06-30
+links: [uis]
+contacts: [registrar-bursary]
+keywords: [uis, erp, portal, login, password]
 popular: false
 ---
 The **Student Portal (UIS)** is UPNG's ERP system at **uis.upng.ac.pg**. You use it to pay compulsory fees with BSP Pay and to register for courses.
