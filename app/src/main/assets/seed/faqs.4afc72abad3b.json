@@ -1,0 +1,104 @@
+[
+ {
+  "answer": "UPNG has Wi-Fi in certain strategic and academic locations on the **Waigani** campus. It does not cover the whole campus. Ask the ICT Division which areas are covered.",
+  "id": "wifi-where",
+  "question": "Where is there Wi-Fi on campus?",
+  "topic": "wifi"
+ },
+ {
+  "answer": "Ask the **ICT Division**. This app does not list Wi-Fi passwords, and you should never pay anyone for a UPNG Wi-Fi password.",
+  "id": "wifi-password",
+  "question": "How do I get the Wi-Fi name and password?",
+  "topic": "wifi"
+ },
+ {
+  "answer": "The whole university shares one internet connection, so it slows down when many people are online, for example before assignment deadlines. Try at a quieter time, download big files early, and close apps that use data in the background.",
+  "id": "wifi-slow",
+  "question": "Why is the internet slow?",
+  "topic": "wifi"
+ },
+ {
+  "answer": "Yes. The Taurama campus is connected to the Waigani campus network by a virtual private network (VPN).",
+  "id": "wifi-taurama",
+  "question": "Is the Taurama campus on the same network?",
+  "topic": "wifi"
+ },
+ {
+  "answer": "Your account is created only after you have paid your compulsory fees and completed registration. Accounts are created in batches after registration closes, so allow some time.",
+  "id": "email-when",
+  "question": "When will my student email account be ready?",
+  "topic": "email"
+ },
+ {
+  "answer": "It is your student ID number followed by **@student.upng.ac.pg**. You sign in through Gmail.",
+  "id": "email-address",
+  "question": "What is my student email address?",
+  "topic": "email"
+ },
+ {
+  "answer": "Your first password is formed from your personal details as described in the [official activation steps](https://www.upng.ac.pg/images/documents/Steps-to-Activate-UPNG-Student-Email-Account.pdf.pdf). Change it as soon as you sign in, and never share it.",
+  "id": "email-password",
+  "question": "What is my first email password?",
+  "topic": "email"
+ },
+ {
+  "answer": "If you added a recovery phone number or email, use **Forgot password?** on the Gmail sign-in page. If you didn't, ask the **ICT Division** to reset it. Take your student ID card so they can check who you are.",
+  "id": "email-forgot",
+  "question": "I forgot my email password. What do I do?",
+  "topic": "email"
+ },
+ {
+  "answer": "Check that you are on **uis.upng.ac.pg**. If your details still don't work, contact the **ICT Division**. During registration, the Registration Help Desk can also help.",
+  "id": "accounts-portal",
+  "question": "I can't log in to the Student Portal. Who can help?",
+  "topic": "accounts"
+ },
+ {
+  "answer": "Use the one for your campus: **Waigani** (moodle.upng.ac.pg), **Taurama / School of Medicine and Health Sciences** (smhs.upng.ac.pg) or **Open College** (ocmoodle.upng.ac.pg). All three are in the Systems list.",
+  "id": "moodle-which",
+  "question": "Which Moodle site should I use?",
+  "topic": "accounts"
+ },
+ {
+  "answer": "If you think it was stolen, tell **Uniforce Security**. Then ask the **ICT Division** how to get a replacement.",
+  "id": "id-lost",
+  "question": "I lost my student ID card. What should I do?",
+  "topic": "id-card"
+ },
+ {
+  "answer": "It shows you are a registered UPNG student. Carry it on campus. You may need it to get help from ICT, for example to reset a password.",
+  "id": "id-what-for",
+  "question": "Why do I need my student ID card?",
+  "topic": "id-card"
+ },
+ {
+  "answer": "The ICT Division's **Technical Services** team looks after the university's computers and equipment. Ask the ICT Division whether they can look at a personal laptop or phone.",
+  "id": "pc-repair",
+  "question": "Can ICT fix my computer?",
+  "topic": "devices"
+ },
+ {
+  "answer": "Back up your files (for example to Google Drive with your student email), sign out of your accounts, and write down the fault and when it started.",
+  "id": "pc-backup",
+  "question": "What should I do before handing in a computer for repair?",
+  "topic": "devices"
+ },
+ {
+  "answer": "Contact the **ICT Division** (see **Get help now**). Say what is wrong, where you are, which device and system you are using, and what the error message says.",
+  "id": "report-problem",
+  "question": "How do I report an ICT problem?",
+  "topic": "about"
+ },
+ {
+  "answer": "This app is being developed as the official ICT services app of the University of Papua New Guinea. Official notices on the [UPNG website](https://www.upng.ac.pg/announcements) always take priority. If something here looks different from an official notice, follow the notice and use **Report a problem** in Settings.",
+  "id": "app-official",
+  "question": "Is this the official UPNG app?",
+  "topic": "about"
+ },
+ {
+  "answer": "No. Guides, questions and contacts are stored on your phone and work offline, which helps when the Wi-Fi is down. The app uses a very small amount of data to check for updated content.",
+  "id": "app-offline",
+  "question": "Does this app need mobile data?",
+  "topic": "about"
+ }
+]

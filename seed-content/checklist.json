@@ -1,10 +1,10 @@
 [
-  {"id": "read-notice", "title": "Read the registration notice for your school", "guide": "finding-official-announcements", "order": 1},
-  {"id": "check-fees", "title": "Check how much you need to pay", "guide": "fees-2027", "order": 2},
+  {"id": "email", "title": "Activate your student email", "guide": "activating-your-student-email", "order": 1},
+  {"id": "password", "title": "Change your default password and add a recovery phone number", "guide": "email-sign-in-problems", "order": 2},
   {"id": "portal-login", "title": "Log in to the Student Portal (UIS)", "guide": "logging-in-to-the-student-portal", "order": 3},
-  {"id": "pay-fees", "title": "Pay your compulsory fees with BSP Pay", "guide": "paying-compulsory-fees", "order": 4},
-  {"id": "register", "title": "Register for your courses", "guide": "how-to-register-online", "order": 5},
-  {"id": "email", "title": "Activate your student email", "guide": "activating-your-student-email", "order": 6},
-  {"id": "moodle", "title": "Sign in to Moodle for your campus", "guide": "using-moodle", "order": 7},
-  {"id": "help-numbers", "title": "Look at Get help now and save the numbers you need", "order": 8}
+  {"id": "moodle", "title": "Sign in to Moodle for your campus", "guide": "using-moodle", "order": 4},
+  {"id": "wifi", "title": "Connect to campus Wi-Fi", "guide": "connecting-to-campus-wifi", "order": 5},
+  {"id": "id-card", "title": "Get your student ID card", "guide": "student-id-card", "order": 6},
+  {"id": "safety", "title": "Learn how to spot scams and look-alike sites", "guide": "staying-safe-online", "order": 7},
+  {"id": "help-numbers", "title": "Look at Get help now and save the ICT contact", "order": 8}
 ]

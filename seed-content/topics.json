@@ -1,9 +1,9 @@
 [
-  {"slug": "start", "title": "Start and enrol", "icon": "start", "summary": "First steps, paying fees, registering and official news", "order": 1},
-  {"slug": "money", "title": "Money and fees", "icon": "fees", "summary": "Fee amounts, how to pay, sponsors and scholarships", "order": 2},
-  {"slug": "study", "title": "Study", "icon": "academic", "summary": "Moodle, exams, results and graduation", "order": 3},
-  {"slug": "accounts", "title": "Accounts and tech", "icon": "ict", "summary": "Student email, the Student Portal and staying safe online", "order": 4},
-  {"slug": "library", "title": "Library", "icon": "library", "summary": "Opening hours, the catalogue and e-resources", "order": 5},
-  {"slug": "wellbeing", "title": "Health and support", "icon": "services", "summary": "The University Clinic, counselling and student services", "order": 6},
-  {"slug": "campus-life", "title": "Campus life", "icon": "campus", "summary": "Accommodation, safety and getting around", "order": 7}
+  {"slug": "wifi", "title": "Wi-Fi and internet", "icon": "wifi", "summary": "Where campus Wi-Fi works, getting connected and slow connections", "order": 1},
+  {"slug": "email", "title": "Student email", "icon": "email", "summary": "Activating your Google-based UPNG email and signing in", "order": 2},
+  {"slug": "accounts", "title": "Logins and passwords", "icon": "key", "summary": "The Student Portal, Moodle, and what to do when you're locked out", "order": 3},
+  {"slug": "id-card", "title": "Student ID card", "icon": "badge", "summary": "Getting your ID card, and replacing a lost or damaged one", "order": 4},
+  {"slug": "devices", "title": "PC repairs and devices", "icon": "build", "summary": "Getting a computer fixed and looking after your device", "order": 5},
+  {"slug": "safety", "title": "Staying safe online", "icon": "security", "summary": "Scams, look-alike sites and protecting your accounts", "order": 6},
+  {"slug": "about", "title": "About ICT Services", "icon": "ict", "summary": "Who the ICT Division is and how to report a problem", "order": 7}
 ]

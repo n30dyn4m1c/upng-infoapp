@@ -7,6 +7,8 @@ import androidx.compose.material.icons.automirrored.outlined.LibraryBooks
 import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.Apartment
 import androidx.compose.material.icons.outlined.AppRegistration
+import androidx.compose.material.icons.outlined.Badge
+import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.Celebration
 import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.ContactPhone
@@ -14,11 +16,14 @@ import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.HealthAndSafety
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Security
+import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.ui.graphics.vector.ImageVector
 
 /** Maps the icon names used in content (topics.json) to Material icons. Unknown names fall back to Info. */
@@ -34,6 +39,12 @@ object HubIcons {
         "accommodation" -> Icons.Outlined.Apartment
         "campus" -> Icons.Outlined.Celebration
         "contacts" -> Icons.Outlined.ContactPhone
+        "wifi" -> Icons.Outlined.Wifi
+        "email" -> Icons.Outlined.Email
+        "key" -> Icons.Outlined.Key
+        "badge" -> Icons.Outlined.Badge
+        "build" -> Icons.Outlined.Build
+        "security" -> Icons.Outlined.Security
         else -> Icons.Outlined.Info
     }
 

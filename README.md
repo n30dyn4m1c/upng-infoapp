@@ -1,6 +1,8 @@
-# UPNG Student
+# UPNG ICT Services
 
-The student information app of the University of Papua New Guinea: how to register, pay fees, use Moodle and student email, find the right office, and get help, even with no connection.
+The ICT help app of the University of Papua New Guinea: campus Wi-Fi and internet, student email, logins and passwords, student ID cards, PC repairs and staying safe online, with the ICT Division's contacts, even with no connection.
+
+> **Scope.** The app started as a general student information app (registration, fees, library, clinic). It now covers **UPNG ICT Services** only. The app shell, offline sync and search are unchanged; the content in `seed-content/` was rewritten around ICT topics.
 
 The design is set out in [docs/official-app-redesign-proposal.md](docs/official-app-redesign-proposal.md). This repository implements **phase 1 on Android**. iOS and the web version follow the same design and content bundle (proposal section 3).
 
@@ -11,12 +13,12 @@ The design is set out in [docs/official-app-redesign-proposal.md](docs/official-
 | Feature | Where |
 |---|---|
 | Welcome screen with two optional setup questions (campus, student type), stored only on the phone | `feature/onboarding` |
-| Home: search, **Get help now**, "Right now" key-date cards, your campus's systems, new-student checklist, popular guides, offline banner | `feature/home` |
+| Home: search, **Get help now** (ICT Division, security, emergencies), "Right now" key-date cards, your campus's systems, ICT setup checklist, popular guides, offline banner | `feature/home` |
 | Browse: task groups, systems directory, offices and contacts, checklist, all questions | `feature/explore` |
 | Guides in a structured template: **In short** answer, steps, forms and links (with file sizes), who can help, owner and review dates, out-of-date warning, save, share, report a problem | `feature/guide` |
-| **Get help now** (emergency and campus contacts, tap to call, works offline) and the office directory | `feature/help` |
-| Key dates from official notices | `feature/dates` |
-| Saved guides and the new-student checklist | `feature/saved` |
+| **Get help now** (ICT Division, Uniforce Security and police, tap to call, works offline) and the contact directory | `feature/help` |
+| ICT service changes and key dates from official notices | `feature/dates` |
+| Saved guides and the ICT setup checklist | `feature/saved` |
 | FAQs with filters | `feature/faq` |
 | Offline full-text search with local synonyms, across guides, questions, contacts and links | `feature/search` |
 | Settings: about you, data saver, content status, report a problem, about, privacy | `feature/settings` |
@@ -73,10 +75,26 @@ scripts/build_seed.py Validates seed-content/ and writes app/src/main/assets/see
 
 Stack: Kotlin 2.4 (Hilt does not support 2.5 metadata yet), AGP 9.5 (built-in Kotlin), Gradle 9.6, Compose BOM 2026.12.00 (Material 3 1.5), Navigation 3 1.2, Hilt 2.61, Room 2.8 (FTS4), WorkManager 2.12, DataStore 1.3, OkHttp 5, kotlinx.serialization, mikepenz Markdown renderer. minSdk 26, targetSdk 36, compileSdk 37.1.
 
+## Content topics
+
+| Task group | Guides |
+|---|---|
+| Wi-Fi and internet | Connecting to campus Wi-Fi, Internet on campus |
+| Student email | Activating your student email, Email password and sign-in problems |
+| Logins and passwords | Logging in to the Student Portal (UIS), Using Moodle |
+| Student ID card | Your student ID card |
+| PC repairs and devices | Getting a computer repaired |
+| Staying safe online | Staying safe online |
+| About ICT Services | Reporting an ICT problem |
+
+Facts come from UPNG's [Information & Communication Technology](https://www.upng.ac.pg/about-upng/facilities-services/information-communication-technology) page. UPNG publishes no direct ICT help desk number, Wi-Fi network name, or ID card procedure yet, so the app points students to the ICT Division through the university's main numbers and marks those details as being confirmed. Add them to `seed-content/` once the ICT Division confirms them.
+
+The package name, `upnghub://` deep-link scheme and module names are unchanged, so existing installs update in place.
+
 ## Deep links
 
 `upnghub://guide/{slug}`, `upnghub://topic/{slug}`, `upnghub://faqs`, `upnghub://search`, `upnghub://surveys`, `upnghub://systems`, `upnghub://help`, `upnghub://contacts`, `upnghub://dates`, `upnghub://saved`, `upnghub://checklist`
 
 ```bash
-adb shell am start -a android.intent.action.VIEW -d "upnghub://guide/how-to-register-online" app.upnghub.debug
+adb shell am start -a android.intent.action.VIEW -d "upnghub://guide/connecting-to-campus-wifi" app.upnghub.debug
 ```

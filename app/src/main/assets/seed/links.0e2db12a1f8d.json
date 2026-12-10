@@ -1,0 +1,155 @@
+[
+ {
+  "description": "Your Google-based UPNG student email account",
+  "id": "student-email",
+  "loginGuide": "activating-your-student-email",
+  "order": 1,
+  "system": true,
+  "title": "Student email",
+  "topic": "email",
+  "url": "https://mail.google.com/"
+ },
+ {
+  "description": "The UPNG ERP: fees, course registration and your records",
+  "id": "uis",
+  "loginGuide": "logging-in-to-the-student-portal",
+  "order": 2,
+  "system": true,
+  "title": "Student Portal (UIS)",
+  "topic": "accounts",
+  "url": "https://uis.upng.ac.pg/"
+ },
+ {
+  "campuses": [
+   "waigani"
+  ],
+  "description": "Online learning for Waigani campus courses",
+  "id": "moodle-waigani",
+  "loginGuide": "using-moodle",
+  "order": 3,
+  "system": true,
+  "title": "Moodle (Waigani)",
+  "topic": "accounts",
+  "url": "https://moodle.upng.ac.pg"
+ },
+ {
+  "campuses": [
+   "taurama"
+  ],
+  "description": "Online learning for the School of Medicine and Health Sciences, Taurama campus",
+  "id": "moodle-taurama",
+  "loginGuide": "using-moodle",
+  "order": 4,
+  "system": true,
+  "title": "Moodle (Taurama)",
+  "topic": "accounts",
+  "url": "https://smhs.upng.ac.pg"
+ },
+ {
+  "campuses": [
+   "open-college"
+  ],
+  "description": "Online learning for Open College students",
+  "id": "moodle-open-college",
+  "loginGuide": "using-moodle",
+  "order": 5,
+  "system": true,
+  "title": "Moodle (Open College)",
+  "topic": "accounts",
+  "url": "https://ocmoodle.upng.ac.pg/login/index.php"
+ },
+ {
+  "description": "Official UPNG notices, including service changes",
+  "id": "announcements",
+  "loginGuide": null,
+  "order": 6,
+  "system": true,
+  "title": "Announcements",
+  "topic": "about",
+  "url": "https://www.upng.ac.pg/announcements"
+ },
+ {
+  "description": "The university's official website",
+  "id": "upng-website",
+  "loginGuide": null,
+  "order": 7,
+  "system": true,
+  "title": "UPNG website",
+  "topic": null,
+  "url": "https://www.upng.ac.pg/"
+ },
+ {
+  "description": "Official answers about online learning and Moodle",
+  "id": "online-learning-faq",
+  "loginGuide": null,
+  "order": 8,
+  "system": true,
+  "title": "Online Learning FAQ",
+  "topic": "accounts",
+  "url": "https://upng.ac.pg/online-learning/online-learning-faq"
+ },
+ {
+  "description": "The ICT Division's page on the UPNG website",
+  "id": "ict-page",
+  "loginGuide": null,
+  "order": 20,
+  "system": false,
+  "title": "Information and Communication Technology",
+  "topic": "about",
+  "url": "https://www.upng.ac.pg/about-upng/facilities-services/information-communication-technology"
+ },
+ {
+  "description": "Official instructions, including how your first password is formed",
+  "fileType": "pdf",
+  "id": "email-activation-pdf",
+  "loginGuide": null,
+  "order": 21,
+  "sizeBytes": 53609,
+  "system": false,
+  "title": "Steps to activate your student email (PDF)",
+  "topic": "email",
+  "url": "https://www.upng.ac.pg/images/documents/Steps-to-Activate-UPNG-Student-Email-Account.pdf.pdf"
+ },
+ {
+  "description": "Google's own page for getting back into your account",
+  "id": "google-account-recovery",
+  "loginGuide": null,
+  "order": 22,
+  "system": false,
+  "title": "Google account recovery",
+  "topic": "email",
+  "url": "https://accounts.google.com/signin/recovery"
+ },
+ {
+  "description": "Google's help page on protecting your account with a second step",
+  "id": "google-2-step",
+  "loginGuide": null,
+  "order": 23,
+  "system": false,
+  "title": "Turn on 2-Step Verification",
+  "topic": "safety",
+  "url": "https://support.google.com/accounts/answer/185839"
+ },
+ {
+  "description": "How the university handles personal information online",
+  "fileType": "pdf",
+  "id": "upng-privacy-policy",
+  "loginGuide": null,
+  "order": 24,
+  "sizeBytes": 703697,
+  "system": false,
+  "title": "UPNG online privacy policy (PDF)",
+  "topic": "safety",
+  "url": "https://upng.ac.pg/images/documents/UPNG_Privacy_Policy.pdf"
+ },
+ {
+  "description": "Campus security, 24 hours a day",
+  "id": "security-page",
+  "loginGuide": null,
+  "order": 25,
+  "system": false,
+  "title": "Uniforce Security Services",
+  "topic": "safety",
+  "url": "https://www.upng.ac.pg/about-upng/facilities-services/uniforce-security-services"
+ }
+]

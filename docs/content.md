@@ -50,7 +50,7 @@ Item fields are defined by the DTOs in `core/network/src/main/kotlin/app/upnghub
 
 The app ships a snapshot in `app/src/main/assets/seed/`, imported on first launch and whenever an app update brings a newer snapshot. Its source is `seed-content/`:
 
-- `topics.json`: the task groups shown in Browse (for example "Start and enrol", "Money and fees").
+- `topics.json`: the task groups shown in Browse (for example "Wi-Fi and internet", "Student ID card").
 - `guides/*.md`: one Markdown file per guide, with front matter:
   - `slug`, `topic` (task group), `title`, `summary`, `owner` (the office), `reviewedAt`
   - `inShort` (required, at most 300 characters): the answer shown first, in a gold card
@@ -61,9 +61,9 @@ The app ships a snapshot in `app/src/main/assets/seed/`, imported on first launc
   - `related`, `popular`
 - `faqs.json`, `surveys.json`: JSON arrays.
 - `links.json`: systems and documents. `campuses` limits a link to some campuses (for example one Moodle site each). For documents, set `fileType` and `sizeBytes` so students see the download size first.
-- `contacts.json`: offices and emergency services. `urgent: true` puts a contact on **Get help now**. Use `note` for caveats such as a number that is still being confirmed. Always set `source` and `reviewedAt`.
+- `contacts.json`: the ICT Division, security and emergency services. `urgent: true` puts a contact on **Get help now**. Use `note` for caveats such as a number that is still being confirmed. Always set `source` and `reviewedAt`.
 - `dates.json`: key dates from official notices (`start`, optional `end`, `detail`, `guide`, `source`). Dates within 21 days appear on Home under "Right now".
-- `checklist.json`: the new-student checklist, in order, each step linking to a guide.
+- `checklist.json`: the ICT setup checklist, in order, each step linking to a guide.
 
 After editing, regenerate and commit the assets:
 
@@ -75,7 +75,7 @@ The script checks for duplicate ids, unknown topics, campuses and student types,
 
 ## Sources and accuracy
 
-The seed is drawn from UPNG's public pages (registration instructions, the student email activation guide). Every guide shows its owning office, a "Checked" date and its review date. Task groups without verified information show a "Coming soon" state that links to the official website rather than guessing. Never add a phone number, date or amount that isn't on an official UPNG page or confirmed by the owning office. The national emergency numbers come from the Australian Government's Smartraveller service and are marked as being confirmed by UPNG Security.
+The seed is drawn from UPNG's public pages (the Information & Communication Technology page, the student email activation guide, the Online Learning FAQ). Every guide shows its owning office, a "Checked" date and its review date. Task groups without verified information show a "Coming soon" state that links to the official website rather than guessing. Never add a phone number, date or amount that isn't on an official UPNG page or confirmed by the owning office. The national emergency numbers come from the Australian Government's Smartraveller service and are marked as being confirmed by UPNG Security.
 
 ## Later: staff self-publishing
 

@@ -1,10 +1,10 @@
 <resources>
-    <string name="app_name">UPNG Student</string>
+    <string name="app_name">UPNG ICT Services</string>
     <string name="tab_home">Home</string>
     <string name="tab_browse">Browse</string>
     <string name="tab_dates">Dates</string>
     <string name="tab_saved">Saved</string>
-    <string name="report_subject">Problem in the UPNG Student app: %1$s</string>
-    <string name="report_subject_general">Problem in the UPNG Student app</string>
+    <string name="report_subject">Problem in the UPNG ICT Services app: %1$s</string>
+    <string name="report_subject_general">Problem in the UPNG ICT Services app</string>
     <string name="report_body">What is wrong or missing?\n\n\n(App version %1$s)</string>
 </resources>

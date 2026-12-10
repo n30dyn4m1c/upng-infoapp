@@ -1,11 +1,11 @@
 ---
 slug: activating-your-student-email
-topic: accounts
+topic: email
 title: Activating your student email
 summary: Your Google-based student email is ready after you pay and register.
-owner: UPNG student email guide
-reviewedAt: 2026-12-06
-related: [how-to-register-online, staying-safe-online]
+owner: ICT Division
+reviewedAt: 2026-12-10
+related: [email-sign-in-problems, staying-safe-online]
 inShort: Your student email is created after you pay fees and register. Sign in to Gmail with your student ID followed by @student.upng.ac.pg, then change your password.
 reviewDue: 2027-06-30
 links: [student-email, email-activation-pdf]

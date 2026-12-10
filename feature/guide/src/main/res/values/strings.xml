@@ -12,7 +12,7 @@
     <string name="guide_report_problem">Report a problem with this page</string>
     <string name="guide_out_of_date">This page may be out of date. Check with %1$s or the latest official notice.</string>
     <string name="guide_owner_fallback">the university</string>
-    <string name="guide_share_footer">Shared from the UPNG student app. Check official UPNG notices for the latest information.</string>
+    <string name="guide_share_footer">Shared from the UPNG ICT Services app. Check official UPNG notices for the latest information.</string>
     <string name="guide_not_found_title">Guide not found</string>
     <string name="guide_not_found_message">It may have been removed or renamed in a content update.</string>
 </resources>

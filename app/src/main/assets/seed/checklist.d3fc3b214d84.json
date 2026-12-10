@@ -1,0 +1,49 @@
+[
+ {
+  "guide": "activating-your-student-email",
+  "id": "email",
+  "order": 1,
+  "title": "Activate your student email"
+ },
+ {
+  "guide": "email-sign-in-problems",
+  "id": "password",
+  "order": 2,
+  "title": "Change your default password and add a recovery phone number"
+ },
+ {
+  "guide": "logging-in-to-the-student-portal",
+  "id": "portal-login",
+  "order": 3,
+  "title": "Log in to the Student Portal (UIS)"
+ },
+ {
+  "guide": "using-moodle",
+  "id": "moodle",
+  "order": 4,
+  "title": "Sign in to Moodle for your campus"
+ },
+ {
+  "guide": "connecting-to-campus-wifi",
+  "id": "wifi",
+  "order": 5,
+  "title": "Connect to campus Wi-Fi"
+ },
+ {
+  "guide": "student-id-card",
+  "id": "id-card",
+  "order": 6,
+  "title": "Get your student ID card"
+ },
+ {
+  "guide": "staying-safe-online",
+  "id": "safety",
+  "order": 7,
+  "title": "Learn how to spot scams and look-alike sites"
+ },
+ {
+  "id": "help-numbers",
+  "order": 8,
+  "title": "Look at Get help now and save the ICT contact"
+ }
+]

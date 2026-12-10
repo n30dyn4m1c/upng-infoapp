@@ -4,7 +4,7 @@ import java.time.Instant
 import java.time.LocalDate
 
 /**
- * A task group such as "Start and enrol" or "Money and fees". Groups are data, ordered by [order].
+ * A task group such as "Wi-Fi and internet" or "Student ID card". Groups are data, ordered by [order].
  * (Called a topic in the content bundle for compatibility.)
  */
 data class Topic(

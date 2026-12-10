@@ -1,0 +1,328 @@
+[
+ {
+  "body": "Every registered student gets a UPNG email account run on Google.\n\n## When it is ready\n\nYour account is created **only after** you have paid your compulsory fees **and** completed registration. Accounts are created in batches after registration, so allow some time.\n\n## Steps\n\n1. Open **Gmail** (the Student email link in this app opens it).\n2. Enter your email address: your **student ID number** followed by **@student.upng.ac.pg**.\n3. Enter your **default password**. It is formed from your personal details as described in UPNG's official activation steps, linked below.\n4. **Change your password** straight away, and keep it private.\n\n## Tips\n\n- Your student email is also how you sign in to some UPNG services, so don't lose access to it.\n- Never send your password to anyone, even if a message claims to be from UPNG.\n",
+  "inShort": "Your student email is created after you pay fees and register. Sign in to Gmail with your student ID followed by @student.upng.ac.pg, then change your password.",
+  "keywords": [
+   "gmail",
+   "google",
+   "mail",
+   "account",
+   "password",
+   "activate"
+  ],
+  "links": [
+   "student-email",
+   "email-activation-pdf"
+  ],
+  "owner": "ICT Division",
+  "popular": true,
+  "related": [
+   "email-sign-in-problems",
+   "staying-safe-online"
+  ],
+  "reviewDue": "2027-06-30",
+  "reviewedAt": "2026-12-10",
+  "slug": "activating-your-student-email",
+  "summary": "Your Google-based student email is ready after you pay and register.",
+  "title": "Activating your student email",
+  "topic": "email"
+ },
+ {
+  "body": "UPNG introduced **Wi-Fi in certain strategic and academic locations** on the **Waigani** campus. It does not cover the whole campus, so you may need to move to get a signal.\n\n## Get connected\n\n1. Go to an area with UPNG Wi-Fi.\n2. On your phone or laptop, open **Settings → Wi-Fi** and choose the UPNG network.\n3. Sign in with the details the **ICT Division** gives you.\n\nThe ICT Division can tell you the network name, how to sign in, and which areas are covered.\n\n## If it doesn't work\n\n- Turn Wi-Fi off and on again, or \"forget\" the network and join it again.\n- Check that the date and time on your device are correct.\n- Move closer to the building or room with Wi-Fi.\n- If it still fails, report it to the ICT Division: say **where** you are, **which device** you use and **what message** you see.\n\n## Stay safe\n\n- Only join the official UPNG network. Fake hotspots with similar names can steal passwords.\n- Never pay anyone for a UPNG Wi-Fi password.\n",
+  "contacts": [
+   "ict-division"
+  ],
+  "inShort": "UPNG has Wi-Fi in certain strategic and academic areas of the Waigani campus. Ask the ICT Division for the network name and how to sign in, and never pay anyone for a Wi-Fi password.",
+  "keywords": [
+   "wifi",
+   "wi-fi",
+   "wireless",
+   "hotspot",
+   "network",
+   "internet",
+   "connect",
+   "password",
+   "lan"
+  ],
+  "owner": "ICT Division",
+  "popular": true,
+  "related": [
+   "internet-on-campus",
+   "staying-safe-online",
+   "reporting-an-ict-problem"
+  ],
+  "reviewDue": "2027-06-30",
+  "reviewedAt": "2026-12-10",
+  "slug": "connecting-to-campus-wifi",
+  "summary": "Where UPNG Wi-Fi works and how to get connected.",
+  "title": "Connecting to campus Wi-Fi",
+  "topic": "wifi"
+ },
+ {
+  "body": "Your UPNG email runs on **Google**, so most sign-in help comes from Google's own pages.\n\n## Do this now, before you need it\n\n1. Sign in to your student email.\n2. Open your **Google Account** settings.\n3. Add a **recovery phone number** and, if you have one, a **recovery email**.\n4. Consider turning on **2-Step Verification** (linked below).\n\n## Forgot your password\n\n1. On the Gmail sign-in page, tap **Forgot password?**\n2. Follow the steps. Google sends a code to your recovery phone or email.\n3. If you never added recovery details, ask the **ICT Division** to reset your password. Take your student ID card so they can check who you are.\n\n## Think someone else got in\n\n- **Change your password** straight away.\n- Check **Security → Your devices** in your Google Account, and sign out any device you don't know.\n- Tell the ICT Division, especially if your account sent messages you didn't write.\n\n> Nobody from UPNG or Google will ask for your password. Never send it to anyone.\n",
+  "contacts": [
+   "ict-division"
+  ],
+  "inShort": "Add a recovery phone number now, so you can reset a forgotten password yourself. If you can't, ask the ICT Division to reset it. If you think someone else got in, change your password straight away.",
+  "keywords": [
+   "forgot password",
+   "reset",
+   "locked out",
+   "recovery",
+   "hacked",
+   "gmail",
+   "google",
+   "sign in",
+   "login",
+   "2-step"
+  ],
+  "links": [
+   "student-email",
+   "google-account-recovery",
+   "google-2-step"
+  ],
+  "owner": "ICT Division",
+  "popular": true,
+  "related": [
+   "activating-your-student-email",
+   "staying-safe-online"
+  ],
+  "reviewDue": "2027-06-30",
+  "reviewedAt": "2026-12-10",
+  "slug": "email-sign-in-problems",
+  "summary": "Forgot your password, locked out, or worried someone else got in.",
+  "title": "Email password and sign-in problems",
+  "topic": "email"
+ },
+ {
+  "body": "The ICT Division's **Network and Communications Services** team runs UPNG's network and internet.\n\n## How the network works\n\n- The university's internet bandwidth grew from **2 Mbps** (before 2014) to **90 Mbps** in 2019.\n- The **Taurama** campus is connected to the Waigani campus by a **virtual private network (VPN)**.\n- Everyone on campus shares the same connection, so it slows down when many people are online.\n\n## Get the most from it\n\n- **Download early.** Get lecture notes and readings well before deadlines, when the network is quieter.\n- **Save for offline.** Download Google Docs and Drive files you need, and use this app's saved guides offline.\n- **Stop background data.** Pause phone backups, app updates and video autoplay while on campus.\n- **Close what you're not using.** Streaming video uses the most data.\n\n## If the internet is down\n\n1. Check whether others nearby have the same problem.\n2. Look for a notice on the UPNG **Announcements** page.\n3. If there's no notice, report it to the ICT Division with the **place** and **time** it stopped working.\n",
+  "contacts": [
+   "ict-division"
+  ],
+  "inShort": "The whole university shares one internet connection, so it is slower at busy times. Download big files early, use offline features, and report outages to the ICT Division.",
+  "keywords": [
+   "internet",
+   "slow",
+   "speed",
+   "bandwidth",
+   "data",
+   "offline",
+   "outage",
+   "down",
+   "network",
+   "vpn",
+   "taurama"
+  ],
+  "links": [
+   "ict-page"
+  ],
+  "owner": "ICT Division",
+  "popular": false,
+  "related": [
+   "connecting-to-campus-wifi",
+   "reporting-an-ict-problem"
+  ],
+  "reviewDue": "2027-06-30",
+  "reviewedAt": "2026-12-10",
+  "slug": "internet-on-campus",
+  "summary": "How UPNG's internet connection works and how to get the most from it.",
+  "title": "Internet on campus",
+  "topic": "wifi"
+ },
+ {
+  "body": "The **Student Portal (UIS)** is UPNG's ERP system at **uis.upng.ac.pg**. You use it to pay compulsory fees with BSP Pay and to register for courses.\n\n## Logging in\n\n1. Tap **Student Portal (UIS)** in the Systems list. It opens in your phone's browser, so your browser can save your password.\n2. Sign in with the login details issued to you by the university.\n\n## If you can't log in\n\n- Check that you are on **uis.upng.ac.pg** and not a look-alike site.\n- Type your password carefully, and check that Caps Lock is off.\n- If your details still don't work, contact the **ICT Division**. During registration, the Registration Help Desk can also help.\n\n> This app never asks for your Student Portal password. Only type it on the official site.\n",
+  "contacts": [
+   "ict-division"
+  ],
+  "inShort": "The Student Portal is at uis.upng.ac.pg. Sign in with the details the university issued to you, and only ever type your password on that site.",
+  "keywords": [
+   "uis",
+   "erp",
+   "portal",
+   "login",
+   "password"
+  ],
+  "links": [
+   "uis"
+  ],
+  "owner": "ICT Division",
+  "popular": false,
+  "related": [
+   "using-moodle",
+   "staying-safe-online"
+  ],
+  "reviewDue": "2027-06-30",
+  "reviewedAt": "2026-12-10",
+  "slug": "logging-in-to-the-student-portal",
+  "summary": "What the Student Portal is for and what to do if you can't log in.",
+  "title": "Logging in to the Student Portal (UIS)",
+  "topic": "accounts"
+ },
+ {
+  "body": "The ICT Division's **Technical Services** team looks after UPNG's computers and equipment.\n\n## University computers\n\nIf a computer, printer or projector owned by UPNG (in a lab, office or lecture room) isn't working, report it to the ICT Division. Say **which room** it is in and **what is wrong**.\n\n## Your own laptop or phone\n\nAsk the ICT Division whether they can look at a personal device, and what help is available.\n\n## Before you hand in a computer\n\n1. **Back up your files**, for example to Google Drive with your student email.\n2. **Sign out** of your accounts, or tell the technician which ones are open.\n3. **Write down the fault**: what happens, when it started, and any error message (a photo of the screen helps).\n4. Remove anything you don't want to leave, such as USB drives.\n\n## Fix common problems yourself first\n\n- **Restart** the computer. This fixes many problems.\n- **Run updates** for Windows or macOS and your apps, on Wi-Fi.\n- **Free up space** if the disk is nearly full.\n- **Scan for viruses**, especially after using shared USB drives.\n",
+  "contacts": [
+   "ict-division"
+  ],
+  "inShort": "The ICT Division's Technical Services team looks after the university's computers and equipment. Back up your files first, and describe the fault clearly when you report it.",
+  "keywords": [
+   "pc",
+   "computer",
+   "laptop",
+   "repair",
+   "fix",
+   "broken",
+   "virus",
+   "slow",
+   "screen",
+   "printer",
+   "hardware",
+   "technical services",
+   "maintenance"
+  ],
+  "links": [
+   "ict-page"
+  ],
+  "owner": "ICT Division",
+  "popular": true,
+  "related": [
+   "reporting-an-ict-problem",
+   "staying-safe-online"
+  ],
+  "reviewDue": "2027-06-30",
+  "reviewedAt": "2026-12-10",
+  "slug": "pc-repairs",
+  "summary": "What ICT Technical Services does and how to prepare a computer for repair.",
+  "title": "Getting a computer repaired",
+  "topic": "devices"
+ },
+ {
+  "body": "The **ICT Division** is the central support division for the University's ICT services and facilities, for students, staff and researchers.\n\n## The ICT teams\n\nThe division has five teams:\n\n- **Technical Services**: computers and equipment\n- **Network and Communications Services**: the network, Wi-Fi and internet\n- **Online Services**: online systems such as student email\n- **Data Operators Team**\n- **Audio-Visual and Web Services**\n\nYou don't need to know which team to ask: contact the ICT Division and they will pass your problem on.\n\n## How to report a problem\n\nContact the ICT Division (see **Get help now**). Include:\n\n1. **What is wrong**, and what you were trying to do.\n2. **Where** you are (campus, building, room).\n3. **Which device** and **which system** (Wi-Fi, email, Student Portal, Moodle).\n4. **The error message**, word for word, or a screenshot.\n5. Your **student ID number**.\n\n## Before you report\n\n- Check the UPNG **Announcements** page for a notice about the problem.\n- Restart your device and try again.\n",
+  "contacts": [
+   "ict-division"
+  ],
+  "inShort": "The ICT Division supports students, staff and researchers. To get help fast, say what is wrong, where you are, which device and system you are using, and what the error message says.",
+  "keywords": [
+   "help desk",
+   "helpdesk",
+   "support",
+   "report",
+   "problem",
+   "fault",
+   "ict",
+   "it",
+   "contact",
+   "phone"
+  ],
+  "links": [
+   "ict-page",
+   "announcements"
+  ],
+  "owner": "ICT Division",
+  "popular": true,
+  "related": [
+   "connecting-to-campus-wifi",
+   "email-sign-in-problems",
+   "pc-repairs"
+  ],
+  "reviewDue": "2027-06-30",
+  "reviewedAt": "2026-12-10",
+  "slug": "reporting-an-ict-problem",
+  "summary": "Who the ICT Division is and how to get help quickly.",
+  "title": "Reporting an ICT problem",
+  "topic": "about"
+ },
+ {
+  "body": "## Check the address\n\nOfficial UPNG sites end in **upng.ac.pg**. Before you type a password, check the address bar. This app opens every system in your real browser so you can always see it.\n\n## Keep passwords private\n\n- Change your default passwords as soon as you first sign in.\n- Never share a password by message, email or phone, even if the request seems to come from UPNG.\n- Don't reuse your bank password for university accounts.\n\n## Be careful on Wi-Fi and shared computers\n\n- Only join the official UPNG Wi-Fi network. Fake hotspots can steal passwords.\n- Always **sign out** of email and the Student Portal on shared or lab computers.\n- Scan USB drives for viruses before you open files on them.\n\n## If something goes wrong\n\n- Change your password straight away, then tell the **ICT Division**.\n- Report a stolen laptop or phone to **Uniforce Security**.\n\n## Be careful with payments\n\nCompulsory fees are paid **only with BSP Pay inside the Student Portal**. Be suspicious of anyone who asks you to pay fees another way.\n",
+  "contacts": [
+   "ict-division",
+   "uniforce-security"
+  ],
+  "inShort": "Official UPNG sites end in upng.ac.pg. Check the address before typing a password, and never share passwords or pay fees outside the Student Portal.",
+  "keywords": [
+   "scam",
+   "phishing",
+   "password",
+   "security",
+   "fake",
+   "hacked",
+   "virus",
+   "hotspot"
+  ],
+  "links": [
+   "google-2-step",
+   "upng-privacy-policy"
+  ],
+  "owner": "ICT Division",
+  "popular": true,
+  "related": [
+   "email-sign-in-problems",
+   "connecting-to-campus-wifi"
+  ],
+  "reviewDue": "2027-06-30",
+  "reviewedAt": "2026-12-10",
+  "slug": "staying-safe-online",
+  "summary": "Protect your student accounts from scams and look-alike sites.",
+  "title": "Staying safe online",
+  "topic": "safety"
+ },
+ {
+  "body": "Your **student ID card** shows that you are a registered UPNG student. Carry it whenever you are on campus.\n\n## Getting your card\n\n1. **Complete registration** first.\n2. Ask the **ICT Division** when and where ID cards are being issued for your school and campus.\n3. Take what they ask for. This usually includes proof that you have registered.\n\n> The exact steps and times are being confirmed with the ICT Division. Check the UPNG Announcements page for ID card notices.\n\n## Lost, stolen or damaged card\n\n1. If you think it was **stolen**, tell **Uniforce Security** straight away.\n2. Ask the **ICT Division** how to get a replacement.\n3. Keep a photo of your card on your phone, so you have your student ID number if you need it.\n\n## Look after your card\n\n- Don't lend your card to anyone.\n- Keep it away from heat and don't bend it.\n",
+  "contacts": [
+   "ict-division",
+   "uniforce-security"
+  ],
+  "inShort": "Your student ID card shows you are a registered UPNG student. Get it after you register. If it is lost or stolen, tell Uniforce Security and ask the ICT Division about a replacement.",
+  "keywords": [
+   "id card",
+   "student card",
+   "photo",
+   "identification",
+   "lost card",
+   "replacement",
+   "stolen",
+   "badge"
+  ],
+  "owner": "ICT Division",
+  "popular": true,
+  "related": [
+   "reporting-an-ict-problem"
+  ],
+  "reviewDue": "2027-03-31",
+  "reviewedAt": "2026-12-10",
+  "slug": "student-id-card",
+  "summary": "Getting your student ID card, and what to do if it's lost or damaged.",
+  "title": "Your student ID card",
+  "topic": "id-card"
+ },
+ {
+  "body": "UPNG runs **three Moodle sites**. Use the one for your campus:\n\n| Campus | Moodle site |\n|---|---|\n| Waigani | moodle.upng.ac.pg |\n| Taurama (School of Medicine and Health Sciences) | smhs.upng.ac.pg |\n| Open College | ocmoodle.upng.ac.pg |\n\nAll three are linked below and open in your browser. If you set your campus in Settings, Home shows the right one.\n\n## Getting started\n\n1. Make sure you have completed registration, so you are enrolled in your courses.\n2. Open the Moodle site for your campus and sign in.\n3. Your registered courses appear on your dashboard.\n\n## Need help?\n\nRead UPNG's **Online Learning FAQ**, linked below. For course content, ask your course coordinator. If you can't sign in, contact the **ICT Division**.\n",
+  "contacts": [
+   "ict-division"
+  ],
+  "inShort": "Use the Moodle site for your campus: Waigani, Taurama (medicine and health sciences) or Open College. Your registered courses appear on your dashboard.",
+  "keywords": [
+   "elearning",
+   "online class",
+   "lms",
+   "courses"
+  ],
+  "links": [
+   "moodle-waigani",
+   "moodle-taurama",
+   "moodle-open-college",
+   "online-learning-faq"
+  ],
+  "owner": "UPNG registration notice",
+  "popular": true,
+  "related": [
+   "activating-your-student-email",
+   "logging-in-to-the-student-portal"
+  ],
+  "reviewDue": "2027-06-30",
+  "reviewedAt": "2026-12-10",
+  "slug": "using-moodle",
+  "summary": "Find the right Moodle site for your campus and get help with online learning.",
+  "title": "Using Moodle for your courses",
+  "topic": "accounts"
+ }
+]

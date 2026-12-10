@@ -1,6 +1,6 @@
 <resources>
     <string name="dates_title">Dates</string>
-    <string name="dates_intro">Deadlines and key dates from official UPNG notices. Dates can change, so check the notice before you act.</string>
+    <string name="dates_intro">Service changes, outages and key ICT dates from official UPNG notices. Dates can change, so check the notice before you act.</string>
     <string name="dates_upcoming">Coming up</string>
     <string name="dates_none_title">No upcoming dates yet</string>
     <string name="dates_none_message">Dates appear here once UPNG publishes them. Until then, check the Announcements page.</string>

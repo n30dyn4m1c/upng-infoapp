@@ -1,0 +1,49 @@
+[
+ {
+  "emails": [
+   "info@upng.ac.pg"
+  ],
+  "guide": "reporting-an-ict-problem",
+  "id": "ict-division",
+  "name": "ICT Division",
+  "note": "These are the university's main numbers and general email. Ask for the ICT Division. A direct ICT help desk number and email are being added.",
+  "order": 1,
+  "phones": [
+   "326 7200",
+   "326 7201",
+   "326 7099"
+  ],
+  "reviewedAt": "2026-12-10",
+  "source": "https://www.upng.ac.pg/about-upng/facilities-services/information-communication-technology",
+  "summary": "UPNG's central ICT support for students, staff and researchers: Wi-Fi and network, email and online services, and computer repairs",
+  "topic": "about",
+  "urgent": true
+ },
+ {
+  "hours": [
+   "24 hours, 7 days a week"
+  ],
+  "id": "uniforce-security",
+  "name": "Uniforce Security",
+  "note": "A direct phone number for Uniforce is being added. Until then, go to the nearest Uniforce officer.",
+  "order": 2,
+  "reviewedAt": "2026-12-07",
+  "source": "https://www.upng.ac.pg/about-upng/facilities-services/uniforce-security-services",
+  "summary": "Report a stolen laptop, phone or ID card on campus. Guards UPNG's campus 24 hours a day, 7 days a week",
+  "topic": "safety",
+  "urgent": true
+ },
+ {
+  "id": "emergency-police",
+  "name": "Police",
+  "note": "National number listed by the Australian Government's Smartraveller service. Some sources also list 000. Being confirmed by UPNG Security.",
+  "order": 3,
+  "phones": [
+   "112"
+  ],
+  "reviewedAt": "2026-12-07",
+  "source": "https://www.smartraveller.gov.au/destinations/papua-new-guinea",
+  "summary": "National emergency number for the police, for theft or threats",
+  "urgent": true
+ }
+]

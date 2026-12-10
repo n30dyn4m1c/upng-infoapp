@@ -1,8 +1,8 @@
 <resources>
     <string name="home_settings">Settings</string>
-    <string name="home_search_hint">Search guides, offices and systems</string>
+    <string name="home_search_hint">Search Wi-Fi, email, ID cards and more</string>
     <string name="home_get_help">Get help now</string>
-    <string name="home_get_help_summary">Security, emergencies, the clinic</string>
+    <string name="home_get_help_summary">ICT Division, security, emergencies</string>
     <string name="home_right_now">Right now</string>
     <string name="home_today">Today</string>
     <string name="home_tomorrow">Tomorrow</string>
@@ -10,7 +10,7 @@
     <string name="home_until">Until %1$s</string>
     <string name="home_systems">Your systems</string>
     <string name="home_all_systems">All systems</string>
-    <string name="home_checklist_title">New student checklist</string>
+    <string name="home_checklist_title">ICT setup checklist</string>
     <string name="home_checklist_progress">%1$d of %2$d done</string>
     <string name="home_checklist_hide">Hide from Home</string>
     <string name="home_popular_guides">Popular right now</string>
