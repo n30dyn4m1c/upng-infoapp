@@ -1,0 +1,7 @@
+<resources>
+    <string name="welcome_title">Welcome</string>
+    <string name="welcome_body">Get help with Wi-Fi, internet, student email, logins, your ID card and computer repairs, even without a connection. Answer two quick questions so we can show what applies to you.</string>
+    <string name="welcome_privacy">Your answers stay on this phone. You can change them at any time in Settings.</string>
+    <string name="welcome_continue">Continue</string>
+    <string name="welcome_skip">Skip for now</string>
+</resources>

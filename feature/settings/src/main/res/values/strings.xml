@@ -1,8 +1,12 @@
 <resources>
-    <string name="more_title">More</string>
+    <string name="more_title">Settings</string>
+    <string name="settings_you">About you</string>
+    <string name="settings_you_summary">Used to show the right Moodle site and what applies to your campus. Stored only on this phone.</string>
+    <string name="settings_report">Report a problem</string>
+    <string name="settings_report_summary">Tell us if something in the app is wrong or missing</string>
     <string name="more_surveys">Surveys</string>
     <string name="more_faqs">All questions</string>
-    <string name="more_content">Content</string>
+    <string name="more_content">Information in the app</string>
     <string name="more_content_none">Loading content…</string>
     <string name="more_content_seed">Built-in information from %1$s</string>
     <string name="more_content_network">Information updated %1$s</string>
@@ -12,33 +16,34 @@
     <string name="more_last_checked">Checked %1$s. Tap to check now.</string>
     <string name="more_never_checked">Tap to check for updates</string>
     <string name="more_check_updates">Check for updates</string>
-    <string name="more_notifications">Notice alerts</string>
-    <string name="more_notifications_summary">Choose which notices send an alert</string>
     <string name="more_data_saver">Data saver</string>
     <string name="more_data_saver_summary">Only update in the background on Wi-Fi</string>
-    <string name="more_about_section">About</string>
-    <string name="more_about">About Student Hub</string>
+    <string name="more_about_section">Help and about</string>
+    <string name="more_about">About this app</string>
     <string name="more_version">Version %1$s</string>
     <string name="more_privacy">Privacy</string>
-    <string name="more_unofficial">Student Hub is an independent, unofficial app. It is not made or endorsed by the University of Papua New Guinea. Always follow official UPNG notices.</string>
-    <string name="about_markdown">**Student Hub for UPNG** helps students find information and official links quickly, even without a connection.
+    <string name="more_official_notices">Official UPNG notices always take priority over anything in this app.</string>
+    <string name="about_markdown">**UPNG ICT Services** is the ICT help app of the University of Papua New Guinea.
 
-It is an **independent, unofficial** app. It is not made or endorsed by the University of Papua New Guinea. Official UPNG notices always take priority over anything in this app.
+*Premier University of PNG and the Pacific*
+
+It helps you sort out Wi-Fi and internet, student email, logins and passwords, your student ID card and computer repairs, and reach the ICT Division quickly, even without a connection.
 
 ### How it works
 
-- Guides, questions and the list of UPNG systems are stored on your phone, so they work offline.
-- Every guide shows when it was last checked and where the information came from.
+- Guides, questions, ICT contacts and the list of UPNG systems are stored on your phone, so they work offline.
+- Every guide shows which office it comes from and when it was last checked. Pages past their review date are marked.
 - UPNG systems such as the Student Portal and Moodle open in your own browser. This app never asks for your passwords.
+- Official notices on the UPNG website always take priority over anything in this app.
 
 Version %1$s</string>
-    <string name="privacy_markdown">**Short version: Student Hub doesn\'t collect personal information.**
+    <string name="privacy_markdown">**Short version: this app doesn\'t collect personal information.**
 
 - You don\'t need an account to use the app.
-- The app downloads updated content (guides, questions, links and notices) from its content server. Like any web request, this reveals your IP address to the hosting provider.
-- If you allow notice alerts, Firebase Cloud Messaging gives this install a random ID so alerts can reach it. Alerts are sent to groups ("topics", such as all students or one campus), never to you by name. Firebase knows which topics the ID follows; which notices you have read stays on your phone.
-- If crash reporting is enabled in this build, anonymous crash reports (device model, Android version and the error) are sent to Firebase Crashlytics to help fix bugs.
-- Links to UPNG systems open in your browser. What happens there is covered by UPNG\'s own privacy policy.
+- Your campus, student type, saved guides and checklist ticks are stored only on your phone. They are never sent anywhere.
+- The app downloads updated content (guides, questions, contacts and links) from the university\'s content server. Like any web request, this reveals your IP address to the hosting provider.
+- If crash reporting is enabled in this build, anonymous crash reports (device model, Android version and the error) are sent to help fix bugs.
+- Links to UPNG systems open in your browser. What happens there is covered by [UPNG\'s online privacy policy](https://upng.ac.pg/images/documents/UPNG_Privacy_Policy.pdf).
 
-When optional features such as survey sign-in are added, this page will be updated before they ship.</string>
+This page will be updated before any feature that uses personal information is added.</string>
 </resources>

@@ -8,16 +8,15 @@
     <string name="ui_back">Back</string>
     <string name="ui_offline_seed">Showing the information built into the app.</string>
     <string name="ui_content_updated">Content updated %1$s</string>
-    <string name="ui_open_notice">Open notice</string>
-    <string name="ui_notice_unread">Unread</string>
-    <string name="ui_notice_urgent">Urgent</string>
-    <string name="ui_notice_pinned">Pinned</string>
-    <string name="ui_notice_category_general">General</string>
-    <string name="ui_notice_category_academic">Academic</string>
-    <string name="ui_notice_category_registration">Registration</string>
-    <string name="ui_notice_category_fees">Fees</string>
-    <string name="ui_notice_category_exams">Exams</string>
-    <string name="ui_notice_category_events">Events</string>
-    <string name="ui_notice_category_campus">Campus</string>
-    <string name="ui_notice_category_app">About this app</string>
+    <string name="ui_call_number">Call %1$s</string>
+    <string name="ui_more_info">More information</string>
+    <string name="ui_get_help_now">Get help now</string>
+    <string name="profile_campus_question">Which campus are you at?</string>
+    <string name="profile_student_question">Which describes you?</string>
+    <string name="campus_waigani">Waigani</string>
+    <string name="campus_taurama">Taurama (medicine and health sciences)</string>
+    <string name="campus_open_college">Open College</string>
+    <string name="student_new">New student</string>
+    <string name="student_continuing">Continuing student</string>
+    <string name="student_postgraduate">Postgraduate</string>
 </resources>

@@ -7,8 +7,7 @@ plugins {
 
 // Firebase is optional until the project exists: the Google Services and Crashlytics plugins
 // are applied only when app/google-services.json is present. Without it the app builds and
-// runs normally: Crashlytics stays inactive and push notifications are switched off.
-// See docs/firebase-setup.md.
+// runs normally, and Crashlytics stays inactive. See docs/firebase-setup.md.
 val hasFirebaseConfig = file("google-services.json").exists()
 if (hasFirebaseConfig) {
     apply(plugin = libs.plugins.google.services.get().pluginId)
@@ -18,6 +17,8 @@ if (hasFirebaseConfig) {
 }
 
 val contentBaseUrl: String = providers.gradleProperty("upng.contentBaseUrl").orNull.orEmpty()
+// Where "Report a problem" sends email. Blank opens UPNG's Contact Us page instead.
+val feedbackEmail: String = providers.gradleProperty("upng.feedbackEmail").orNull.orEmpty()
 
 android {
     namespace = "app.upnghub"
@@ -30,9 +31,10 @@ android {
         applicationId = "app.upnghub"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 1
+        versionName = "0.1.0"
         buildConfigField("String", "CONTENT_BASE_URL", "\"$contentBaseUrl\"")
+        buildConfigField("String", "FEEDBACK_EMAIL", "\"$feedbackEmail\"")
         buildConfigField("boolean", "FIREBASE_CONFIGURED", hasFirebaseConfig.toString())
     }
 
@@ -75,13 +77,15 @@ dependencies {
     implementation(project(":feature:search"))
     implementation(project(":feature:surveys"))
     implementation(project(":feature:settings"))
-    implementation(project(":feature:notices"))
+    implementation(project(":feature:help"))
+    implementation(project(":feature:dates"))
+    implementation(project(":feature:saved"))
+    implementation(project(":feature:onboarding"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
-    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.work.runtime)
@@ -91,8 +95,6 @@ dependencies {
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.crashlytics)
-    implementation(libs.firebase.messaging)
-    implementation(libs.kotlinx.coroutines.play.services)
 
     testImplementation(libs.junit)
 }

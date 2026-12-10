@@ -1,13 +1,23 @@
 <resources>
-    <string name="home_title">Student Hub</string>
-    <string name="home_search_hint">Search guides, FAQs, links and notices</string>
-    <string name="home_systems">UPNG systems</string>
-    <string name="home_all_systems">See all systems in Explore</string>
-    <string name="home_popular_guides">Popular guides</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_search_hint">Search Wi-Fi, email, ID cards and more</string>
+    <string name="home_get_help">Get help now</string>
+    <string name="home_get_help_summary">ICT Division, security, emergencies</string>
+    <string name="home_right_now">Right now</string>
+    <string name="home_today">Today</string>
+    <string name="home_tomorrow">Tomorrow</string>
+    <string name="home_in_days">In %1$d days · %2$s</string>
+    <string name="home_until">Until %1$s</string>
+    <string name="home_systems">Your systems</string>
+    <string name="home_all_systems">All systems</string>
+    <string name="home_checklist_title">ICT setup checklist</string>
+    <string name="home_checklist_progress">%1$d of %2$d done</string>
+    <string name="home_checklist_hide">Hide from Home</string>
+    <string name="home_popular_guides">Popular right now</string>
+    <string name="home_offline">Offline · showing information saved on this phone</string>
+    <string name="home_offline_since">Offline · showing information from %1$s</string>
     <string name="home_status_seed">Built-in information from %1$s. Pull down to check for updates.</string>
     <string name="home_status_updated">Information updated %1$s</string>
     <string name="home_surveys_open">%1$d survey(s) open</string>
     <string name="home_surveys_cta">Have your say</string>
-    <string name="home_notices">Notices</string>
-    <string name="home_all_notices">See all notices</string>
 </resources>

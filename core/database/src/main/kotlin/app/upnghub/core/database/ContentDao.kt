@@ -47,47 +47,32 @@ interface ContentDao {
     @Query("SELECT * FROM links WHERE id = :id")
     suspend fun getLink(id: String): LinkEntity?
 
+    @Query("SELECT * FROM links WHERE id IN (:ids)")
+    fun observeLinks(ids: List<String>): Flow<List<LinkEntity>>
+
+    // Contacts
+    @Query("SELECT * FROM contacts ORDER BY sortOrder, name")
+    fun observeContacts(): Flow<List<ContactEntity>>
+
+    @Query("SELECT * FROM contacts WHERE urgent = 1 ORDER BY sortOrder, name")
+    fun observeUrgentContacts(): Flow<List<ContactEntity>>
+
+    @Query("SELECT * FROM contacts WHERE id IN (:ids)")
+    fun observeContacts(ids: List<String>): Flow<List<ContactEntity>>
+
+    @Query("SELECT * FROM contacts WHERE topic = :topic ORDER BY sortOrder, name")
+    fun observeContactsForTopic(topic: String): Flow<List<ContactEntity>>
+
+    // Key dates and checklist
+    @Query("SELECT * FROM key_dates ORDER BY start, title")
+    fun observeKeyDates(): Flow<List<KeyDateEntity>>
+
+    @Query("SELECT * FROM checklist ORDER BY sortOrder")
+    fun observeChecklist(): Flow<List<ChecklistItemEntity>>
+
     // Surveys
     @Query("SELECT * FROM surveys ORDER BY closesAtEpochMs IS NULL, closesAtEpochMs")
     fun observeSurveys(): Flow<List<SurveyEntity>>
-
-    // Notices. Expired notices are hidden from lists but still open from a link or a push.
-    @Query(
-        """
-        SELECT notices.*, (notice_reads.noticeId IS NOT NULL) AS isRead
-        FROM notices LEFT JOIN notice_reads ON notice_reads.noticeId = notices.id
-        WHERE notices.expiresAtEpochMs IS NULL OR notices.expiresAtEpochMs > :nowEpochMs
-        ORDER BY notices.pinned DESC, notices.publishedAtEpochMs DESC
-        """,
-    )
-    fun observeActiveNotices(nowEpochMs: Long): Flow<List<NoticeWithReadState>>
-
-    @Query(
-        """
-        SELECT notices.*, (notice_reads.noticeId IS NOT NULL) AS isRead
-        FROM notices LEFT JOIN notice_reads ON notice_reads.noticeId = notices.id
-        WHERE notices.id = :id
-        """,
-    )
-    fun observeNotice(id: String): Flow<NoticeWithReadState?>
-
-    @Query(
-        """
-        SELECT COUNT(*) FROM notices
-        WHERE (expiresAtEpochMs IS NULL OR expiresAtEpochMs > :nowEpochMs)
-          AND id NOT IN (SELECT noticeId FROM notice_reads)
-        """,
-    )
-    fun observeUnreadNoticeCount(nowEpochMs: Long): Flow<Int>
-
-    @Insert(onConflict = androidx.room.OnConflictStrategy.IGNORE)
-    suspend fun insertNoticeRead(read: NoticeReadEntity)
-
-    @Query("INSERT OR IGNORE INTO notice_reads (noticeId, readAtEpochMs) SELECT id, :nowEpochMs FROM notices")
-    suspend fun markAllNoticesRead(nowEpochMs: Long)
-
-    @Query("DELETE FROM notice_reads WHERE noticeId NOT IN (SELECT id FROM notices)")
-    suspend fun pruneNoticeReads()
 
     // Search
     @Query(
@@ -114,7 +99,9 @@ interface ContentDao {
     @Query("DELETE FROM faqs") suspend fun clearFaqs()
     @Query("DELETE FROM links") suspend fun clearLinks()
     @Query("DELETE FROM surveys") suspend fun clearSurveys()
-    @Query("DELETE FROM notices") suspend fun clearNotices()
+    @Query("DELETE FROM contacts") suspend fun clearContacts()
+    @Query("DELETE FROM key_dates") suspend fun clearKeyDates()
+    @Query("DELETE FROM checklist") suspend fun clearChecklist()
     @Query("DELETE FROM search_index") suspend fun clearSearchIndex()
 
     @Insert suspend fun insertTopics(items: List<TopicEntity>)
@@ -122,7 +109,9 @@ interface ContentDao {
     @Insert suspend fun insertFaqs(items: List<FaqEntity>)
     @Insert suspend fun insertLinks(items: List<LinkEntity>)
     @Insert suspend fun insertSurveys(items: List<SurveyEntity>)
-    @Insert suspend fun insertNotices(items: List<NoticeEntity>)
+    @Insert suspend fun insertContacts(items: List<ContactEntity>)
+    @Insert suspend fun insertKeyDates(items: List<KeyDateEntity>)
+    @Insert suspend fun insertChecklist(items: List<ChecklistItemEntity>)
     @Insert suspend fun insertSearchIndex(items: List<SearchIndexEntity>)
     @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
     suspend fun upsertCollectionState(state: CollectionStateEntity)
@@ -131,5 +120,5 @@ interface ContentDao {
     @Query("SELECT * FROM guides") suspend fun allGuides(): List<GuideEntity>
     @Query("SELECT * FROM faqs") suspend fun allFaqs(): List<FaqEntity>
     @Query("SELECT * FROM links") suspend fun allLinks(): List<LinkEntity>
-    @Query("SELECT * FROM notices") suspend fun allNotices(): List<NoticeEntity>
+    @Query("SELECT * FROM contacts") suspend fun allContacts(): List<ContactEntity>
 }

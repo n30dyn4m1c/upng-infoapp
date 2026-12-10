@@ -1,13 +1,14 @@
 <resources>
-    <string name="search_hint">Search guides, FAQs, links and notices</string>
+    <string name="search_hint">Search Wi-Fi, email, ID cards and more</string>
     <string name="search_back">Back</string>
     <string name="search_clear">Clear search</string>
     <string name="search_no_results_title">No matches</string>
-    <string name="search_no_results_message">Try fewer or shorter words, such as \"fees\" or \"email\".</string>
-    <string name="search_group_topics">Topics</string>
+    <string name="search_no_results_message">Try fewer or shorter words, such as \"wifi\", \"password\" or \"repair\".</string>
+    <string name="search_group_topics">Task groups</string>
+    <string name="search_group_contacts">Offices and contacts</string>
+    <string name="search_suggestions">Popular right now</string>
     <string name="search_group_guides">Guides</string>
     <string name="search_group_faqs">Questions</string>
     <string name="search_group_links">Links</string>
-    <string name="search_group_notices">Notices</string>
     <string name="search_close">Close</string>
 </resources>

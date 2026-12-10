@@ -1,9 +1,18 @@
 <resources>
     <string name="guide_share">Share guide</string>
-    <string name="guide_last_checked">Last checked %1$s</string>
-    <string name="guide_source">Source: %1$s</string>
+    <string name="guide_save">Save guide</string>
+    <string name="guide_unsave">Remove from saved</string>
+    <string name="guide_in_short">In short</string>
+    <string name="guide_links">Forms and links</string>
+    <string name="guide_who_can_help">Who can help</string>
+    <string name="guide_last_checked">Checked %1$s</string>
+    <string name="guide_review_due">Review due %1$s</string>
     <string name="guide_related">Related guides</string>
-    <string name="guide_disclaimer">Student Hub is unofficial. If anything here differs from an official UPNG notice, follow the notice.</string>
+    <string name="guide_disclaimer">If anything here differs from an official UPNG notice, follow the notice.</string>
+    <string name="guide_report_problem">Report a problem with this page</string>
+    <string name="guide_out_of_date">This page may be out of date. Check with %1$s or the latest official notice.</string>
+    <string name="guide_owner_fallback">the university</string>
+    <string name="guide_share_footer">Shared from the UPNG ICT Services app. Check official UPNG notices for the latest information.</string>
     <string name="guide_not_found_title">Guide not found</string>
     <string name="guide_not_found_message">It may have been removed or renamed in a content update.</string>
 </resources>

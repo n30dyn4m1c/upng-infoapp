@@ -1,0 +1,26 @@
+name: Web app
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["seed-content/**", "web/**", "scripts/**", ".github/workflows/web.yml"]
+  pull_request:
+    paths: ["seed-content/**", "web/**", "scripts/**", ".github/workflows/web.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the web app from seed-content/
+        run: python3 scripts/build_web.py
+
+      - name: Upload the site
+        uses: actions/upload-artifact@v4
+        with:
+          name: upng-ict-web
+          path: web/dist/
+          if-no-files-found: error

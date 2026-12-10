@@ -1,15 +1,21 @@
 package app.upnghub.core.data
 
 import app.upnghub.core.database.ContentDao
+import app.upnghub.core.database.ChecklistItemEntity
+import app.upnghub.core.database.ContactEntity
 import app.upnghub.core.database.FaqEntity
+import app.upnghub.core.database.KeyDateEntity
 import app.upnghub.core.database.GuideEntity
 import app.upnghub.core.database.LinkEntity
 import app.upnghub.core.database.SurveyEntity
 import app.upnghub.core.database.TopicEntity
+import app.upnghub.core.model.ChecklistItem
+import app.upnghub.core.model.Contact
 import app.upnghub.core.model.ContentSource
 import app.upnghub.core.model.ContentStatus
 import app.upnghub.core.model.Faq
 import app.upnghub.core.model.Guide
+import app.upnghub.core.model.KeyDate
 import app.upnghub.core.model.Link
 import app.upnghub.core.model.SearchResult
 import app.upnghub.core.model.SearchResultType
@@ -35,18 +41,25 @@ class ContentRepository @Inject internal constructor(
 ) {
     fun topics(): Flow<List<Topic>> = dao.observeTopics().map { it.map(TopicEntity::toModel) }
 
+    /** A task group with its content, filtered to what applies to the student's setup answers. */
     fun topicDetail(slug: String): Flow<TopicDetail?> = combine(
         dao.observeTopic(slug),
         dao.observeGuidesForTopic(slug),
         dao.observeFaqsForTopic(slug),
         dao.observeLinksForTopic(slug),
-    ) { topic, guides, faqs, links ->
+        dao.observeContactsForTopic(slug),
+        preferences.profile,
+    ) { values ->
+        @Suppress("UNCHECKED_CAST")
+        val topic = values[0] as TopicEntity?
+        val profile = values[5] as app.upnghub.core.model.StudentProfile
         topic?.let {
             TopicDetail(
                 topic = it.toModel(),
-                guides = guides.map(GuideEntity::toModel),
-                faqs = faqs.map(FaqEntity::toModel),
-                links = links.map(LinkEntity::toModel),
+                guides = (values[1] as List<GuideEntity>).map(GuideEntity::toModel).filter { g -> g.audience.includes(profile) },
+                faqs = (values[2] as List<FaqEntity>).map(FaqEntity::toModel),
+                links = (values[3] as List<LinkEntity>).map(LinkEntity::toModel).filter { l -> l.isFor(profile) },
+                contacts = (values[4] as List<ContactEntity>).map(ContactEntity::toModel),
             )
         }
     }
@@ -65,11 +78,61 @@ class ContentRepository @Inject internal constructor(
         }
     }
 
-    fun popularGuides(): Flow<List<Guide>> = dao.observePopularGuides().map { it.map(GuideEntity::toModel) }
+    fun popularGuides(): Flow<List<Guide>> = combine(dao.observePopularGuides(), preferences.profile) { rows, profile ->
+        rows.map(GuideEntity::toModel).filter { it.audience.includes(profile) }
+    }
+
+    /** Guides in the order given, skipping any that no longer exist. */
+    fun guides(slugs: Collection<String>): Flow<List<Guide>> =
+        if (slugs.isEmpty()) {
+            flowOf(emptyList())
+        } else {
+            dao.observeGuides(slugs.toList()).map { rows ->
+                val bySlug = rows.associateBy { it.slug }
+                slugs.mapNotNull { bySlug[it]?.toModel() }
+            }
+        }
+
+    /** Links in the order given, for a guide's "Forms and links" section. */
+    fun links(ids: List<String>): Flow<List<Link>> =
+        if (ids.isEmpty()) {
+            flowOf(emptyList())
+        } else {
+            dao.observeLinks(ids).map { rows ->
+                val byId = rows.associateBy { it.id }
+                ids.mapNotNull { byId[it]?.toModel() }
+            }
+        }
+
+    fun contacts(): Flow<List<Contact>> = dao.observeContacts().map { it.map(ContactEntity::toModel) }
+
+    fun urgentContacts(): Flow<List<Contact>> = dao.observeUrgentContacts().map { it.map(ContactEntity::toModel) }
+
+    fun contacts(ids: List<String>): Flow<List<Contact>> =
+        if (ids.isEmpty()) {
+            flowOf(emptyList())
+        } else {
+            dao.observeContacts(ids).map { rows ->
+                val byId = rows.associateBy { it.id }
+                ids.mapNotNull { byId[it]?.toModel() }
+            }
+        }
+
+    /** Key dates that apply to the student, earliest first. */
+    fun keyDates(): Flow<List<KeyDate>> = combine(dao.observeKeyDates(), preferences.profile) { rows, profile ->
+        rows.mapNotNull(KeyDateEntity::toModel).filter { it.audience.includes(profile) }
+    }
+
+    fun checklist(): Flow<List<ChecklistItem>> = dao.observeChecklist().map { it.map(ChecklistItemEntity::toModel) }
 
     fun faqs(): Flow<List<Faq>> = dao.observeFaqs().map { it.map(FaqEntity::toModel) }
 
     fun systems(): Flow<List<Link>> = dao.observeSystems().map { it.map(LinkEntity::toModel) }
+
+    /** Systems for the student's campus: for example only their own Moodle site. */
+    fun systemsForProfile(): Flow<List<Link>> = combine(systems(), preferences.profile) { links, profile ->
+        links.filter { it.isFor(profile) }
+    }
 
     suspend fun link(id: String): Link? = dao.getLink(id)?.toModel()
 
@@ -84,7 +147,7 @@ class ContentRepository @Inject internal constructor(
         val fts = toFtsQuery(query) ?: return emptyList()
         return dao.search(fts, SearchResult.SNIPPET_MARK_START, SearchResult.SNIPPET_MARK_END)
             .mapNotNull { it.toModel() }
-            // Topics first, then guides, FAQs, links and notices, like the grouped results screen.
+            // Topics first, then guides, FAQs, contacts and links, like the grouped results screen.
             .sortedBy { RESULT_ORDER.indexOf(it.type) }
     }
 
@@ -119,6 +182,6 @@ private val RESULT_ORDER = listOf(
     SearchResultType.TOPIC,
     SearchResultType.GUIDE,
     SearchResultType.FAQ,
+    SearchResultType.CONTACT,
     SearchResultType.LINK,
-    SearchResultType.NOTICE,
 )

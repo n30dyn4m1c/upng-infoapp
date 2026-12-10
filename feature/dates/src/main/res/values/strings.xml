@@ -1,0 +1,13 @@
+<resources>
+    <string name="dates_title">Dates</string>
+    <string name="dates_intro">Service changes, outages and key ICT dates from official UPNG notices. Dates can change, so check the notice before you act.</string>
+    <string name="dates_upcoming">Coming up</string>
+    <string name="dates_none_title">No upcoming dates yet</string>
+    <string name="dates_none_message">Dates appear here once UPNG publishes them. Until then, check the Announcements page.</string>
+    <string name="dates_open_announcements">Open UPNG announcements</string>
+    <string name="dates_show_past">Show past dates (%1$d)</string>
+    <string name="dates_hide_past">Hide past dates (%1$d)</string>
+    <string name="dates_range">%1$s to %2$s</string>
+    <string name="dates_open_guide">Open guide</string>
+    <string name="dates_open_notice">Open the official notice</string>
+</resources>

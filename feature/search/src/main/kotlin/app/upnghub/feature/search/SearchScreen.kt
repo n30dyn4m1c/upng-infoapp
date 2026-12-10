@@ -52,20 +52,22 @@ import app.upnghub.core.designsystem.SectionHeader
 import app.upnghub.core.model.Faq
 import app.upnghub.core.model.SearchResult
 import app.upnghub.core.model.SearchResultType
+import app.upnghub.core.ui.GuideRow
 import app.upnghub.core.ui.MarkdownText
 import app.upnghub.core.ui.openExternalUrl
 import kotlinx.coroutines.launch
 
-/** Offline full-text search across topics, guides, FAQs, links and notices. */
+/** Offline full-text search across task groups, guides, FAQs, contacts and links. */
 @Composable
 fun SearchScreen(
     onBack: () -> Unit,
     onOpenGuide: (String) -> Unit,
     onOpenTopic: (String) -> Unit,
-    onOpenNotice: (String) -> Unit,
+    onOpenContact: (String) -> Unit,
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val query by viewModel.query.collectAsStateWithLifecycle()
+    val suggestions by viewModel.suggestions.collectAsStateWithLifecycle()
     val state by viewModel.results.collectAsStateWithLifecycle()
     val focus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
@@ -116,7 +118,12 @@ fun SearchScreen(
         },
     ) { padding ->
         when {
-            state.query.isBlank() -> Unit
+            query.isBlank() -> LazyColumn(Modifier.padding(padding).fillMaxSize()) {
+                if (suggestions.isNotEmpty()) item { SectionHeader(stringResource(R.string.search_suggestions)) }
+                items(suggestions, key = { it.slug }) { guide ->
+                    GuideRow(guide, onClick = { onOpenGuide(guide.slug) })
+                }
+            }
             state.results.isEmpty() -> EmptyState(
                 icon = Icons.Outlined.SearchOff,
                 title = stringResource(R.string.search_no_results_title),
@@ -135,8 +142,8 @@ fun SearchScreen(
                                 when (result.type) {
                                     SearchResultType.GUIDE -> onOpenGuide(result.refId)
                                     SearchResultType.TOPIC -> onOpenTopic(result.refId)
-                                    SearchResultType.NOTICE -> onOpenNotice(result.refId)
                                     SearchResultType.FAQ -> scope.launch { openFaq = viewModel.faq(result.refId) }
+                                    SearchResultType.CONTACT -> onOpenContact(result.refId)
                                     SearchResultType.LINK -> scope.launch {
                                         viewModel.link(result.refId)?.let { context.openExternalUrl(it.url) }
                                     }
@@ -155,7 +162,7 @@ private fun SearchResultType.label() = when (this) {
     SearchResultType.GUIDE -> R.string.search_group_guides
     SearchResultType.FAQ -> R.string.search_group_faqs
     SearchResultType.LINK -> R.string.search_group_links
-    SearchResultType.NOTICE -> R.string.search_group_notices
+    SearchResultType.CONTACT -> R.string.search_group_contacts
 }
 
 private fun SearchResultType.icon() = when (this) {
@@ -163,7 +170,7 @@ private fun SearchResultType.icon() = when (this) {
     SearchResultType.GUIDE -> HubIcons.Guide
     SearchResultType.FAQ -> HubIcons.Faq
     SearchResultType.LINK -> HubIcons.Link
-    SearchResultType.NOTICE -> HubIcons.Notice
+    SearchResultType.CONTACT -> HubIcons.topic("contacts")
 }
 
 /** Bolds the matched terms marked by the FTS snippet() function. */

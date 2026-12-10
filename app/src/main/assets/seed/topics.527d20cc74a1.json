@@ -1,0 +1,51 @@
+[
+ {
+  "icon": "wifi",
+  "order": 1,
+  "slug": "wifi",
+  "summary": "Where campus Wi-Fi works, getting connected and slow connections",
+  "title": "Wi-Fi and internet"
+ },
+ {
+  "icon": "email",
+  "order": 2,
+  "slug": "email",
+  "summary": "Activating your Google-based UPNG email and signing in",
+  "title": "Student email"
+ },
+ {
+  "icon": "key",
+  "order": 3,
+  "slug": "accounts",
+  "summary": "The Student Portal, Moodle, and what to do when you're locked out",
+  "title": "Logins and passwords"
+ },
+ {
+  "icon": "badge",
+  "order": 4,
+  "slug": "id-card",
+  "summary": "Getting your ID card, and replacing a lost or damaged one",
+  "title": "Student ID card"
+ },
+ {
+  "icon": "build",
+  "order": 5,
+  "slug": "devices",
+  "summary": "Getting a computer fixed and looking after your device",
+  "title": "PC repairs and devices"
+ },
+ {
+  "icon": "security",
+  "order": 6,
+  "slug": "safety",
+  "summary": "Scams, look-alike sites and protecting your accounts",
+  "title": "Staying safe online"
+ },
+ {
+  "icon": "ict",
+  "order": 7,
+  "slug": "about",
+  "summary": "Who the ICT Division is and how to report a problem",
+  "title": "About ICT Services"
+ }
+]

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- An open book with a gold bookmark. Deliberately not UPNG's crest: the app is unofficial. -->
+<!-- Interim icon: a generic open book with a gold bookmark on UPNG navy. It is not the crest,
+     which may only be used from approved artwork. Replace with the icon UPNG approves. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -12,6 +13,6 @@
         android:fillColor="#FFFFFFFF"
         android:pathData="M55,38 C62,34 70,34 78,38 L78,72 C70,68 62,68 55,72 Z" />
     <path
-        android:fillColor="#FFF2BF48"
+        android:fillColor="#FFF9A44D"
         android:pathData="M64,36 L70,36 L70,50 L67,47 L64,50 Z" />
 </vector>

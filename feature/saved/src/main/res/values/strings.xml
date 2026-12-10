@@ -1,0 +1,12 @@
+<resources>
+    <string name="saved_title">Saved</string>
+    <string name="saved_guides">Saved guides</string>
+    <string name="saved_empty_title">Nothing saved yet</string>
+    <string name="saved_empty_message">Tap the bookmark on any guide to keep it here. Saved guides work without a connection.</string>
+    <string name="saved_remove">Remove %1$s from saved</string>
+    <string name="checklist_title">ICT setup checklist</string>
+    <string name="checklist_intro">Work through these steps to get set up with UPNG ICT services. Tick each one when it\'s done. Your ticks stay on this phone.</string>
+    <string name="checklist_progress">%1$d of %2$d done</string>
+    <string name="checklist_how">How to do this</string>
+    <string name="checklist_open_help">Open Get help now</string>
+</resources>

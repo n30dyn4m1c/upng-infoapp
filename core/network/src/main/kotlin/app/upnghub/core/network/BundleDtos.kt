@@ -26,8 +26,10 @@ object Collections {
     const val FAQS = "faqs"
     const val LINKS = "links"
     const val SURVEYS = "surveys"
-    const val NOTICES = "notices"
-    val ALL = listOf(TOPICS, GUIDES, FAQS, LINKS, SURVEYS, NOTICES)
+    const val CONTACTS = "contacts"
+    const val DATES = "dates"
+    const val CHECKLIST = "checklist"
+    val ALL = listOf(TOPICS, GUIDES, FAQS, LINKS, SURVEYS, CONTACTS, DATES, CHECKLIST)
 }
 
 const val SUPPORTED_SCHEMA_VERSION = 1
@@ -70,6 +72,14 @@ data class GuideDto(
     val owner: String = "",
     val related: List<String> = emptyList(),
     val popular: Boolean = false,
+    val inShort: String = "",
+    /** ISO-8601 date by which the owning office must re-check the guide. */
+    val reviewDue: String? = null,
+    val links: List<String> = emptyList(),
+    val contacts: List<String> = emptyList(),
+    val keywords: List<String> = emptyList(),
+    val campuses: List<String> = emptyList(),
+    val students: List<String> = emptyList(),
 )
 
 @Serializable
@@ -90,6 +100,9 @@ data class LinkDto(
     @SerialName("system") val isSystem: Boolean = false,
     val loginGuide: String? = null,
     val order: Int = 0,
+    val campuses: List<String> = emptyList(),
+    val fileType: String? = null,
+    val sizeBytes: Long? = null,
 )
 
 @Serializable
@@ -105,33 +118,42 @@ data class SurveyDto(
     val requiresSignIn: Boolean = false,
 )
 
-/**
- * A dated announcement. The publish pipeline also reads `push` (send an FCM message when the
- * notice is first published) and `pushTopic` (default "all"); the app ignores those fields.
- */
 @Serializable
-data class NoticeDto(
+data class ContactDto(
     val id: String,
-    val title: String,
-    val body: String,
-    /** One of the categories listed in docs/content.md; unknown values show as "General". */
-    val category: String = "general",
-    /** ISO-8601 instant. */
-    val publishedAt: String,
-    /** ISO-8601 instant after which the app hides the notice. */
-    val expiresAt: String? = null,
-    val pinned: Boolean = false,
+    val name: String,
+    val summary: String = "",
+    val phones: List<String> = emptyList(),
+    val emails: List<String> = emptyList(),
+    val hours: List<String> = emptyList(),
+    val location: String = "",
+    val topic: String? = null,
+    val guide: String? = null,
     val urgent: Boolean = false,
-    /** Who issued the original notice, for example "UPNG Registrar". */
-    val source: String = "",
-    /** Where students can read the original, official notice. */
-    val sourceUrl: String? = null,
-    /** Attachments and related pages, shown as buttons under the notice. */
-    val links: List<NoticeLinkDto> = emptyList(),
+    val order: Int = 0,
+    val note: String = "",
+    val source: String? = null,
+    val reviewedAt: String? = null,
 )
 
 @Serializable
-data class NoticeLinkDto(
+data class KeyDateDto(
+    val id: String,
     val title: String,
-    val url: String,
+    /** ISO-8601 date. */
+    val start: String,
+    val end: String? = null,
+    val detail: String = "",
+    val guide: String? = null,
+    val source: String? = null,
+    val campuses: List<String> = emptyList(),
+    val students: List<String> = emptyList(),
+)
+
+@Serializable
+data class ChecklistItemDto(
+    val id: String,
+    val title: String,
+    val guide: String? = null,
+    val order: Int = 0,
 )

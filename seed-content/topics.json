@@ -1,12 +1,9 @@
 [
-  {"slug": "getting-started", "title": "Getting started", "icon": "start", "summary": "First steps, orientation and where to find official news", "order": 1},
-  {"slug": "registration", "title": "Registration and enrolment", "icon": "registration", "summary": "Paying fees, registering for courses and getting help", "order": 2},
-  {"slug": "fees", "title": "Fees and finance", "icon": "fees", "summary": "Compulsory fees, payment options and sponsors", "order": 3},
-  {"slug": "academic", "title": "Academic information", "icon": "academic", "summary": "Moodle, online learning, timetables and exams", "order": 4},
-  {"slug": "library", "title": "Library", "icon": "library", "summary": "Borrowing, opening hours and online resources", "order": 5},
-  {"slug": "ict", "title": "ICT and accounts", "icon": "ict", "summary": "Student email, the student portal and staying safe online", "order": 6},
-  {"slug": "student-services", "title": "Student services", "icon": "services", "summary": "Health, counselling, careers and support", "order": 7},
-  {"slug": "accommodation", "title": "Accommodation", "icon": "accommodation", "summary": "Halls of residence and living on campus", "order": 8},
-  {"slug": "campus-life", "title": "Campus life and safety", "icon": "campus", "summary": "Clubs, events and keeping safe", "order": 9},
-  {"slug": "campuses-contacts", "title": "Campuses and contacts", "icon": "contacts", "summary": "Waigani, Taurama, Open College and key phone numbers", "order": 10}
+  {"slug": "wifi", "title": "Wi-Fi and internet", "icon": "wifi", "summary": "Where campus Wi-Fi works, getting connected and slow connections", "order": 1},
+  {"slug": "email", "title": "Student email", "icon": "email", "summary": "Activating your Google-based UPNG email and signing in", "order": 2},
+  {"slug": "accounts", "title": "Logins and passwords", "icon": "key", "summary": "The Student Portal, Moodle, and what to do when you're locked out", "order": 3},
+  {"slug": "id-card", "title": "Student ID card", "icon": "badge", "summary": "Getting your ID card, and replacing a lost or damaged one", "order": 4},
+  {"slug": "devices", "title": "PC repairs and devices", "icon": "build", "summary": "Getting a computer fixed and looking after your device", "order": 5},
+  {"slug": "safety", "title": "Staying safe online", "icon": "security", "summary": "Scams, look-alike sites and protecting your accounts", "order": 6},
+  {"slug": "about", "title": "About ICT Services", "icon": "ict", "summary": "Who the ICT Division is and how to report a problem", "order": 7}
 ]

@@ -6,10 +6,12 @@ import app.upnghub.core.database.ContentDao
 import app.upnghub.core.database.HubDatabase
 import app.upnghub.core.database.SearchIndexEntity
 import app.upnghub.core.model.SearchResultType
+import app.upnghub.core.network.ChecklistItemDto
+import app.upnghub.core.network.ContactDto
 import app.upnghub.core.network.FaqDto
+import app.upnghub.core.network.KeyDateDto
 import app.upnghub.core.network.GuideDto
 import app.upnghub.core.network.LinkDto
-import app.upnghub.core.network.NoticeDto
 import app.upnghub.core.network.SurveyDto
 import app.upnghub.core.network.TopicDto
 import javax.inject.Inject
@@ -22,7 +24,9 @@ internal data class ContentUpdate(
     val faqs: List<FaqDto>? = null,
     val links: List<LinkDto>? = null,
     val surveys: List<SurveyDto>? = null,
-    val notices: List<NoticeDto>? = null,
+    val contacts: List<ContactDto>? = null,
+    val dates: List<KeyDateDto>? = null,
+    val checklist: List<ChecklistItemDto>? = null,
     val states: List<CollectionStateEntity>,
 )
 
@@ -41,11 +45,9 @@ internal class ContentWriter @Inject constructor(
         update.faqs?.let { dao.clearFaqs(); dao.insertFaqs(it.map(FaqDto::toEntity)) }
         update.links?.let { dao.clearLinks(); dao.insertLinks(it.map(LinkDto::toEntity)) }
         update.surveys?.let { dao.clearSurveys(); dao.insertSurveys(it.map(SurveyDto::toEntity)) }
-        update.notices?.let {
-            dao.clearNotices()
-            dao.insertNotices(it.mapNotNull(NoticeDto::toEntity))
-            dao.pruneNoticeReads()
-        }
+        update.contacts?.let { dao.clearContacts(); dao.insertContacts(it.map(ContactDto::toEntity)) }
+        update.dates?.let { dao.clearKeyDates(); dao.insertKeyDates(it.map(KeyDateDto::toEntity)) }
+        update.checklist?.let { dao.clearChecklist(); dao.insertChecklist(it.map(ChecklistItemDto::toEntity)) }
         update.states.forEach { dao.upsertCollectionState(it) }
         rebuildSearchIndex()
     }
@@ -57,7 +59,10 @@ internal class ContentWriter @Inject constructor(
                 add(SearchIndexEntity(SearchResultType.TOPIC.name, it.slug, it.title, it.summary))
             }
             dao.allGuides().forEach {
-                add(SearchIndexEntity(SearchResultType.GUIDE.name, it.slug, it.title, it.summary + "\n" + it.bodyMarkdown.stripMarkdown()))
+                // Keywords hold local terms and synonyms ("uis, portal, erp") so students find
+                // guides with the words they actually use. They are indexed but never shown.
+                val body = listOf(it.inShort, it.summary, it.bodyMarkdown.stripMarkdown(), it.keywords.replace(',', ' '))
+                add(SearchIndexEntity(SearchResultType.GUIDE.name, it.slug, it.title, body.joinToString("\n")))
             }
             dao.allFaqs().forEach {
                 add(SearchIndexEntity(SearchResultType.FAQ.name, it.id, it.question, it.answerMarkdown.stripMarkdown()))
@@ -65,8 +70,9 @@ internal class ContentWriter @Inject constructor(
             dao.allLinks().forEach {
                 add(SearchIndexEntity(SearchResultType.LINK.name, it.id, it.title, it.description))
             }
-            dao.allNotices().forEach {
-                add(SearchIndexEntity(SearchResultType.NOTICE.name, it.id, it.title, it.bodyMarkdown.stripMarkdown()))
+            dao.allContacts().forEach {
+                val body = listOf(it.summary, it.location, it.phones.replace('\n', ' '))
+                add(SearchIndexEntity(SearchResultType.CONTACT.name, it.id, it.name, body.joinToString("\n")))
             }
         }
         dao.insertSearchIndex(rows)

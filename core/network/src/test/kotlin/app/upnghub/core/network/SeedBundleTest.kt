@@ -4,7 +4,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
-import java.time.Instant
 
 /** Checks that the seed bundled in the APK parses with the same DTOs the app uses at runtime. */
 class SeedBundleTest {
@@ -22,33 +21,26 @@ class SeedBundleTest {
         val faqs = decodeCollection(file(Collections.FAQS), FaqDto.serializer())
         val links = decodeCollection(file(Collections.LINKS), LinkDto.serializer())
         decodeCollection(file(Collections.SURVEYS), SurveyDto.serializer())
-        val notices = decodeCollection(file(Collections.NOTICES), NoticeDto.serializer())
+        val contacts = decodeCollection(file(Collections.CONTACTS), ContactDto.serializer())
+        val dates = decodeCollection(file(Collections.DATES), KeyDateDto.serializer())
+        val checklist = decodeCollection(file(Collections.CHECKLIST), ChecklistItemDto.serializer())
 
         assertEquals(manifest.collections.getValue(Collections.GUIDES).count, guides.size)
         val topicSlugs = topics.map { it.slug }.toSet()
         assertTrue(guides.all { it.topic in topicSlugs })
         assertTrue(faqs.all { it.topic in topicSlugs })
         assertTrue(links.any { it.isSystem })
-        assertTrue(notices.isNotEmpty())
-        assertTrue(notices.all { runCatching { Instant.parse(it.publishedAt) }.isSuccess })
-    }
 
-    @Test
-    fun `notice with only required fields gets defaults`() {
-        val notice = decodeCollection(
-            """[{"id":"n1","title":"T","body":"B","publishedAt":"2027-01-15T00:00:00Z","push":true,"pushTopic":"all"}]""",
-            NoticeDto.serializer(),
-        ).single()
-        assertEquals("general", notice.category)
-        assertEquals(null, notice.expiresAt)
-        assertTrue(notice.links.isEmpty())
-    }
+        // Every guide leads with a short answer, and its references resolve.
+        val guideSlugs = guides.map { it.slug }.toSet()
+        val linkIds = links.map { it.id }.toSet()
+        val contactIds = contacts.map { it.id }.toSet()
+        assertTrue(guides.all { it.inShort.isNotBlank() })
+        assertTrue(guides.all { g -> g.links.all { it in linkIds } && g.contacts.all { it in contactIds } })
+        assertTrue(checklist.all { it.guide == null || it.guide in guideSlugs })
+        assertTrue(dates.all { it.guide == null || it.guide in guideSlugs })
 
-    @Test
-    fun `older bundle without notices still syncs its other collections`() {
-        val manifest = decodeManifest(
-            """{"schemaVersion":1,"builtAt":"2026-12-06T00:00:00Z","collections":{"faqs":{"file":"faqs.a.json","hash":"a"}}}""",
-        )
-        assertEquals(listOf(Collections.FAQS), changedCollections(manifest, emptyMap()))
+        // Get help now must never be empty: it has to work offline from the seed alone.
+        assertTrue(contacts.any { it.urgent })
     }
 }

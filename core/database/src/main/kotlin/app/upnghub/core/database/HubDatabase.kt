@@ -18,8 +18,9 @@ import javax.inject.Singleton
         FaqEntity::class,
         LinkEntity::class,
         SurveyEntity::class,
-        NoticeEntity::class,
-        NoticeReadEntity::class,
+        ContactEntity::class,
+        KeyDateEntity::class,
+        ChecklistItemEntity::class,
         CollectionStateEntity::class,
         SearchIndexEntity::class,
     ],
@@ -37,10 +38,10 @@ object DatabaseModule {
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): HubDatabase =
         Room.databaseBuilder(context, HubDatabase::class.java, "upng-hub.db")
-            // Content can be re-imported from the seed and the network, so a destructive
-            // migration loses little: version 1 held only content. From version 2 the
-            // notice_reads table holds user data, so the next schema change should add a real
-            // Migration (or AutoMigration, using the schema exported to core/database/schemas).
+            // All content can be re-imported from the seed and the network, so a destructive
+            // migration loses nothing that matters (the seed is re-imported on the next launch).
+            // Student data (saved guides, checklist progress, setup answers) lives in DataStore,
+            // not in this database, so it survives.
             .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
 

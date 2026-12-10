@@ -49,6 +49,13 @@ fun LinkRow(link: Link, modifier: Modifier = Modifier, onLoginHelp: ((String) ->
         supportingContent = {
             Column {
                 if (link.description.isNotBlank()) Text(link.description, maxLines = 3)
+                // Show where the link goes and, for documents, how much data it costs.
+                Text(
+                    text = link.costLabel(),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = Spacing.xs),
+                )
                 val guide = link.loginGuide
                 if (guide != null && onLoginHelp != null) {
                     Text(
@@ -96,4 +103,18 @@ fun FaqItem(faq: Faq, modifier: Modifier = Modifier, initiallyExpanded: Boolean 
             )
         }
     }
+}
+
+/** "upng.ac.pg" for web pages, or "PDF · 1.2 MB · upng.ac.pg" for documents. */
+fun Link.costLabel(): String = buildString {
+    fileType?.let { append(it.uppercase()).append(" · ") }
+    sizeBytes?.let { append(formatBytes(it)).append(" · ") }
+    append(host)
+}
+
+/** Human-readable size: "53 KB", "1.2 MB". */
+fun formatBytes(bytes: Long): String = when {
+    bytes < 1024 -> "$bytes B"
+    bytes < 1024 * 1024 -> "${(bytes + 512) / 1024} KB"
+    else -> String.format(java.util.Locale.ROOT, "%.1f MB", bytes / (1024.0 * 1024.0))
 }
