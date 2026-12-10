@@ -114,3 +114,11 @@ The package name, `upnghub://` deep-link scheme and module names are unchanged, 
 ```bash
 adb shell am start -a android.intent.action.VIEW -d "upnghub://guide/connecting-to-campus-wifi" app.upnghub.debug
 ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+## Author
+
+**Neo Malesa** — [n30dyn4m1c](https://github.com/n30dyn4m1c)
