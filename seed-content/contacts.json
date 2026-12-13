@@ -8,6 +8,7 @@
     "topic": "about",
     "guide": "reporting-an-ict-problem",
     "urgent": true,
+    "escalation": true,
     "order": 1,
     "note": "These are the university's main numbers and general email. Ask for the ICT Division. A direct ICT help desk number and email are being added.",
     "source": "https://www.upng.ac.pg/about-upng/facilities-services/information-communication-technology",

@@ -19,7 +19,7 @@ Offline-first Android app and static web app that help University of Papua New G
 - `app/`: MainActivity, HubApp (bottom bar), `navigation/NavKeys.kt` (NavKeys + upnghub:// deep links)
 - `build-logic/convention/`: convention plugins (android library, compose, feature, hilt, jvm)
 - `core/model`, `core/network` (pure Kotlin), `core/database` (Room), `core/data`, `core/designsystem` (theme, `Icons.kt` maps topic icon names), `core/ui`
-- `feature/{onboarding,home,explore,guide,help,dates,saved,faq,search,settings,surveys}`
+- `feature/{onboarding,home,explore,guide,help,troubleshoot,dates,saved,faq,search,settings,surveys}`
 - `seed-content/` (source) → `scripts/build_seed.py` → `app/src/main/assets/seed/`; `scripts/build_web.py` + `web/static/` → `web/dist/`
 
 ## Rules

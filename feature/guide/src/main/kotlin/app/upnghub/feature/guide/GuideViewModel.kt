@@ -14,6 +14,8 @@ import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -32,6 +34,8 @@ sealed interface GuideUiState {
         val contacts: List<Contact>,
         val freshness: Freshness,
         val saved: Boolean,
+        /** Answered "Yes" to "Did this solve your problem?" on this visit. */
+        val answeredHelpful: Boolean = false,
     ) : GuideUiState
 }
 
@@ -43,8 +47,9 @@ class GuideViewModel @AssistedInject constructor(
     private val preferences: HubPreferences,
 ) : ViewModel() {
     private val guide = repository.guide(slug)
+    private val answeredHelpful = MutableStateFlow(false)
 
-    val uiState: StateFlow<GuideUiState> = combine(
+    private val ready: Flow<GuideUiState> = combine(
         guide,
         repository.relatedGuides(slug),
         guide.flatMapLatest { repository.links(it?.links.orEmpty()) },
@@ -63,7 +68,18 @@ class GuideViewModel @AssistedInject constructor(
                 saved = slug in saved,
             )
         }
+    }
+
+    val uiState: StateFlow<GuideUiState> = combine(ready, answeredHelpful) { state, answered ->
+        if (state is GuideUiState.Ready) state.copy(answeredHelpful = answered) else state
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), GuideUiState.Loading)
+
+    /** "Yes, this solved it": a local count only (DataStore), never sent anywhere. */
+    fun markHelpful() {
+        if (answeredHelpful.value) return
+        answeredHelpful.value = true
+        viewModelScope.launch { preferences.markHelpful(slug) }
+    }
 
     fun setSaved(saved: Boolean) {
         viewModelScope.launch { preferences.setGuideSaved(slug, saved) }

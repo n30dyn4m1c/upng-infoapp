@@ -15,4 +15,8 @@
     <string name="guide_share_footer">Shared from the UPNG ICT Services app. Check official UPNG notices for the latest information.</string>
     <string name="guide_not_found_title">Guide not found</string>
     <string name="guide_not_found_message">It may have been removed or renamed in a content update.</string>
+    <string name="guide_solved_question">Did this solve your problem?</string>
+    <string name="guide_solved_yes">Yes</string>
+    <string name="guide_solved_no">No, I still need help</string>
+    <string name="guide_solved_thanks">Thanks! Glad it helped. Your answer is kept only on this phone.</string>
 </resources>

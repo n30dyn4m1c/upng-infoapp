@@ -23,8 +23,12 @@ import javax.inject.Singleton
         ChecklistItemEntity::class,
         CollectionStateEntity::class,
         SearchIndexEntity::class,
+        ServiceStatusEntity::class,
+        TroubleshooterEntity::class,
+        SynonymGroupEntity::class,
     ],
-    version = 2,
+    // 3: service status, troubleshooters, synonym groups, search_index.tags, contacts.escalation.
+    version = 3,
     exportSchema = true,
 )
 abstract class HubDatabase : RoomDatabase() {

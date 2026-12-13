@@ -7,6 +7,7 @@ import app.upnghub.core.database.FaqEntity
 import app.upnghub.core.database.KeyDateEntity
 import app.upnghub.core.database.GuideEntity
 import app.upnghub.core.database.LinkEntity
+import app.upnghub.core.database.ServiceStatusEntity
 import app.upnghub.core.database.SurveyEntity
 import app.upnghub.core.database.TopicEntity
 import app.upnghub.core.model.ChecklistItem
@@ -19,6 +20,9 @@ import app.upnghub.core.model.KeyDate
 import app.upnghub.core.model.Link
 import app.upnghub.core.model.SearchResult
 import app.upnghub.core.model.SearchResultType
+import app.upnghub.core.model.ServiceStatus
+import app.upnghub.core.model.SynonymDictionary
+import app.upnghub.core.model.Troubleshooter
 import app.upnghub.core.model.Survey
 import app.upnghub.core.model.Topic
 import app.upnghub.core.model.TopicDetail
@@ -143,8 +147,25 @@ class ContentRepository @Inject internal constructor(
     fun openSurveys(now: () -> Instant = Instant::now): Flow<List<Survey>> =
         surveys().map { list -> list.filter { it.isOpen(now()) } }
 
+    /** Every core system's last published status, in content order. */
+    fun serviceStatus(): Flow<List<ServiceStatus>> = dao.observeServiceStatus().map { it.map(ServiceStatusEntity::toModel) }
+
+    /** Systems for the student's campus: Taurama students don't see Waigani's Moodle. */
+    fun serviceStatusForProfile(): Flow<List<ServiceStatus>> = combine(serviceStatus(), preferences.profile) { list, profile ->
+        list.filter { it.isFor(profile) }
+    }
+
+    fun troubleshooters(): Flow<List<Troubleshooter>> = dao.observeTroubleshooters().map { rows -> rows.mapNotNull { it.toModel() } }
+
+    fun troubleshooter(id: String): Flow<Troubleshooter?> = dao.observeTroubleshooter(id).map { it?.toModel() }
+
+    /** The office Prepare help request emails: the contact marked `escalation` in contacts.json. */
+    fun escalationContact(): Flow<Contact?> = dao.observeContacts().map { rows -> rows.firstOrNull { it.escalation }?.toModel() }
+
     suspend fun search(query: String): List<SearchResult> {
-        val fts = toFtsQuery(query) ?: return emptyList()
+        // Synonyms ("paswod", "usis", "kard") are expanded through the index's tags column.
+        val synonyms = SynonymDictionary(dao.allSynonymGroups().map { it.toModel() })
+        val fts = synonyms.ftsQuery(query) ?: return emptyList()
         return dao.search(fts, SearchResult.SNIPPET_MARK_START, SearchResult.SNIPPET_MARK_END)
             .mapNotNull { it.toModel() }
             // Topics first, then guides, FAQs, contacts and links, like the grouped results screen.
@@ -167,19 +188,14 @@ class ContentRepository @Inject internal constructor(
 
 /**
  * Turns free text into a safe FTS4 query: each word becomes a prefix term, so "regist fee"
- * matches "registration fees". Returns null when nothing searchable is left.
+ * matches "registration fees". Returns null when nothing searchable is left. Kept for callers
+ * without synonyms; search itself uses [SynonymDictionary.ftsQuery].
  */
-internal fun toFtsQuery(input: String): String? {
-    val terms = input.lowercase()
-        .split(Regex("""[^\p{L}\p{N}]+"""))
-        .filter { it.isNotBlank() }
-        .take(8)
-    if (terms.isEmpty()) return null
-    return terms.joinToString(" ") { "$it*" }
-}
+internal fun toFtsQuery(input: String): String? = SynonymDictionary.EMPTY.ftsQuery(input)
 
 private val RESULT_ORDER = listOf(
     SearchResultType.TOPIC,
+    SearchResultType.TROUBLESHOOTER,
     SearchResultType.GUIDE,
     SearchResultType.FAQ,
     SearchResultType.CONTACT,

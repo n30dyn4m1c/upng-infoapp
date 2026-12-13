@@ -19,6 +19,10 @@ if (hasFirebaseConfig) {
 val contentBaseUrl: String = providers.gradleProperty("upng.contentBaseUrl").orNull.orEmpty()
 // Where "Report a problem" sends email. Blank opens UPNG's Contact Us page instead.
 val feedbackEmail: String = providers.gradleProperty("upng.feedbackEmail").orNull.orEmpty()
+// Optional host of the web app (for example ict.upng.ac.pg). When set, https://<host>/guides/{slug}/
+// and the other key web routes open in the app as verified Android App Links.
+val webHost: String = providers.gradleProperty("upng.webHost").orNull.orEmpty()
+    .removePrefix("https://").removeSuffix("/")
 
 android {
     namespace = "app.upnghub"
@@ -36,6 +40,15 @@ android {
         buildConfigField("String", "CONTENT_BASE_URL", "\"$contentBaseUrl\"")
         buildConfigField("String", "FEEDBACK_EMAIL", "\"$feedbackEmail\"")
         buildConfigField("boolean", "FIREBASE_CONFIGURED", hasFirebaseConfig.toString())
+        buildConfigField("String", "WEB_HOST", "\"$webHost\"")
+        manifestPlaceholders["webHost"] = webHost
+    }
+
+    // The App Links intent filter (src/applinks/AndroidManifest.xml) is merged only when a web
+    // host is configured, so builds without one never declare an unverifiable https filter.
+    if (webHost.isNotBlank()) {
+        sourceSets.getByName("debug").manifest.srcFile("src/applinks/AndroidManifest.xml")
+        sourceSets.getByName("release").manifest.srcFile("src/applinks/AndroidManifest.xml")
     }
 
     buildFeatures {
@@ -81,6 +94,7 @@ dependencies {
     implementation(project(":feature:dates"))
     implementation(project(":feature:saved"))
     implementation(project(":feature:onboarding"))
+    implementation(project(":feature:troubleshoot"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

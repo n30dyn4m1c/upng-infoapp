@@ -10,9 +10,11 @@ import androidx.compose.material.icons.outlined.AppRegistration
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.Celebration
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.ContactPhone
 import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.HealthAndSafety
 import androidx.compose.material.icons.outlined.Info
@@ -23,6 +25,7 @@ import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Security
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.ui.graphics.vector.ImageVector
 
@@ -62,4 +65,14 @@ object HubIcons {
     val Guide: ImageVector get() = Icons.AutoMirrored.Outlined.Article
     val Faq: ImageVector get() = Icons.AutoMirrored.Outlined.HelpOutline
     val Link: ImageVector get() = Icons.Outlined.Link
+    val Troubleshoot: ImageVector get() = Icons.Outlined.Build
+
+    /** Service status icons, so state is never shown by colour alone. Ids as in status.json. */
+    fun serviceState(id: String): ImageVector = when (id) {
+        "operational" -> Icons.Outlined.CheckCircle
+        "degraded" -> Icons.Outlined.Warning
+        "outage" -> Icons.Outlined.ErrorOutline
+        "maintenance" -> Icons.Outlined.Build
+        else -> Icons.AutoMirrored.Outlined.HelpOutline
+    }
 }

@@ -1,0 +1,83 @@
+{
+  "id": "cant-sign-in",
+  "title": "Can't sign in to student email, UIS or Moodle",
+  "summary": "Work out why a UPNG login isn't working, step by step.",
+  "serviceId": "student-email",
+  "topic": "accounts",
+  "startNodeId": "which",
+  "order": 2,
+  "nodes": [
+    {
+      "id": "which",
+      "question": "Which system can't you sign in to?",
+      "options": [
+        {"label": "Student email (Gmail)", "next": "email-ready"},
+        {"label": "Student Portal (UIS)", "next": "uis-site"},
+        {"label": "Moodle", "next": "moodle-site"}
+      ]
+    },
+    {
+      "id": "email-ready",
+      "question": "Have you paid your compulsory fees and completed registration?",
+      "detail": "Your email account is created only after both. Accounts are created in batches after registration, so allow some time.",
+      "options": [
+        {"label": "Yes", "next": "email-address"},
+        {"label": "No, or I'm not sure", "guideSlug": "activating-your-student-email"}
+      ]
+    },
+    {
+      "id": "email-address",
+      "question": "Are you signing in with your student ID number followed by @student.upng.ac.pg?",
+      "options": [
+        {"label": "Yes", "next": "email-recovery"},
+        {"label": "No, or I'm not sure", "guideSlug": "activating-your-student-email"}
+      ]
+    },
+    {
+      "id": "email-recovery",
+      "question": "Did you add a recovery phone number or recovery email to your account?",
+      "detail": "If you did, tap Forgot password? on the Gmail sign-in page and Google sends a code to it. If you didn't, the ICT Division can reset your password. Take your student ID card.",
+      "options": [
+        {"label": "Yes", "guideSlug": "email-sign-in-problems"},
+        {"label": "No", "escalate": {"issueCategory": "email"}}
+      ]
+    },
+    {
+      "id": "uis-site",
+      "question": "Is the address in your browser uis.upng.ac.pg?",
+      "detail": "Look-alike sites can steal your password. Only type it on the official site.",
+      "options": [
+        {"label": "Yes", "next": "uis-typing"},
+        {"label": "No, or I'm not sure", "guideSlug": "logging-in-to-the-student-portal"}
+      ]
+    },
+    {
+      "id": "uis-typing",
+      "question": "Check that Caps Lock is off and type your password carefully. Did it work?",
+      "detail": "During registration, the Registration Help Desk can also help.",
+      "options": [
+        {"label": "Yes, I'm in", "guideSlug": "logging-in-to-the-student-portal"},
+        {"label": "No, my details still don't work", "escalate": {"issueCategory": "accounts"}}
+      ]
+    },
+    {
+      "id": "moodle-site",
+      "question": "Are you using the Moodle site for your campus?",
+      "detail": "Waigani: moodle.upng.ac.pg. Taurama: smhs.upng.ac.pg. Open College: ocmoodle.upng.ac.pg.",
+      "options": [
+        {"label": "Yes", "next": "moodle-registered"},
+        {"label": "No, or I'm not sure", "guideSlug": "using-moodle"}
+      ]
+    },
+    {
+      "id": "moodle-registered",
+      "question": "Have you completed registration?",
+      "detail": "Your registered courses appear on your Moodle dashboard after registration.",
+      "options": [
+        {"label": "No", "guideSlug": "using-moodle"},
+        {"label": "Yes, but I can't sign in", "escalate": {"issueCategory": "accounts"}},
+        {"label": "Yes, I'm in but a course is missing", "guideSlug": "using-moodle"}
+      ]
+    }
+  ]
+}

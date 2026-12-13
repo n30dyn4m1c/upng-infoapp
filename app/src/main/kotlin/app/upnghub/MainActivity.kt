@@ -25,7 +25,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        if (savedInstanceState == null) pendingDeepLink.value = parseDeepLink(intent?.data)
+        if (savedInstanceState == null) pendingDeepLink.value = parseDeepLink(intent?.data, BuildConfig.WEB_HOST)
         setContent {
             HubTheme {
                 // Null until the setting has loaded, so returning students never see the welcome
@@ -46,6 +46,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        parseDeepLink(intent.data)?.let { pendingDeepLink.value = it }
+        parseDeepLink(intent.data, BuildConfig.WEB_HOST)?.let { pendingDeepLink.value = it }
     }
 }

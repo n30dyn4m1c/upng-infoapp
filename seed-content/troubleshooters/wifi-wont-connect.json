@@ -1,0 +1,76 @@
+{
+  "id": "wifi-wont-connect",
+  "title": "Campus Wi-Fi won't connect",
+  "summary": "Find out why you can't get on UPNG Wi-Fi, step by step.",
+  "serviceId": "wifi",
+  "topic": "wifi",
+  "startNodeId": "area",
+  "order": 1,
+  "nodes": [
+    {
+      "id": "area",
+      "question": "Are you in a part of the Waigani campus that has UPNG Wi-Fi?",
+      "detail": "UPNG Wi-Fi covers certain strategic and academic areas of the Waigani campus, not the whole campus.",
+      "options": [
+        {"label": "Yes", "next": "network"},
+        {"label": "No, or I'm not sure", "next": "move"}
+      ]
+    },
+    {
+      "id": "move",
+      "question": "Move closer to a building or room with Wi-Fi. Can you connect now?",
+      "detail": "The ICT Division can tell you which areas are covered.",
+      "options": [
+        {"label": "Yes, I'm connected", "guideSlug": "connecting-to-campus-wifi"},
+        {"label": "No, still no signal", "escalate": {"issueCategory": "wifi"}}
+      ]
+    },
+    {
+      "id": "network",
+      "question": "Can you see the UPNG network in your Wi-Fi list?",
+      "detail": "Only join the official UPNG network. Fake hotspots with similar names can steal passwords.",
+      "options": [
+        {"label": "Yes", "next": "details"},
+        {"label": "No", "next": "move"},
+        {"label": "I don't know which network is UPNG's", "escalate": {"issueCategory": "wifi"}}
+      ]
+    },
+    {
+      "id": "details",
+      "question": "Do you have the sign-in details the ICT Division gave you?",
+      "detail": "Ask the ICT Division for the network name and how to sign in. Never pay anyone for a UPNG Wi-Fi password.",
+      "options": [
+        {"label": "Yes", "next": "basics"},
+        {"label": "No", "escalate": {"issueCategory": "wifi"}}
+      ]
+    },
+    {
+      "id": "basics",
+      "question": "Turn Wi-Fi off and on again, or forget the network and join it again. Also check that the date and time on your device are correct. Did that fix it?",
+      "options": [
+        {"label": "Yes, it works now", "guideSlug": "connecting-to-campus-wifi"},
+        {"label": "Connected, but the internet is slow or won't load", "next": "slow"},
+        {"label": "No, it still won't connect", "escalate": {"issueCategory": "wifi"}}
+      ]
+    },
+    {
+      "id": "slow",
+      "question": "Which is closest to what you see?",
+      "detail": "The whole university shares one internet connection, so it slows down when many people are online.",
+      "options": [
+        {"label": "It's slow, but pages load in the end", "guideSlug": "internet-on-campus"},
+        {"label": "Nothing loads, and people near me have the same problem", "next": "notice"},
+        {"label": "Nothing loads, but others are fine", "escalate": {"issueCategory": "wifi"}}
+      ]
+    },
+    {
+      "id": "notice",
+      "question": "Is there a notice about it on the UPNG Announcements page?",
+      "detail": "If many people are affected, the ICT Division may already know. If there's no notice, report it with the place and time it stopped working.",
+      "options": [
+        {"label": "Yes, there's a notice", "guideSlug": "internet-on-campus"},
+        {"label": "No notice, or I can't check", "escalate": {"issueCategory": "wifi"}}
+      ]
+    }
+  ]
+}

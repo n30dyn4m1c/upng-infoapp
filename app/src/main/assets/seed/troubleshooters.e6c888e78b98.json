@@ -1,0 +1,376 @@
+[
+ {
+  "id": "wifi-wont-connect",
+  "nodes": [
+   {
+    "detail": "UPNG Wi-Fi covers certain strategic and academic areas of the Waigani campus, not the whole campus.",
+    "id": "area",
+    "options": [
+     {
+      "label": "Yes",
+      "next": "network"
+     },
+     {
+      "label": "No, or I'm not sure",
+      "next": "move"
+     }
+    ],
+    "question": "Are you in a part of the Waigani campus that has UPNG Wi-Fi?"
+   },
+   {
+    "detail": "The ICT Division can tell you which areas are covered.",
+    "id": "move",
+    "options": [
+     {
+      "guideSlug": "connecting-to-campus-wifi",
+      "label": "Yes, I'm connected"
+     },
+     {
+      "escalate": {
+       "issueCategory": "wifi"
+      },
+      "label": "No, still no signal"
+     }
+    ],
+    "question": "Move closer to a building or room with Wi-Fi. Can you connect now?"
+   },
+   {
+    "detail": "Only join the official UPNG network. Fake hotspots with similar names can steal passwords.",
+    "id": "network",
+    "options": [
+     {
+      "label": "Yes",
+      "next": "details"
+     },
+     {
+      "label": "No",
+      "next": "move"
+     },
+     {
+      "escalate": {
+       "issueCategory": "wifi"
+      },
+      "label": "I don't know which network is UPNG's"
+     }
+    ],
+    "question": "Can you see the UPNG network in your Wi-Fi list?"
+   },
+   {
+    "detail": "Ask the ICT Division for the network name and how to sign in. Never pay anyone for a UPNG Wi-Fi password.",
+    "id": "details",
+    "options": [
+     {
+      "label": "Yes",
+      "next": "basics"
+     },
+     {
+      "escalate": {
+       "issueCategory": "wifi"
+      },
+      "label": "No"
+     }
+    ],
+    "question": "Do you have the sign-in details the ICT Division gave you?"
+   },
+   {
+    "id": "basics",
+    "options": [
+     {
+      "guideSlug": "connecting-to-campus-wifi",
+      "label": "Yes, it works now"
+     },
+     {
+      "label": "Connected, but the internet is slow or won't load",
+      "next": "slow"
+     },
+     {
+      "escalate": {
+       "issueCategory": "wifi"
+      },
+      "label": "No, it still won't connect"
+     }
+    ],
+    "question": "Turn Wi-Fi off and on again, or forget the network and join it again. Also check that the date and time on your device are correct. Did that fix it?"
+   },
+   {
+    "detail": "The whole university shares one internet connection, so it slows down when many people are online.",
+    "id": "slow",
+    "options": [
+     {
+      "guideSlug": "internet-on-campus",
+      "label": "It's slow, but pages load in the end"
+     },
+     {
+      "label": "Nothing loads, and people near me have the same problem",
+      "next": "notice"
+     },
+     {
+      "escalate": {
+       "issueCategory": "wifi"
+      },
+      "label": "Nothing loads, but others are fine"
+     }
+    ],
+    "question": "Which is closest to what you see?"
+   },
+   {
+    "detail": "If many people are affected, the ICT Division may already know. If there's no notice, report it with the place and time it stopped working.",
+    "id": "notice",
+    "options": [
+     {
+      "guideSlug": "internet-on-campus",
+      "label": "Yes, there's a notice"
+     },
+     {
+      "escalate": {
+       "issueCategory": "wifi"
+      },
+      "label": "No notice, or I can't check"
+     }
+    ],
+    "question": "Is there a notice about it on the UPNG Announcements page?"
+   }
+  ],
+  "order": 1,
+  "serviceId": "wifi",
+  "startNodeId": "area",
+  "summary": "Find out why you can't get on UPNG Wi-Fi, step by step.",
+  "title": "Campus Wi-Fi won't connect",
+  "topic": "wifi"
+ },
+ {
+  "id": "cant-sign-in",
+  "nodes": [
+   {
+    "id": "which",
+    "options": [
+     {
+      "label": "Student email (Gmail)",
+      "next": "email-ready"
+     },
+     {
+      "label": "Student Portal (UIS)",
+      "next": "uis-site"
+     },
+     {
+      "label": "Moodle",
+      "next": "moodle-site"
+     }
+    ],
+    "question": "Which system can't you sign in to?"
+   },
+   {
+    "detail": "Your email account is created only after both. Accounts are created in batches after registration, so allow some time.",
+    "id": "email-ready",
+    "options": [
+     {
+      "label": "Yes",
+      "next": "email-address"
+     },
+     {
+      "guideSlug": "activating-your-student-email",
+      "label": "No, or I'm not sure"
+     }
+    ],
+    "question": "Have you paid your compulsory fees and completed registration?"
+   },
+   {
+    "id": "email-address",
+    "options": [
+     {
+      "label": "Yes",
+      "next": "email-recovery"
+     },
+     {
+      "guideSlug": "activating-your-student-email",
+      "label": "No, or I'm not sure"
+     }
+    ],
+    "question": "Are you signing in with your student ID number followed by @student.upng.ac.pg?"
+   },
+   {
+    "detail": "If you did, tap Forgot password? on the Gmail sign-in page and Google sends a code to it. If you didn't, the ICT Division can reset your password. Take your student ID card.",
+    "id": "email-recovery",
+    "options": [
+     {
+      "guideSlug": "email-sign-in-problems",
+      "label": "Yes"
+     },
+     {
+      "escalate": {
+       "issueCategory": "email"
+      },
+      "label": "No"
+     }
+    ],
+    "question": "Did you add a recovery phone number or recovery email to your account?"
+   },
+   {
+    "detail": "Look-alike sites can steal your password. Only type it on the official site.",
+    "id": "uis-site",
+    "options": [
+     {
+      "label": "Yes",
+      "next": "uis-typing"
+     },
+     {
+      "guideSlug": "logging-in-to-the-student-portal",
+      "label": "No, or I'm not sure"
+     }
+    ],
+    "question": "Is the address in your browser uis.upng.ac.pg?"
+   },
+   {
+    "detail": "During registration, the Registration Help Desk can also help.",
+    "id": "uis-typing",
+    "options": [
+     {
+      "guideSlug": "logging-in-to-the-student-portal",
+      "label": "Yes, I'm in"
+     },
+     {
+      "escalate": {
+       "issueCategory": "accounts"
+      },
+      "label": "No, my details still don't work"
+     }
+    ],
+    "question": "Check that Caps Lock is off and type your password carefully. Did it work?"
+   },
+   {
+    "detail": "Waigani: moodle.upng.ac.pg. Taurama: smhs.upng.ac.pg. Open College: ocmoodle.upng.ac.pg.",
+    "id": "moodle-site",
+    "options": [
+     {
+      "label": "Yes",
+      "next": "moodle-registered"
+     },
+     {
+      "guideSlug": "using-moodle",
+      "label": "No, or I'm not sure"
+     }
+    ],
+    "question": "Are you using the Moodle site for your campus?"
+   },
+   {
+    "detail": "Your registered courses appear on your Moodle dashboard after registration.",
+    "id": "moodle-registered",
+    "options": [
+     {
+      "guideSlug": "using-moodle",
+      "label": "No"
+     },
+     {
+      "escalate": {
+       "issueCategory": "accounts"
+      },
+      "label": "Yes, but I can't sign in"
+     },
+     {
+      "guideSlug": "using-moodle",
+      "label": "Yes, I'm in but a course is missing"
+     }
+    ],
+    "question": "Have you completed registration?"
+   }
+  ],
+  "order": 2,
+  "serviceId": "student-email",
+  "startNodeId": "which",
+  "summary": "Work out why a UPNG login isn't working, step by step.",
+  "title": "Can't sign in to student email, UIS or Moodle",
+  "topic": "accounts"
+ },
+ {
+  "id": "lost-id-card",
+  "nodes": [
+   {
+    "id": "what",
+    "options": [
+     {
+      "label": "It was stolen",
+      "next": "stolen"
+     },
+     {
+      "label": "I lost it",
+      "next": "replace"
+     },
+     {
+      "label": "It's damaged",
+      "next": "replace"
+     },
+     {
+      "label": "I never got one",
+      "next": "never"
+     }
+    ],
+    "question": "What happened to your student ID card?"
+   },
+   {
+    "detail": "If you think your card was stolen, tell Uniforce Security straight away. Uniforce guards the campus 24 hours a day. A direct Uniforce phone number is being added: until then, go to the nearest Uniforce officer.",
+    "id": "stolen",
+    "options": [
+     {
+      "label": "Yes, I've told them",
+      "next": "replace"
+     },
+     {
+      "label": "Not yet",
+      "next": "tell-uniforce"
+     }
+    ],
+    "question": "Have you told Uniforce Security?"
+   },
+   {
+    "detail": "If you or someone else is in danger, use Get help now to call the police.",
+    "id": "tell-uniforce",
+    "options": [
+     {
+      "label": "I've told Uniforce",
+      "next": "replace"
+     }
+    ],
+    "question": "Go to the nearest Uniforce officer and report it, then come back here."
+   },
+   {
+    "detail": "The exact steps, times and any fee for a replacement are still being confirmed with the ICT Division, so they are not listed here. Keep a photo of your new card on your phone so you always have your student ID number.",
+    "id": "replace",
+    "options": [
+     {
+      "escalate": {
+       "issueCategory": "id-card"
+      },
+      "label": "Yes, prepare a help request"
+     },
+     {
+      "guideSlug": "student-id-card",
+      "label": "I'll read the guide first"
+     }
+    ],
+    "question": "Ask the ICT Division how to get a replacement. Do you want to contact them now?"
+   },
+   {
+    "detail": "You get your card after you register. Ask the ICT Division when and where cards are being issued for your school and campus.",
+    "id": "never",
+    "options": [
+     {
+      "guideSlug": "student-id-card",
+      "label": "No, not yet"
+     },
+     {
+      "escalate": {
+       "issueCategory": "id-card"
+      },
+      "label": "Yes"
+     }
+    ],
+    "question": "Have you completed registration?"
+   }
+  ],
+  "order": 3,
+  "startNodeId": "what",
+  "summary": "What to do about your student ID card, step by step.",
+  "title": "Lost, stolen or missing student ID card",
+  "topic": "id-card"
+ }
+]

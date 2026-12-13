@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -14,11 +16,14 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Construction
 import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -28,7 +33,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -54,6 +61,8 @@ fun GuideScreen(
     onBack: () -> Unit,
     onOpenGuide: (String) -> Unit,
     onReportProblem: (title: String) -> Unit,
+    /** "No, I still need help": opens Prepare help request with this guide attached. */
+    onStillNeedHelp: (guideSlug: String, topic: String) -> Unit = { _, _ -> },
     viewModel: GuideViewModel = hiltViewModel<GuideViewModel, GuideViewModel.Factory> { it.create(slug) },
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -98,7 +107,14 @@ fun GuideScreen(
                 message = stringResource(R.string.guide_not_found_message),
                 modifier = Modifier.padding(padding),
             )
-            is GuideUiState.Ready -> GuideBody(s, onOpenGuide, onReportProblem, Modifier.padding(padding))
+            is GuideUiState.Ready -> GuideBody(
+                state = s,
+                onOpenGuide = onOpenGuide,
+                onReportProblem = onReportProblem,
+                onSolved = viewModel::markHelpful,
+                onStillNeedHelp = { onStillNeedHelp(s.guide.slug, s.guide.topic) },
+                modifier = Modifier.padding(padding),
+            )
         }
     }
 }
@@ -109,6 +125,8 @@ private fun GuideBody(
     state: GuideUiState.Ready,
     onOpenGuide: (String) -> Unit,
     onReportProblem: (String) -> Unit,
+    onSolved: () -> Unit,
+    onStillNeedHelp: () -> Unit,
     modifier: Modifier,
 ) {
     val guide = state.guide
@@ -158,6 +176,13 @@ private fun GuideBody(
             state.related.forEach { GuideRow(it, onClick = { onOpenGuide(it.slug) }) }
         }
 
+        SolvedCard(
+            answered = state.answeredHelpful,
+            onYes = onSolved,
+            onNo = onStillNeedHelp,
+            modifier = Modifier.padding(horizontal = Spacing.m, vertical = Spacing.s),
+        )
+
         HorizontalDivider(Modifier.padding(top = Spacing.m))
         Column(
             Modifier.padding(Spacing.m),
@@ -176,6 +201,31 @@ private fun GuideBody(
                 contentPadding = PaddingValues(0.dp),
             ) {
                 Text(stringResource(R.string.guide_report_problem))
+            }
+        }
+    }
+}
+
+/** KCS feedback loop: small, at the end of the guide, never a pop-up. */
+@Composable
+private fun SolvedCard(answered: Boolean, onYes: () -> Unit, onNo: () -> Unit, modifier: Modifier = Modifier) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            if (answered) {
+                Text(
+                    stringResource(R.string.guide_solved_thanks),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                )
+            } else {
+                Text(stringResource(R.string.guide_solved_question), style = MaterialTheme.typography.titleSmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    OutlinedButton(onClick = onYes) { Text(stringResource(R.string.guide_solved_yes)) }
+                    OutlinedButton(onClick = onNo) { Text(stringResource(R.string.guide_solved_no)) }
+                }
             }
         }
     }

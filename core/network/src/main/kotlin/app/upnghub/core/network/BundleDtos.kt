@@ -29,7 +29,10 @@ object Collections {
     const val CONTACTS = "contacts"
     const val DATES = "dates"
     const val CHECKLIST = "checklist"
-    val ALL = listOf(TOPICS, GUIDES, FAQS, LINKS, SURVEYS, CONTACTS, DATES, CHECKLIST)
+    const val STATUS = "status"
+    const val TROUBLESHOOTERS = "troubleshooters"
+    const val SYNONYMS = "synonyms"
+    val ALL = listOf(TOPICS, GUIDES, FAQS, LINKS, SURVEYS, CONTACTS, DATES, CHECKLIST, STATUS, TROUBLESHOOTERS, SYNONYMS)
 }
 
 const val SUPPORTED_SCHEMA_VERSION = 1
@@ -134,6 +137,8 @@ data class ContactDto(
     val note: String = "",
     val source: String? = null,
     val reviewedAt: String? = null,
+    /** The office that "Prepare help request" emails (the ICT Division). */
+    val escalation: Boolean = false,
 )
 
 @Serializable
@@ -156,4 +161,64 @@ data class ChecklistItemDto(
     val title: String,
     val guide: String? = null,
     val order: Int = 0,
+)
+
+/** One core ICT system and its last published state (status.json). */
+@Serializable
+data class ServiceStatusDto(
+    val id: String,
+    val name: String,
+    /** Campus ids. Empty means every campus. */
+    val campusScope: List<String> = emptyList(),
+    /** operational, degraded, outage, maintenance or unknown. Anything else reads as unknown. */
+    val status: String = "unknown",
+    val summary: String = "",
+    /** ISO-8601 date or instant. */
+    val updatedAt: String? = null,
+    val relatedGuideSlug: String? = null,
+    val source: String? = null,
+    val order: Int = 0,
+)
+
+/** A step-by-step decision tree (seed-content/troubleshooters/). */
+@Serializable
+data class TroubleshooterDto(
+    val id: String,
+    val title: String,
+    val summary: String = "",
+    val serviceId: String? = null,
+    val topic: String? = null,
+    val startNodeId: String,
+    val nodes: List<TroubleshooterNodeDto> = emptyList(),
+    val order: Int = 0,
+)
+
+@Serializable
+data class TroubleshooterNodeDto(
+    val id: String,
+    val question: String,
+    val detail: String = "",
+    val options: List<TroubleshooterOptionDto> = emptyList(),
+)
+
+/** Exactly one of [next], [guideSlug] or [escalate] is set (checked by build_seed.py). */
+@Serializable
+data class TroubleshooterOptionDto(
+    val label: String,
+    val next: String? = null,
+    val guideSlug: String? = null,
+    val escalate: EscalationDto? = null,
+)
+
+@Serializable
+data class EscalationDto(
+    /** A topic slug, or "other". */
+    val issueCategory: String = "other",
+)
+
+/** Local terms, typos and Tok Pisin words that mean the same thing (synonyms.json). */
+@Serializable
+data class SynonymGroupDto(
+    val id: String,
+    val terms: List<String> = emptyList(),
 )

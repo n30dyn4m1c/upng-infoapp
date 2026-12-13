@@ -27,13 +27,16 @@ Every service has step-by-step guides, common questions, the official links and 
 
 | Feature | Where |
 |---|---|
-| Home: search, **Get help now**, your campus's systems, ICT setup checklist, popular guides, offline banner | `feature/home` |
+| Home: search, **service status** for your campus (with a Live, Saved or Built-in label), **Get help now**, **Fix a problem step by step**, your campus's systems, ICT setup checklist, popular guides, offline banner | `feature/home` |
+| **Fix a problem step by step**: question-by-question troubleshooters (Wi-Fi won't connect, can't sign in, lost ID card) with a progress bar, Previous question, and two endings: fixed, or still stuck | `feature/troubleshoot` |
+| **Prepare a help request**: campus, service, system and what's wrong, written once and copied, shared or emailed to the ICT Division. Includes what the student already tried. Works offline, never asks for a password | `feature/help` |
+| **Did this solve your problem?** on every guide: Yes is counted on the phone only; No opens a help request with the guide attached | `feature/guide` |
 | Browse the services above, all UPNG systems, ICT contacts, the checklist and all questions | `feature/explore` |
 | Guides with an **In short** answer first, then steps, links, who can help, who checked it and when, and an out-of-date warning. Save, share and report a problem | `feature/guide` |
 | **Get help now**: tap to call or email, works offline | `feature/help` |
 | **ICT setup checklist**: activate email, change your password, sign in to the Student Portal and Moodle, connect to Wi-Fi, get your ID card | `feature/saved` |
 | Questions with filters by service | `feature/faq` |
-| Offline search across guides, questions, contacts and links, including local terms ("wifi", "uis", "id card") | `feature/search` |
+| Offline search across guides, questions, troubleshooters, contacts and links. A synonym list (`seed-content/synonyms.json`) matches typos and Tok Pisin ("paswod", "usis", "waifai", "bagarap") | `feature/search` |
 | ICT service changes and outages from official notices | `feature/dates` |
 | Welcome screen asking your campus and student type (optional, stored only on the phone), settings, data saver, about, privacy | `feature/onboarding`, `feature/settings` |
 
@@ -48,10 +51,20 @@ python3 scripts/build_web.py                 # writes web/dist/
 python3 -m http.server -d web/dist 8000      # open http://localhost:8000
 ```
 
-- No framework or build tool, only Python 3. Pages work without JavaScript, and the whole site is about 160 KB.
-- `web/static/app.js` adds search, saved guides, the checklist, campus filtering and the out-of-date warning. Saved guides, checklist ticks and campus stay in the browser on that device.
-- `web/static/sw.js` saves every page on the device after the first visit.
+- No framework or build tool, only Python 3. Pages work without JavaScript. Everything a student's device downloads must stay under 220 KB (about 75 KB gzipped); the build fails if it doesn't, or if any internal link or `#anchor` is broken.
+- Same features as the app: service status, step-by-step troubleshooters (every step is listed as plain HTML; with JavaScript it becomes one question at a time), the help request builder, "Did this solve your problem?" and synonym search.
+- `web/static/app.js` adds search, saved guides, the checklist, campus filtering, the troubleshooter wizard, the help request and the out-of-date warning. Everything personal stays in the browser on that device.
+- `web/static/sw.js` saves every page on the device after the first visit. Pages and JSON are served from the device and refreshed in the background (stale-while-revalidate); CSS, JS and icons are cache-first. The cache name is a hash of every file, so any change makes a new cache. Pages not yet saved fall back to `offline.html`.
 - Links are relative, so `web/dist/` can be served from any static host or folder (GitHub Pages, Firebase Hosting, a UPNG web server). It isn't hosted anywhere yet.
+
+Once the site has a domain:
+
+```bash
+python3 scripts/build_web.py --web-host ict.example.ac.pg \
+  --android-cert-sha256 AA:BB:...   # optional, repeatable: the app's signing certificate
+```
+
+This adds `og:url`, `sitemap.xml` and `robots.txt`, and with a certificate fingerprint, `.well-known/assetlinks.json` for Android App Links (build the app with the same `-Pupng.webHost`).
 
 The **Web app** GitHub Actions workflow builds the site on every change and uploads it as the `upng-ict-web` artifact. `web/dist/` is not committed.
 
@@ -68,8 +81,13 @@ Still to be confirmed by the ICT Division:
 - [ ] How and where student ID cards are issued and replaced, and any fee
 - [ ] Whether ICT repairs students' own laptops and phones
 - [ ] Opening hours and location of the ICT Division
+- [ ] A live service status source. Every system shows "Not reported" until the ICT Division publishes status in `seed-content/status.json` or the content bundle
+- [ ] The email address that help requests should go to (they currently use the ICT Division contact's first address)
+- [ ] Walk through each troubleshooter in `seed-content/troubleshooters/`
 
 After editing `seed-content/`, run `python3 scripts/build_seed.py` and commit `app/src/main/assets/seed/`. The script checks every reference, link and phone number, and prints guides that are due for review.
+
+For the ICT Division's sign-off, `python3 scripts/build_seed.py --audit-report audit.md` (or `--audit-report` alone to print it) writes a Markdown checklist: guides due for review in the next 60 days, missing metadata, every detail still marked as unconfirmed, and the troubleshooters to walk through. It writes no assets.
 
 ## Build the Android app
 
@@ -92,6 +110,8 @@ GitHub Actions checks the bundled content, runs unit tests and lint, builds debu
 ```bash
 ./gradlew assembleDebug -Pupng.contentBaseUrl=https://example.web.app/v1/
 ```
+
+**App Links (optional):** `-Pupng.webHost=ict.example.ac.pg` makes `https://<host>/guides/...`, `/topics/`, `/help/`, `/status/`, `/troubleshoot/` and `/checklist/` links open in the app (`autoVerify`). The site must serve `.well-known/assetlinks.json` (see Web app). `upnghub://` links always work.
 
 ## Project structure
 
@@ -117,7 +137,7 @@ Stack: Kotlin 2.4, Jetpack Compose (Material 3), Navigation 3, Hilt, Room (FTS4)
 
 ## Deep links
 
-`upnghub://guide/{slug}`, `upnghub://topic/{slug}`, `upnghub://faqs`, `upnghub://search`, `upnghub://systems`, `upnghub://help`, `upnghub://contacts`, `upnghub://dates`, `upnghub://saved`, `upnghub://checklist`, `upnghub://surveys`
+`upnghub://guide/{slug}`, `upnghub://topic/{slug}`, `upnghub://faqs`, `upnghub://search`, `upnghub://systems`, `upnghub://help`, `upnghub://contacts`, `upnghub://dates`, `upnghub://saved`, `upnghub://checklist`, `upnghub://surveys`, `upnghub://status`, `upnghub://troubleshoot`, `upnghub://troubleshoot/{id}`, `upnghub://request`
 
 ```bash
 adb shell am start -a android.intent.action.VIEW -d "upnghub://guide/connecting-to-campus-wifi" app.upnghub.debug

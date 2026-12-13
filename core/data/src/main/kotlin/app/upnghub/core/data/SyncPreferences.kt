@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -117,4 +118,19 @@ class HubPreferences @Inject constructor(
     suspend fun setChecklistHidden(hidden: Boolean) {
         store.edit { it[Keys.checklistHidden] = hidden }
     }
+
+    /**
+     * "Did this solve your problem?" answers. Only a local count per guide is kept: it is never
+     * sent anywhere, and there is no tracking SDK.
+     */
+    fun helpfulCount(slug: String): Flow<Int> = store.data.map { it[helpfulKey(slug)] ?: 0 }
+
+    suspend fun markHelpful(slug: String) {
+        store.edit {
+            val key = helpfulKey(slug)
+            it[key] = (it[key] ?: 0) + 1
+        }
+    }
+
+    private fun helpfulKey(slug: String) = intPreferencesKey("helpful_$slug")
 }
