@@ -1,115 +1,123 @@
 # UPNG ICT Services
 
-The ICT help app of the University of Papua New Guinea: campus Wi-Fi and internet, student email, logins and passwords, student ID cards, PC repairs and staying safe online, with the ICT Division's contacts, even with no connection.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Platforms: Android and web](https://img.shields.io/badge/Platforms-Android%20%7C%20Web-0E3A5C.svg)
 
-> **Scope.** The app started as a general student information app (registration, fees, library, clinic). It now covers **UPNG ICT Services** only. The app shell, offline sync and search are unchanged; the content in `seed-content/` was rewritten around ICT topics.
+**ICT help for University of Papua New Guinea students, on Android and the web, even with no connection.**
 
-The design is set out in [docs/official-app-redesign-proposal.md](docs/official-app-redesign-proposal.md). This repository implements **phase 1 on Android**. iOS follows the same design and content bundle (proposal section 3). The web app is in `web/` (see [Web app](#web-app)).
+UPNG ICT Services helps students fix common ICT problems themselves and reach the university's **ICT Division** when they can't. It works offline, because students most need ICT help when the Wi-Fi or internet isn't working.
 
-> **Branding.** The UPNG crest, name and motto may only be used with UPNG's written authorisation and approved artwork. The crest is not in the repository yet: the app shows the wordmark until it is added (see [brand-assets/README.md](brand-assets/README.md)).
+> **Branding.** The UPNG crest, name and motto may only be used with UPNG's written authorisation and approved artwork. The crest is not in the repository yet, so the app shows the wordmark until it is added (see [brand-assets/README.md](brand-assets/README.md)).
 
-## What's in phase 1
+## ICT services covered
+
+| Service | What students can find |
+|---|---|
+| **Wi-Fi and internet** | Where campus Wi-Fi works, how to connect, what to do when it fails, why the internet is slow and how to make the most of it |
+| **Student email** | When your Google-based UPNG email is ready, your address and first password, resetting a forgotten password, what to do if someone else got in |
+| **Logins and passwords** | Signing in to the Student Portal (UIS) and the right Moodle site for your campus (Waigani, Taurama, Open College) |
+| **Student ID card** | Getting your card, and what to do if it's lost, stolen or damaged |
+| **PC repairs and devices** | Reporting faulty university computers, printers and projectors, preparing a computer for repair, fixing common problems yourself |
+| **Staying safe online** | Spotting scams, fake Wi-Fi hotspots and look-alike sites, protecting your accounts |
+| **Reporting a problem** | Who the ICT Division is, its five teams, and what to include so they can help quickly |
+
+Every service has step-by-step guides, common questions, the official links and who to contact. **Get help now** puts the ICT Division, Uniforce Security (for stolen devices or ID cards) and the police one tap away.
+
+## What's in the app
 
 | Feature | Where |
 |---|---|
-| Welcome screen with two optional setup questions (campus, student type), stored only on the phone | `feature/onboarding` |
-| Home: search, **Get help now** (ICT Division, security, emergencies), "Right now" key-date cards, your campus's systems, ICT setup checklist, popular guides, offline banner | `feature/home` |
-| Browse: task groups, systems directory, offices and contacts, checklist, all questions | `feature/explore` |
-| Guides in a structured template: **In short** answer, steps, forms and links (with file sizes), who can help, owner and review dates, out-of-date warning, save, share, report a problem | `feature/guide` |
-| **Get help now** (ICT Division, Uniforce Security and police, tap to call, works offline) and the contact directory | `feature/help` |
-| ICT service changes and key dates from official notices | `feature/dates` |
-| Saved guides and the ICT setup checklist | `feature/saved` |
-| FAQs with filters | `feature/faq` |
-| Offline full-text search with local synonyms, across guides, questions, contacts and links | `feature/search` |
-| Settings: about you, data saver, content status, report a problem, about, privacy | `feature/settings` |
-| Bundled seed content, so the app works on first launch with no signal | `seed-content/` → `app/src/main/assets/seed/` |
-| Manifest-based content sync (ETag + content hashes), WorkManager every 12 h | `core/data` |
-| External systems open in Custom Tabs, never a WebView | `core/ui` |
-| UPNG brand theme (navy, gold, brown; no dynamic colour), serif headings | `core/designsystem` |
+| Home: search, **Get help now**, your campus's systems, ICT setup checklist, popular guides, offline banner | `feature/home` |
+| Browse the services above, all UPNG systems, ICT contacts, the checklist and all questions | `feature/explore` |
+| Guides with an **In short** answer first, then steps, links, who can help, who checked it and when, and an out-of-date warning. Save, share and report a problem | `feature/guide` |
+| **Get help now**: tap to call or email, works offline | `feature/help` |
+| **ICT setup checklist**: activate email, change your password, sign in to the Student Portal and Moodle, connect to Wi-Fi, get your ID card | `feature/saved` |
+| Questions with filters by service | `feature/faq` |
+| Offline search across guides, questions, contacts and links, including local terms ("wifi", "uis", "id card") | `feature/search` |
+| ICT service changes and outages from official notices | `feature/dates` |
+| Welcome screen asking your campus and student type (optional, stored only on the phone), settings, data saver, about, privacy | `feature/onboarding`, `feature/settings` |
 
-Not yet: notices and push (phase 2), sign-in and personal records (phase 3), the iOS app, offline PDF downloads, Baseline Profiles. Staff self-publishing is deferred: the content team edits `seed-content/` (see [docs/content.md](docs/content.md)).
+Not yet: ICT outage alerts by push notification, help desk tickets, sign-in, the iOS app.
 
 ## Web app
 
-The same content is also published as a small web app (a static site that works offline and can be installed from the browser), built from `seed-content/` by `scripts/build_web.py`. There is no framework or build tool, only Python 3:
+The same content is published as a small web app that works offline and can be installed from the browser. Every guide has its own address (for example `guides/connecting-to-campus-wifi/`) that students can share on WhatsApp or Facebook.
 
 ```bash
 python3 scripts/build_web.py                 # writes web/dist/
 python3 -m http.server -d web/dist 8000      # open http://localhost:8000
 ```
 
-- Every guide and task group has its own shareable URL (`guides/connecting-to-campus-wifi/`). Pages work without JavaScript.
-- `web/static/app.js` (about 9 KB) adds search, saved guides, the ICT setup checklist, campus filtering and the out-of-date warning. Your campus, saved guides and checklist ticks are kept in the browser on that device only.
-- `web/static/sw.js` saves every page on the device after the first visit, so the site works offline.
-- All links are relative, so `web/dist/` can be served from any static host or subfolder (GitHub Pages, Firebase Hosting, a UPNG web server).
+- No framework or build tool, only Python 3. Pages work without JavaScript, and the whole site is about 160 KB.
+- `web/static/app.js` adds search, saved guides, the checklist, campus filtering and the out-of-date warning. Saved guides, checklist ticks and campus stay in the browser on that device.
+- `web/static/sw.js` saves every page on the device after the first visit.
+- Links are relative, so `web/dist/` can be served from any static host or folder (GitHub Pages, Firebase Hosting, a UPNG web server). It isn't hosted anywhere yet.
 
-The **Web app** GitHub Actions workflow builds the site on every content or web change and uploads it as the `upng-ict-web` artifact. `web/dist/` is not committed.
+The **Web app** GitHub Actions workflow builds the site on every change and uploads it as the `upng-ict-web` artifact. `web/dist/` is not committed.
 
-## Build
+## Content and accuracy
+
+All content lives in `seed-content/` as Markdown guides and JSON files, and both the Android app and the web app are built from it. The ICT Division can change content without an app release. See [docs/content.md](docs/content.md) for the format and the editing process.
+
+Facts come from UPNG's official [Information & Communication Technology](https://www.upng.ac.pg/about-upng/facilities-services/information-communication-technology) page and the official student email activation guide. **Never add a phone number, Wi-Fi name, fee or procedure that isn't on an official UPNG page or confirmed by the ICT Division.**
+
+Still to be confirmed by the ICT Division:
+
+- [ ] A direct ICT help desk phone number and email (the app uses the university's main numbers and asks students to ask for the ICT Division)
+- [ ] The campus Wi-Fi network name, how to sign in, and which areas are covered
+- [ ] How and where student ID cards are issued and replaced, and any fee
+- [ ] Whether ICT repairs students' own laptops and phones
+- [ ] Opening hours and location of the ICT Division
+
+After editing `seed-content/`, run `python3 scripts/build_seed.py` and commit `app/src/main/assets/seed/`. The script checks every reference, link and phone number, and prints guides that are due for review.
+
+## Build the Android app
 
 Requirements: JDK 17+, Android SDK with platform 37 (Android Studio will install it).
 
 ```bash
 ./gradlew assembleDebug          # app/build/outputs/apk/debug/
 ./gradlew testDebugUnitTest :core:network:test :core:model:test
+./gradlew :app:lintDebug
 ```
 
-The build works **without Firebase**. When `app/google-services.json` is missing, the Google Services and Crashlytics plugins are skipped and Crashlytics stays inactive. See [docs/firebase-setup.md](docs/firebase-setup.md).
+The build works **without Firebase**. When `app/google-services.json` is missing, Crashlytics stays inactive. See [docs/firebase-setup.md](docs/firebase-setup.md).
 
-GitHub Actions builds debug and release APKs, runs unit tests and lint on every push, and uploads the debug APK as a build artifact you can install on a phone.
+GitHub Actions checks the bundled content, runs unit tests and lint, builds debug and release APKs on every push, and uploads the debug APK so you can install it on a phone.
 
-### Report a problem
+**Report a problem:** set `-Pupng.feedbackEmail=<address>` to send reports to the content team by email. Without it, the app opens UPNG's Contact Us page.
 
-Set `-Pupng.feedbackEmail=<address>` to send "Report a problem" to the content team by email. Without it, the app opens UPNG's Contact Us page.
-
-### Content server (optional)
-
-By default the app runs on its bundled seed content only. To turn on online updates, set the base URL of a published content bundle (the folder that holds `manifest.json`) in `gradle.properties` or on the command line:
+**Online content updates (optional):** by default the app uses only its built-in content. To let it fetch updates, set the base URL of a published content bundle (the folder that holds `manifest.json`):
 
 ```bash
 ./gradlew assembleDebug -Pupng.contentBaseUrl=https://example.web.app/v1/
 ```
 
-See [docs/content.md](docs/content.md) for the bundle format and how to edit the seed.
-
 ## Project structure
 
 ```
-app/                  Application, MainActivity, Navigation 3 back stack, bottom bar, deep links
+app/                  Application, MainActivity, navigation, bottom bar, deep links
 build-logic/          Convention plugins (android library, compose, hilt, feature, jvm)
-core/model/           Pure Kotlin models and rules (audience, freshness, key dates)
-core/network/         Pure Kotlin: bundle DTOs (kotlinx.serialization), manifest client (OkHttp)
-core/database/        Room entities, DAO, FTS4 search index
-core/data/            Repositories, SyncManager, SyncWorker, seed import, DataStore settings
-core/designsystem/    UPNG theme, brand components (BrandMark, InShortCard, banners), icons
-core/ui/              Markdown rendering, link/guide/FAQ rows, Custom Tabs, top bar
-feature/*             One module per feature; features depend only on core modules
-brand-assets/         Brand usage rules (crest artwork is restricted and not yet added)
-seed-content/         Source for the bundled seed (Markdown guides + JSON)
-scripts/build_seed.py Validates seed-content/ and writes app/src/main/assets/seed/
+core/model/           Pure Kotlin models and rules (campus, freshness, key dates)
+core/network/         Pure Kotlin: content bundle format, manifest client
+core/database/        Room database and FTS4 search index
+core/data/            Repositories, content sync, seed import, settings
+core/designsystem/    UPNG theme, components, icons for each ICT service
+core/ui/              Markdown rendering, shared rows, Custom Tabs
+feature/*             One module per screen; features depend only on core modules
+seed-content/         The content: ICT guides (Markdown) and JSON
+scripts/build_seed.py Checks seed-content/ and writes the app's built-in content
+scripts/build_web.py  Builds the web app from seed-content/
+web/static/           The web app's CSS, JavaScript, service worker and icon
+brand-assets/         Brand usage rules (crest artwork not yet added)
+docs/                 Content format, design proposal, Firebase setup
 ```
 
-Stack: Kotlin 2.4 (Hilt does not support 2.5 metadata yet), AGP 9.5 (built-in Kotlin), Gradle 9.6, Compose BOM 2026.12.00 (Material 3 1.5), Navigation 3 1.2, Hilt 2.61, Room 2.8 (FTS4), WorkManager 2.12, DataStore 1.3, OkHttp 5, kotlinx.serialization, mikepenz Markdown renderer. minSdk 26, targetSdk 36, compileSdk 37.1.
-
-## Content topics
-
-| Task group | Guides |
-|---|---|
-| Wi-Fi and internet | Connecting to campus Wi-Fi, Internet on campus |
-| Student email | Activating your student email, Email password and sign-in problems |
-| Logins and passwords | Logging in to the Student Portal (UIS), Using Moodle |
-| Student ID card | Your student ID card |
-| PC repairs and devices | Getting a computer repaired |
-| Staying safe online | Staying safe online |
-| About ICT Services | Reporting an ICT problem |
-
-Facts come from UPNG's [Information & Communication Technology](https://www.upng.ac.pg/about-upng/facilities-services/information-communication-technology) page. UPNG publishes no direct ICT help desk number, Wi-Fi network name, or ID card procedure yet, so the app points students to the ICT Division through the university's main numbers and marks those details as being confirmed. Add them to `seed-content/` once the ICT Division confirms them.
-
-The package name, `upnghub://` deep-link scheme and module names are unchanged, so existing installs update in place.
+Stack: Kotlin 2.4, Jetpack Compose (Material 3), Navigation 3, Hilt, Room (FTS4), WorkManager, DataStore, OkHttp, kotlinx.serialization. minSdk 26, targetSdk 36. The Android package (`app.upnghub`) and deep-link scheme were kept from the earlier student information app, so existing installs update in place.
 
 ## Deep links
 
-`upnghub://guide/{slug}`, `upnghub://topic/{slug}`, `upnghub://faqs`, `upnghub://search`, `upnghub://surveys`, `upnghub://systems`, `upnghub://help`, `upnghub://contacts`, `upnghub://dates`, `upnghub://saved`, `upnghub://checklist`
+`upnghub://guide/{slug}`, `upnghub://topic/{slug}`, `upnghub://faqs`, `upnghub://search`, `upnghub://systems`, `upnghub://help`, `upnghub://contacts`, `upnghub://dates`, `upnghub://saved`, `upnghub://checklist`, `upnghub://surveys`
 
 ```bash
 adb shell am start -a android.intent.action.VIEW -d "upnghub://guide/connecting-to-campus-wifi" app.upnghub.debug
