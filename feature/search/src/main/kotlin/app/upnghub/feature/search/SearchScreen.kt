@@ -64,6 +64,7 @@ fun SearchScreen(
     onOpenGuide: (String) -> Unit,
     onOpenTopic: (String) -> Unit,
     onOpenContact: (String) -> Unit,
+    onOpenTroubleshooter: (String) -> Unit = {},
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val query by viewModel.query.collectAsStateWithLifecycle()
@@ -144,6 +145,7 @@ fun SearchScreen(
                                     SearchResultType.TOPIC -> onOpenTopic(result.refId)
                                     SearchResultType.FAQ -> scope.launch { openFaq = viewModel.faq(result.refId) }
                                     SearchResultType.CONTACT -> onOpenContact(result.refId)
+                                    SearchResultType.TROUBLESHOOTER -> onOpenTroubleshooter(result.refId)
                                     SearchResultType.LINK -> scope.launch {
                                         viewModel.link(result.refId)?.let { context.openExternalUrl(it.url) }
                                     }
@@ -163,6 +165,7 @@ private fun SearchResultType.label() = when (this) {
     SearchResultType.FAQ -> R.string.search_group_faqs
     SearchResultType.LINK -> R.string.search_group_links
     SearchResultType.CONTACT -> R.string.search_group_contacts
+    SearchResultType.TROUBLESHOOTER -> R.string.search_group_troubleshooters
 }
 
 private fun SearchResultType.icon() = when (this) {
@@ -171,6 +174,7 @@ private fun SearchResultType.icon() = when (this) {
     SearchResultType.FAQ -> HubIcons.Faq
     SearchResultType.LINK -> HubIcons.Link
     SearchResultType.CONTACT -> HubIcons.topic("contacts")
+    SearchResultType.TROUBLESHOOTER -> HubIcons.Troubleshoot
 }
 
 /** Bolds the matched terms marked by the FTS snippet() function. */

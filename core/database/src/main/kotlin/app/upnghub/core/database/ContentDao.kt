@@ -70,6 +70,19 @@ interface ContentDao {
     @Query("SELECT * FROM checklist ORDER BY sortOrder")
     fun observeChecklist(): Flow<List<ChecklistItemEntity>>
 
+    // Service status, troubleshooters and synonyms
+    @Query("SELECT * FROM service_status ORDER BY sortOrder, name")
+    fun observeServiceStatus(): Flow<List<ServiceStatusEntity>>
+
+    @Query("SELECT * FROM troubleshooters ORDER BY sortOrder, title")
+    fun observeTroubleshooters(): Flow<List<TroubleshooterEntity>>
+
+    @Query("SELECT * FROM troubleshooters WHERE id = :id")
+    fun observeTroubleshooter(id: String): Flow<TroubleshooterEntity?>
+
+    @Query("SELECT * FROM synonym_groups")
+    suspend fun allSynonymGroups(): List<SynonymGroupEntity>
+
     // Surveys
     @Query("SELECT * FROM surveys ORDER BY closesAtEpochMs IS NULL, closesAtEpochMs")
     fun observeSurveys(): Flow<List<SurveyEntity>>
@@ -78,7 +91,7 @@ interface ContentDao {
     @Query(
         """
         SELECT type, refId, title,
-               snippet(search_index, :markStart, :markEnd, '…', -1, 12) AS snippet
+               snippet(search_index, :markStart, :markEnd, '…', 3, 12) AS snippet
         FROM search_index
         WHERE search_index MATCH :ftsQuery
         LIMIT 60
@@ -103,6 +116,9 @@ interface ContentDao {
     @Query("DELETE FROM key_dates") suspend fun clearKeyDates()
     @Query("DELETE FROM checklist") suspend fun clearChecklist()
     @Query("DELETE FROM search_index") suspend fun clearSearchIndex()
+    @Query("DELETE FROM service_status") suspend fun clearServiceStatus()
+    @Query("DELETE FROM troubleshooters") suspend fun clearTroubleshooters()
+    @Query("DELETE FROM synonym_groups") suspend fun clearSynonymGroups()
 
     @Insert suspend fun insertTopics(items: List<TopicEntity>)
     @Insert suspend fun insertGuides(items: List<GuideEntity>)
@@ -113,6 +129,9 @@ interface ContentDao {
     @Insert suspend fun insertKeyDates(items: List<KeyDateEntity>)
     @Insert suspend fun insertChecklist(items: List<ChecklistItemEntity>)
     @Insert suspend fun insertSearchIndex(items: List<SearchIndexEntity>)
+    @Insert suspend fun insertServiceStatus(items: List<ServiceStatusEntity>)
+    @Insert suspend fun insertTroubleshooters(items: List<TroubleshooterEntity>)
+    @Insert suspend fun insertSynonymGroups(items: List<SynonymGroupEntity>)
     @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
     suspend fun upsertCollectionState(state: CollectionStateEntity)
 
@@ -121,4 +140,5 @@ interface ContentDao {
     @Query("SELECT * FROM faqs") suspend fun allFaqs(): List<FaqEntity>
     @Query("SELECT * FROM links") suspend fun allLinks(): List<LinkEntity>
     @Query("SELECT * FROM contacts") suspend fun allContacts(): List<ContactEntity>
+    @Query("SELECT * FROM troubleshooters") suspend fun allTroubleshooters(): List<TroubleshooterEntity>
 }

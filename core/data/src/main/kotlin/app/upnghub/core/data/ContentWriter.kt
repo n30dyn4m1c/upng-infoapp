@@ -6,6 +6,10 @@ import app.upnghub.core.database.ContentDao
 import app.upnghub.core.database.HubDatabase
 import app.upnghub.core.database.SearchIndexEntity
 import app.upnghub.core.model.SearchResultType
+import app.upnghub.core.model.SynonymDictionary
+import app.upnghub.core.network.ServiceStatusDto
+import app.upnghub.core.network.SynonymGroupDto
+import app.upnghub.core.network.TroubleshooterDto
 import app.upnghub.core.network.ChecklistItemDto
 import app.upnghub.core.network.ContactDto
 import app.upnghub.core.network.FaqDto
@@ -27,6 +31,9 @@ internal data class ContentUpdate(
     val contacts: List<ContactDto>? = null,
     val dates: List<KeyDateDto>? = null,
     val checklist: List<ChecklistItemDto>? = null,
+    val status: List<ServiceStatusDto>? = null,
+    val troubleshooters: List<TroubleshooterDto>? = null,
+    val synonyms: List<SynonymGroupDto>? = null,
     val states: List<CollectionStateEntity>,
 )
 
@@ -48,12 +55,16 @@ internal class ContentWriter @Inject constructor(
         update.contacts?.let { dao.clearContacts(); dao.insertContacts(it.map(ContactDto::toEntity)) }
         update.dates?.let { dao.clearKeyDates(); dao.insertKeyDates(it.map(KeyDateDto::toEntity)) }
         update.checklist?.let { dao.clearChecklist(); dao.insertChecklist(it.map(ChecklistItemDto::toEntity)) }
+        update.status?.let { dao.clearServiceStatus(); dao.insertServiceStatus(it.map(ServiceStatusDto::toEntity)) }
+        update.troubleshooters?.let { dao.clearTroubleshooters(); dao.insertTroubleshooters(it.map(TroubleshooterDto::toEntity)) }
+        update.synonyms?.let { dao.clearSynonymGroups(); dao.insertSynonymGroups(it.map(SynonymGroupDto::toEntity)) }
         update.states.forEach { dao.upsertCollectionState(it) }
         rebuildSearchIndex()
     }
 
     private suspend fun rebuildSearchIndex() {
         dao.clearSearchIndex()
+        val synonyms = SynonymDictionary(dao.allSynonymGroups().map { it.toModel() })
         val rows = buildList {
             dao.allTopics().forEach {
                 add(SearchIndexEntity(SearchResultType.TOPIC.name, it.slug, it.title, it.summary))
@@ -74,8 +85,12 @@ internal class ContentWriter @Inject constructor(
                 val body = listOf(it.summary, it.location, it.phones.replace('\n', ' '))
                 add(SearchIndexEntity(SearchResultType.CONTACT.name, it.id, it.name, body.joinToString("\n")))
             }
+            dao.allTroubleshooters().forEach {
+                add(SearchIndexEntity(SearchResultType.TROUBLESHOOTER.name, it.id, it.title, it.summary))
+            }
         }
-        dao.insertSearchIndex(rows)
+        // Tag every row with the synonym groups it mentions (see SynonymDictionary).
+        dao.insertSearchIndex(rows.map { it.copy(tags = synonyms.tagsFor(it.title + "\n" + it.body).joinToString(" ")) })
     }
 }
 

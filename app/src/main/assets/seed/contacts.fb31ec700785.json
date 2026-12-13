@@ -3,6 +3,7 @@
   "emails": [
    "info@upng.ac.pg"
   ],
+  "escalation": true,
   "guide": "reporting-an-ict-problem",
   "id": "ict-division",
   "name": "ICT Division",

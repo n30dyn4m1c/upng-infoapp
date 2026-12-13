@@ -1,0 +1,55 @@
+{
+  "id": "lost-id-card",
+  "title": "Lost, stolen or missing student ID card",
+  "summary": "What to do about your student ID card, step by step.",
+  "topic": "id-card",
+  "startNodeId": "what",
+  "order": 3,
+  "nodes": [
+    {
+      "id": "what",
+      "question": "What happened to your student ID card?",
+      "options": [
+        {"label": "It was stolen", "next": "stolen"},
+        {"label": "I lost it", "next": "replace"},
+        {"label": "It's damaged", "next": "replace"},
+        {"label": "I never got one", "next": "never"}
+      ]
+    },
+    {
+      "id": "stolen",
+      "question": "Have you told Uniforce Security?",
+      "detail": "If you think your card was stolen, tell Uniforce Security straight away. Uniforce guards the campus 24 hours a day. A direct Uniforce phone number is being added: until then, go to the nearest Uniforce officer.",
+      "options": [
+        {"label": "Yes, I've told them", "next": "replace"},
+        {"label": "Not yet", "next": "tell-uniforce"}
+      ]
+    },
+    {
+      "id": "tell-uniforce",
+      "question": "Go to the nearest Uniforce officer and report it, then come back here.",
+      "detail": "If you or someone else is in danger, use Get help now to call the police.",
+      "options": [
+        {"label": "I've told Uniforce", "next": "replace"}
+      ]
+    },
+    {
+      "id": "replace",
+      "question": "Ask the ICT Division how to get a replacement. Do you want to contact them now?",
+      "detail": "The exact steps, times and any fee for a replacement are still being confirmed with the ICT Division, so they are not listed here. Keep a photo of your new card on your phone so you always have your student ID number.",
+      "options": [
+        {"label": "Yes, prepare a help request", "escalate": {"issueCategory": "id-card"}},
+        {"label": "I'll read the guide first", "guideSlug": "student-id-card"}
+      ]
+    },
+    {
+      "id": "never",
+      "question": "Have you completed registration?",
+      "detail": "You get your card after you register. Ask the ICT Division when and where cards are being issued for your school and campus.",
+      "options": [
+        {"label": "No, not yet", "guideSlug": "student-id-card"},
+        {"label": "Yes", "escalate": {"issueCategory": "id-card"}}
+      ]
+    }
+  ]
+}

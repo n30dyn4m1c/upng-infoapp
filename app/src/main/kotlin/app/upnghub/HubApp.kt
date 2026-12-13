@@ -42,6 +42,11 @@ import app.upnghub.feature.faq.FaqsScreen
 import app.upnghub.feature.guide.GuideScreen
 import app.upnghub.feature.help.ContactsScreen
 import app.upnghub.feature.help.GetHelpScreen
+import app.upnghub.feature.help.HelpRequestArgs
+import app.upnghub.feature.help.HelpRequestScreen
+import app.upnghub.feature.home.ServiceStatusScreen
+import app.upnghub.feature.troubleshoot.TroubleshooterScreen
+import app.upnghub.feature.troubleshoot.TroubleshootersScreen
 import app.upnghub.feature.home.HomeScreen
 import app.upnghub.feature.saved.ChecklistScreen
 import app.upnghub.feature.saved.SavedScreen
@@ -58,6 +63,10 @@ import app.upnghub.navigation.DatesKey
 import app.upnghub.navigation.FaqsKey
 import app.upnghub.navigation.GetHelpKey
 import app.upnghub.navigation.GuideKey
+import app.upnghub.navigation.HelpRequestKey
+import app.upnghub.navigation.StatusKey
+import app.upnghub.navigation.TroubleshooterKey
+import app.upnghub.navigation.TroubleshootersKey
 import app.upnghub.navigation.HomeKey
 import app.upnghub.navigation.PrivacyKey
 import app.upnghub.navigation.SavedKey
@@ -125,6 +134,8 @@ fun HubApp(deepLink: NavKey?, onDeepLinkHandled: () -> Unit, appVersion: String,
         ) { padding ->
             val back: () -> Unit = { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) }
             val openGuide: (String) -> Unit = { backStack.add(GuideKey(it)) }
+            val openTroubleshooters: () -> Unit = { backStack.add(TroubleshootersKey) }
+            val openTroubleshooter: (String) -> Unit = { backStack.add(TroubleshooterKey(it)) }
             NavDisplay(
                 backStack = backStack,
                 onBack = back,
@@ -144,6 +155,8 @@ fun HubApp(deepLink: NavKey?, onDeepLinkHandled: () -> Unit, appVersion: String,
                             onOpenSettings = { backStack.add(SettingsKey) },
                             onOpenChecklist = { backStack.add(ChecklistKey) },
                             onOpenDates = { backStack.selectTab(DatesKey) },
+                            onOpenStatus = { backStack.add(StatusKey) },
+                            onOpenTroubleshooters = openTroubleshooters,
                         )
                     }
                     entry<BrowseKey> {
@@ -160,9 +173,17 @@ fun HubApp(deepLink: NavKey?, onDeepLinkHandled: () -> Unit, appVersion: String,
                     entry<SavedKey> {
                         SavedScreen(onOpenGuide = openGuide, onOpenChecklist = { backStack.add(ChecklistKey) })
                     }
-                    entry<TopicKey> { key -> TopicScreen(slug = key.slug, onBack = back, onOpenGuide = openGuide) }
+                    entry<TopicKey> { key ->
+                        TopicScreen(slug = key.slug, onBack = back, onOpenGuide = openGuide, onOpenTroubleshooter = openTroubleshooter)
+                    }
                     entry<GuideKey> { key ->
-                        GuideScreen(slug = key.slug, onBack = back, onOpenGuide = openGuide, onReportProblem = reportProblem)
+                        GuideScreen(
+                            slug = key.slug,
+                            onBack = back,
+                            onOpenGuide = openGuide,
+                            onReportProblem = reportProblem,
+                            onStillNeedHelp = { slug, topic -> backStack.add(HelpRequestKey(category = topic, guideSlug = slug)) },
+                        )
                     }
                     entry<FaqsKey> { key -> FaqsScreen(initialTopic = key.topic, onBack = back) }
                     entry<SystemsKey> { SystemsScreen(onBack = back, onOpenGuide = openGuide) }
@@ -172,10 +193,17 @@ fun HubApp(deepLink: NavKey?, onDeepLinkHandled: () -> Unit, appVersion: String,
                             onOpenGuide = openGuide,
                             onOpenTopic = { backStack.add(TopicKey(it)) },
                             onOpenContact = { backStack.add(ContactsKey(it)) },
+                            onOpenTroubleshooter = openTroubleshooter,
                         )
                     }
                     entry<GetHelpKey> {
-                        GetHelpScreen(onBack = back, onOpenGuide = openGuide, onOpenContacts = { backStack.add(ContactsKey()) })
+                        GetHelpScreen(
+                            onBack = back,
+                            onOpenGuide = openGuide,
+                            onOpenContacts = { backStack.add(ContactsKey()) },
+                            onOpenTroubleshooters = openTroubleshooters,
+                            onPrepareRequest = { backStack.add(HelpRequestKey()) },
+                        )
                     }
                     entry<ContactsKey> { key -> ContactsScreen(onBack = back, onOpenGuide = openGuide, highlightId = key.highlight) }
                     entry<ChecklistKey> { ChecklistScreen(onBack = back, onOpenGuide = openGuide, onOpenGetHelp = openGetHelp) }
@@ -193,6 +221,28 @@ fun HubApp(deepLink: NavKey?, onDeepLinkHandled: () -> Unit, appVersion: String,
                     }
                     entry<AboutKey> { AboutScreen(appVersion = appVersion, onBack = back) }
                     entry<PrivacyKey> { PrivacyScreen(onBack = back) }
+                    entry<StatusKey> {
+                        ServiceStatusScreen(onBack = back, onOpenGuide = openGuide, onOpenTroubleshooters = openTroubleshooters)
+                    }
+                    entry<TroubleshootersKey> { TroubleshootersScreen(onBack = back, onOpenTroubleshooter = openTroubleshooter) }
+                    entry<TroubleshooterKey> { key ->
+                        TroubleshooterScreen(
+                            id = key.id,
+                            onBack = back,
+                            onOpenGuide = openGuide,
+                            onEscalate = { category, treeId, path ->
+                                backStack.add(HelpRequestKey(category = category, troubleshooterId = treeId, path = path))
+                            },
+                        )
+                    }
+                    entry<HelpRequestKey> { key ->
+                        HelpRequestScreen(
+                            args = HelpRequestArgs(key.category, key.guideSlug, key.troubleshooterId, key.path),
+                            appVersion = appVersion,
+                            fallbackEmail = feedbackEmail,
+                            onBack = back,
+                        )
+                    }
                 },
             )
         }

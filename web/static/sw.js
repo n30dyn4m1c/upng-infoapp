@@ -1,6 +1,12 @@
-// Precaches every page so the site works offline. The build fills in VERSION and FILES.
+// Saves the whole site on the device so it works offline. The build fills in VERSION (a hash of
+// every file's content, so any change makes a new cache) and FILES.
+//   Pages and JSON: stale-while-revalidate. Students get the saved copy at once, and the copy
+//                   is refreshed in the background for next time.
+//   CSS, JS, icons: cache-first. They only change with VERSION.
+//   Offline and not saved: offline.html.
 const VERSION = "upng-ict-__VERSION__";
 const FILES = __FILES__;
+const OFFLINE = "offline.html";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
@@ -14,20 +20,25 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Network first for pages (so students see updates), cache first for everything else.
+function staleWhileRevalidate(event, req) {
+  const network = fetch(req).then((res) => {
+    if (res.ok) {
+      const copy = res.clone();
+      caches.open(VERSION).then((c) => c.put(req, copy));
+    }
+    return res;
+  });
+  event.waitUntil(network.then(() => undefined, () => undefined));
+  return caches.match(req, { ignoreSearch: true }).then((hit) =>
+    hit || network.catch(() => (req.mode === "navigate" ? caches.match(OFFLINE) : Response.error())));
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
-  if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put(req, copy));
-          return res;
-        })
-        .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match("./")))
-    );
+  const url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== location.origin) return;
+  if (req.mode === "navigate" || url.pathname.endsWith("/") || /\.(html|json)$/.test(url.pathname)) {
+    event.respondWith(staleWhileRevalidate(event, req));
     return;
   }
   event.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));

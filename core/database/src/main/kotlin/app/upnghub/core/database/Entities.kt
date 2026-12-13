@@ -84,6 +84,8 @@ data class ContactEntity(
     val note: String,
     val source: String?,
     val reviewedAt: String?,
+    /** The office Prepare help request emails. */
+    val escalation: Boolean = false,
 )
 
 @Entity(tableName = "key_dates")
@@ -120,6 +122,41 @@ data class SurveyEntity(
     val requiresSignIn: Boolean,
 )
 
+@Entity(tableName = "service_status")
+data class ServiceStatusEntity(
+    @PrimaryKey val id: String,
+    val name: String,
+    /** Campus ids, comma separated. Empty means every campus. */
+    val campusScope: String,
+    val status: String,
+    val summary: String,
+    /** ISO-8601 date or instant, as published. */
+    val updatedAt: String?,
+    val relatedGuideSlug: String?,
+    val source: String?,
+    val sortOrder: Int,
+)
+
+@Entity(tableName = "troubleshooters")
+data class TroubleshooterEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    val summary: String,
+    val serviceId: String?,
+    val topic: String?,
+    val startNodeId: String,
+    /** The decision tree's nodes as JSON (the bundle's own format), read whole by the wizard. */
+    val nodesJson: String,
+    val sortOrder: Int,
+)
+
+@Entity(tableName = "synonym_groups")
+data class SynonymGroupEntity(
+    @PrimaryKey val id: String,
+    /** Newline separated. */
+    val terms: String,
+)
+
 /** The content hash of each collection currently stored, as listed in the bundle manifest. */
 @Entity(tableName = "collection_state")
 data class CollectionStateEntity(
@@ -139,6 +176,8 @@ data class SearchIndexEntity(
     val refId: String,
     val title: String,
     val body: String,
+    /** Synonym group tags (see SynonymDictionary), so "paswod" finds password guides. Never shown. */
+    val tags: String = "",
 )
 
 data class SearchHit(

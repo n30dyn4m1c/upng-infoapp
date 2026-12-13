@@ -1,0 +1,68 @@
+[
+  {
+    "id": "wifi",
+    "name": "Campus Wi-Fi",
+    "campusScope": ["waigani"],
+    "status": "unknown",
+    "summary": "The ICT Division does not publish live Wi-Fi status yet. Check the UPNG Announcements page for notices about outages or maintenance.",
+    "updatedAt": "2026-12-13",
+    "relatedGuideSlug": "connecting-to-campus-wifi",
+    "source": "https://www.upng.ac.pg/announcements",
+    "order": 1
+  },
+  {
+    "id": "student-email",
+    "name": "Student email",
+    "campusScope": [],
+    "status": "unknown",
+    "summary": "Student email runs on Google. The ICT Division does not publish live status yet. Check the UPNG Announcements page for notices.",
+    "updatedAt": "2026-12-13",
+    "relatedGuideSlug": "email-sign-in-problems",
+    "source": "https://www.upng.ac.pg/announcements",
+    "order": 2
+  },
+  {
+    "id": "uis-portal",
+    "name": "Student Portal (UIS)",
+    "campusScope": [],
+    "status": "unknown",
+    "summary": "The ICT Division does not publish live Student Portal status yet. Check the UPNG Announcements page for notices.",
+    "updatedAt": "2026-12-13",
+    "relatedGuideSlug": "logging-in-to-the-student-portal",
+    "source": "https://www.upng.ac.pg/announcements",
+    "order": 3
+  },
+  {
+    "id": "moodle-waigani",
+    "name": "Moodle (Waigani)",
+    "campusScope": ["waigani"],
+    "status": "unknown",
+    "summary": "The ICT Division does not publish live Moodle status yet. Check the UPNG Announcements page for notices.",
+    "updatedAt": "2026-12-13",
+    "relatedGuideSlug": "using-moodle",
+    "source": "https://www.upng.ac.pg/announcements",
+    "order": 4
+  },
+  {
+    "id": "moodle-taurama",
+    "name": "Moodle (Taurama)",
+    "campusScope": ["taurama"],
+    "status": "unknown",
+    "summary": "The ICT Division does not publish live Moodle status yet. Check the UPNG Announcements page for notices.",
+    "updatedAt": "2026-12-13",
+    "relatedGuideSlug": "using-moodle",
+    "source": "https://www.upng.ac.pg/announcements",
+    "order": 5
+  },
+  {
+    "id": "moodle-open-college",
+    "name": "Moodle (Open College)",
+    "campusScope": ["open-college"],
+    "status": "unknown",
+    "summary": "The ICT Division does not publish live Moodle status yet. Check the UPNG Announcements page for notices.",
+    "updatedAt": "2026-12-13",
+    "relatedGuideSlug": "using-moodle",
+    "source": "https://www.upng.ac.pg/announcements",
+    "order": 6
+  }
+]

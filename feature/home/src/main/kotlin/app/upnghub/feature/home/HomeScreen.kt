@@ -76,6 +76,8 @@ fun HomeScreen(
     onOpenSettings: () -> Unit,
     onOpenChecklist: () -> Unit,
     onOpenDates: () -> Unit,
+    onOpenStatus: () -> Unit = {},
+    onOpenTroubleshooters: () -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -84,6 +86,7 @@ fun HomeScreen(
         actions = HomeActions(
             onOpenSearch, onOpenGuide, onOpenSystems, onOpenSurveys, onOpenGetHelp, onOpenSettings,
             onOpenChecklist, onOpenDates, viewModel::refresh, viewModel::hideChecklist,
+            onOpenStatus, onOpenTroubleshooters,
         ),
     )
 }
@@ -99,6 +102,8 @@ private class HomeActions(
     val openDates: () -> Unit,
     val refresh: () -> Unit,
     val hideChecklist: () -> Unit,
+    val openStatus: () -> Unit,
+    val openTroubleshooters: () -> Unit,
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -137,7 +142,17 @@ private fun HomeContent(state: HomeUiState, actions: HomeActions) {
                     }
                 }
                 fullWidth { SearchField(actions.openSearch) }
+                state.serviceStatus?.let { card ->
+                    fullWidth {
+                        ServiceStatusStrip(
+                            card,
+                            onClick = actions.openStatus,
+                            modifier = Modifier.padding(horizontal = Spacing.m, vertical = Spacing.xs),
+                        )
+                    }
+                }
                 fullWidth { GetHelpButton(actions.openGetHelp) }
+                fullWidth { FixStepByStepButton(actions.openTroubleshooters) }
 
                 if (state.rightNow.isNotEmpty()) {
                     fullWidth { SectionHeader(stringResource(R.string.home_right_now)) }
@@ -225,6 +240,30 @@ private fun GetHelpButton(onClick: () -> Unit) {
                 Text(stringResource(R.string.home_get_help), style = MaterialTheme.typography.titleSmall)
                 Text(
                     stringResource(R.string.home_get_help_summary),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun FixStepByStepButton(onClick: () -> Unit) {
+    OutlinedCard(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.m, vertical = Spacing.xs),
+    ) {
+        Row(
+            Modifier.padding(horizontal = Spacing.m, vertical = Spacing.s).heightIn(min = 40.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+        ) {
+            Icon(HubIcons.Troubleshoot, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Column {
+                Text(stringResource(R.string.home_fix_step_by_step), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.home_fix_step_by_step_summary),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

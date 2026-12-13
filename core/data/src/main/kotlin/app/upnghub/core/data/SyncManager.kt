@@ -14,7 +14,10 @@ import app.upnghub.core.network.GuideDto
 import app.upnghub.core.network.LinkDto
 import app.upnghub.core.network.ManifestDto
 import app.upnghub.core.network.ManifestResult
+import app.upnghub.core.network.ServiceStatusDto
 import app.upnghub.core.network.SurveyDto
+import app.upnghub.core.network.SynonymGroupDto
+import app.upnghub.core.network.TroubleshooterDto
 import app.upnghub.core.network.TopicDto
 import app.upnghub.core.network.changedCollections
 import app.upnghub.core.network.decodeCollection
@@ -163,6 +166,9 @@ class SyncManager @Inject internal constructor(
             contacts = load(Collections.CONTACTS, ContactDto.serializer()),
             dates = load(Collections.DATES, KeyDateDto.serializer()),
             checklist = load(Collections.CHECKLIST, ChecklistItemDto.serializer()),
+            status = load(Collections.STATUS, ServiceStatusDto.serializer()),
+            troubleshooters = load(Collections.TROUBLESHOOTERS, TroubleshooterDto.serializer()),
+            synonyms = load(Collections.SYNONYMS, SynonymGroupDto.serializer()),
             states = names.map { name ->
                 val ref = manifest.collections.getValue(name)
                 CollectionStateEntity(name, ref.hash, ref.count)

@@ -131,6 +131,7 @@ fun TopicScreen(
     slug: String,
     onBack: () -> Unit,
     onOpenGuide: (String) -> Unit,
+    onOpenTroubleshooter: (String) -> Unit = {},
     viewModel: TopicViewModel = hiltViewModel<TopicViewModel, TopicViewModel.Factory> { it.create(slug) },
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -164,6 +165,17 @@ fun TopicScreen(
                                         Text(stringResource(R.string.topic_empty_action))
                                     }
                                 },
+                            )
+                        }
+                    }
+                    if (s.troubleshooters.isNotEmpty()) {
+                        item { SectionHeader(stringResource(R.string.topic_troubleshooters)) }
+                        items(s.troubleshooters, key = { "t-" + it.id }) { tree ->
+                            ListItem(
+                                headlineContent = { Text(tree.title) },
+                                supportingContent = { Text(tree.summary) },
+                                leadingContent = { Icon(HubIcons.Troubleshoot, contentDescription = null) },
+                                modifier = Modifier.clickable { onOpenTroubleshooter(tree.id) },
                             )
                         }
                     }

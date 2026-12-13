@@ -8,7 +8,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -18,9 +23,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.upnghub.core.designsystem.HubIcons
 import app.upnghub.core.designsystem.MetaText
 import app.upnghub.core.designsystem.SectionHeader
 import app.upnghub.core.designsystem.Spacing
@@ -36,6 +43,8 @@ fun GetHelpScreen(
     onBack: () -> Unit,
     onOpenGuide: (String) -> Unit,
     onOpenContacts: () -> Unit,
+    onOpenTroubleshooters: () -> Unit = {},
+    onPrepareRequest: () -> Unit = {},
     viewModel: GetHelpViewModel = hiltViewModel(),
 ) {
     val contacts by viewModel.contacts.collectAsStateWithLifecycle()
@@ -57,9 +66,36 @@ fun GetHelpScreen(
                 ContactCard(contact, onOpenGuide = onOpenGuide, prominent = true)
             }
             item {
+                ActionCard(
+                    icon = HubIcons.Troubleshoot,
+                    title = stringResource(R.string.help_fix_step_by_step),
+                    summary = stringResource(R.string.help_fix_step_by_step_summary),
+                    onClick = onOpenTroubleshooters,
+                )
+            }
+            item {
+                ActionCard(
+                    icon = Icons.Outlined.EditNote,
+                    title = stringResource(R.string.help_prepare_request),
+                    summary = stringResource(R.string.help_prepare_request_summary),
+                    onClick = onPrepareRequest,
+                )
+            }
+            item {
                 TextButton(onClick = onOpenContacts) { Text(stringResource(R.string.help_all_contacts)) }
             }
         }
+    }
+}
+
+@Composable
+private fun ActionCard(icon: ImageVector, title: String, summary: String, onClick: () -> Unit) {
+    OutlinedCard(onClick = onClick) {
+        ListItem(
+            headlineContent = { Text(title) },
+            supportingContent = { Text(summary) },
+            leadingContent = { Icon(icon, contentDescription = null) },
+        )
     }
 }
 

@@ -27,6 +27,9 @@ surveys.<hash>.json
 contacts.<hash>.json
 dates.<hash>.json
 checklist.<hash>.json
+status.<hash>.json
+troubleshooters.<hash>.json
+synonyms.<hash>.json
 ```
 
 `manifest.json`:
@@ -44,7 +47,7 @@ checklist.<hash>.json
 
 The app fetches `manifest.json` with `If-None-Match`, compares each collection's `hash` with the one stored on the phone, downloads only changed files, and replaces those tables in one Room transaction. Collection files are content-addressed, so hosting can cache them forever. A bundle with a higher `schemaVersion` or a `minAppVersion` above the installed app is skipped.
 
-Item fields are defined by the DTOs in `core/network/src/main/kotlin/app/upnghub/core/network/BundleDtos.kt`. Unknown fields and collections are ignored, so new optional fields don't break older apps. The `contacts`, `dates` and `checklist` collections and the new guide fields were added this way, without changing the schema version.
+Item fields are defined by the DTOs in `core/network/src/main/kotlin/app/upnghub/core/network/BundleDtos.kt`. Unknown fields and collections are ignored, so new optional fields don't break older apps. The `contacts`, `dates`, `checklist`, `status`, `troubleshooters` and `synonyms` collections and the new guide fields were added this way, without changing the schema version.
 
 ## Seed content (bundled in the APK)
 
@@ -64,6 +67,9 @@ The app ships a snapshot in `app/src/main/assets/seed/`, imported on first launc
 - `contacts.json`: the ICT Division, security and emergency services. `urgent: true` puts a contact on **Get help now**. Use `note` for caveats such as a number that is still being confirmed. Always set `source` and `reviewedAt`.
 - `dates.json`: key dates from official notices (`start`, optional `end`, `detail`, `guide`, `source`). Dates within 21 days appear on Home under "Right now".
 - `checklist.json`: the ICT setup checklist, in order, each step linking to a guide.
+- `status.json`: one entry per system on the status strip: `id`, `name`, `campusScope` (empty for every campus), `status` (`operational`, `degraded`, `outage`, `maintenance` or `unknown`), `summary`, `updatedAt` (date or ISO instant), optional `relatedGuideSlug`, `source`, `order`. **Only the ICT Division sets a status.** Leave it `unknown` ("Not reported") rather than guess "operational". A problem status older than 3 days is shown as possibly out of date.
+- `troubleshooters/*.json`: one decision tree per file: `id`, `title`, `summary`, `topic`, optional `serviceId` (a status id), `startNodeId`, `order`, `nodes`. Each node has `id`, `question`, optional `detail` and `options`. Each option has a `label` and exactly one target: `next` (another node), `guideSlug` (the fix is in a guide) or `escalate: {"issueCategory": "<topic or other>"}` (prepare a help request). Use only steps from verified guides; mark anything unconfirmed as "still being confirmed".
+- `synonyms.json`: groups of words that mean the same thing for search (`id`, `terms`), including typos and Tok Pisin. A term may belong to only one group. The app indexes each group as a hidden tag in the FTS table; the web app expands queries with the same groups.
 
 After editing, regenerate and commit the assets:
 
@@ -71,7 +77,9 @@ After editing, regenerate and commit the assets:
 python3 scripts/build_seed.py
 ```
 
-The script checks for duplicate ids, unknown topics, campuses and student types, broken references between guides, links, contacts, dates and the checklist, a missing or too-long `inShort`, bad dates, phone numbers that aren't digits, and non-HTTPS links. It also fails if the compressed bundle is over its 300 KB budget. CI fails if the committed assets are out of date.
+The script checks for duplicate ids, unknown topics, campuses and student types, broken references between guides, links, contacts, dates and the checklist, a missing or too-long `inShort`, bad dates, phone numbers that aren't digits, and non-HTTPS links. For troubleshooters it also checks that every option has exactly one valid target, every node can be reached, and no path loops; for status, the allowed values; for synonyms, that terms are lowercase and in one group only. It also fails if the compressed bundle is over its 300 KB budget. CI fails if the committed assets are out of date.
+
+`python3 scripts/build_seed.py --audit-report [file.md]` validates the content and writes a Markdown sign-off checklist for the ICT Division instead of the assets.
 
 ## Sources and accuracy
 

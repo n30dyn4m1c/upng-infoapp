@@ -10,5 +10,6 @@
     <string name="search_group_guides">Guides</string>
     <string name="search_group_faqs">Questions</string>
     <string name="search_group_links">Links</string>
+    <string name="search_group_troubleshooters">Fix it step by step</string>
     <string name="search_close">Close</string>
 </resources>

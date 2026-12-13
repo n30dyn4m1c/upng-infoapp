@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "builtAt": "2026-12-10T08:54:00Z",
+ "builtAt": "2026-12-13T15:24:27Z",
  "minAppVersion": 1,
  "collections": {
   "topics": {
@@ -29,8 +29,8 @@
    "count": 0
   },
   "contacts": {
-   "file": "contacts.6303d88663bf.json",
-   "hash": "6303d88663bf",
+   "file": "contacts.fb31ec700785.json",
+   "hash": "fb31ec700785",
    "count": 3
   },
   "dates": {
@@ -42,6 +42,21 @@
    "file": "checklist.d3fc3b214d84.json",
    "hash": "d3fc3b214d84",
    "count": 8
+  },
+  "status": {
+   "file": "status.12a113bc324e.json",
+   "hash": "12a113bc324e",
+   "count": 6
+  },
+  "troubleshooters": {
+   "file": "troubleshooters.e6c888e78b98.json",
+   "hash": "e6c888e78b98",
+   "count": 3
+  },
+  "synonyms": {
+   "file": "synonyms.37b2afb3a8e5.json",
+   "hash": "37b2afb3a8e5",
+   "count": 9
   }
  }
 }

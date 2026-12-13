@@ -6,11 +6,16 @@ It uses the same content as the Android app, so the two never drift apart:
     python3 scripts/build_web.py            # writes web/dist/
     python3 -m http.server -d web/dist 8000
 
+    # When the site has a home: absolute og:url, sitemap.xml, robots.txt, and Android App Links
+    python3 scripts/build_web.py --web-host ict.example.ac.pg --android-cert-sha256 AA:BB:...
+
 Every guide and task group gets a real, shareable URL. Pages work without JavaScript;
 web/static/app.js adds search, saved guides, the checklist, campus filtering and the
 review-date warning. web/static/sw.js (generated precache list) makes the site work offline.
 All links are relative, so the site can be served from any folder (for example GitHub Pages).
 """
+import argparse
+import gzip
 import hashlib
 import html
 import json
@@ -28,6 +33,14 @@ OUT = ROOT / "web" / "dist"
 APP_NAME = "UPNG ICT Services"
 MOTTO = "Premier University of PNG and the Pacific"
 CAMPUS_NAMES = {"waigani": "Waigani", "taurama": "Taurama", "open-college": "Open College"}
+STUDENT_NAMES = {"new": "New student", "continuing": "Continuing student", "postgraduate": "Postgraduate"}
+STATE_LABELS = {"operational": "Working", "degraded": "Slow or partly down", "outage": "Down",
+                "maintenance": "Maintenance", "unknown": "Not reported"}
+STATE_SEVERITY = {"outage": 4, "degraded": 3, "maintenance": 2, "operational": 1, "unknown": 0}
+# Phase 3 target: the whole site, every page and asset, stays small for students on mobile data.
+SIZE_BUDGET_KB = 220
+# Set by --web-host: absolute URLs for og:url, the sitemap and App Links. Links stay relative.
+WEB_HOST = ""
 
 
 # ---------- Markdown (the small subset the content uses) ----------
@@ -106,6 +119,8 @@ def page(path: str, title: str, body: str, description: str = "", nav: str = "")
     depth = path.count("/")
     root = "../" * depth or "./"
     full_title = APP_NAME if not title else f"{title} · {APP_NAME}"
+    desc = description or "Help with UPNG Wi-Fi, internet, student email, logins, ID cards and computer repairs."
+    og_url = f'\n<meta property="og:url" content="https://{WEB_HOST}/{path}">' if WEB_HOST else ""
     nav_html = "".join(
         f'<a href="{root}{href}"{" aria-current=page" if label == nav else ""}>{label}</a>' for href, label in NAV)
     doc = f"""<!doctype html>
@@ -114,7 +129,11 @@ def page(path: str, title: str, body: str, description: str = "", nav: str = "")
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(full_title)}</title>
-<meta name="description" content="{html.escape(description or 'Help with UPNG Wi-Fi, internet, student email, logins, ID cards and computer repairs.')}">
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:type" content="{'article' if path.startswith('guides/') else 'website'}">
+<meta property="og:site_name" content="{APP_NAME}">
+<meta property="og:title" content="{html.escape(title or APP_NAME)}">
+<meta property="og:description" content="{html.escape(desc)}">{og_url}
 <meta name="theme-color" content="#0E3A5C">
 <link rel="manifest" href="{root}manifest.webmanifest">
 <link rel="icon" href="{root}icon.svg" type="image/svg+xml">
@@ -125,10 +144,8 @@ def page(path: str, title: str, body: str, description: str = "", nav: str = "")
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
  <a class="brand" href="{root}"><span class="mark">UPNG</span> ICT Services</a>
- <form class="top-search" action="{root}search/" role="search"><input type="search" name="q" placeholder="Search Wi-Fi, email, ID cards…" aria-label="Search"></form>
 </header>
 <nav class="tabs" aria-label="Main">{nav_html}</nav>
-<p class="offline" hidden>Offline · showing information saved on this device</p>
 <main id="main">
 {body}
 </main>
@@ -199,6 +216,117 @@ def guide_row(g: dict, root: str) -> str:
             f'<span class="muted">{html.escape(g.get("summary", ""))}</span></li>')
 
 
+# ---------- Service status, troubleshooters, help requests ----------
+
+def overall_state(statuses: list) -> str:
+    return max((x["status"] for x in statuses), key=lambda st: STATE_SEVERITY.get(st, 0), default="unknown")
+
+
+def status_headline(statuses: list) -> tuple[str, str]:
+    state = overall_state(statuses)
+    if STATE_SEVERITY.get(state, 0) >= 2:
+        names = ", ".join(x["name"] for x in statuses if STATE_SEVERITY.get(x["status"], 0) >= 2)
+        return f"Problem reported: {names}", "See what's affected and what you can do."
+    if state == "operational":
+        return "No problems reported", "Your systems were working when this was last updated."
+    return "Service status not published yet", "Check UPNG Announcements for outages."
+
+
+def status_row(x: dict, root: str, guides: dict) -> str:
+    camp = " ".join(x.get("campusScope", []))
+    guide = ""
+    if x.get("relatedGuideSlug") in guides:
+        guide = f' <a class="small" href="{root}guides/{x["relatedGuideSlug"]}/">Open the guide</a>'
+    source = ""
+    if x.get("source"):
+        source = f' <a class="small" href="{html.escape(x["source"])}" target="_blank" rel="noopener">Official notices</a>'
+    return (f'<li class="row status-row" data-campuses="{camp}" data-state="{x["status"]}">'
+            f'<span><span class="dot {x["status"]}" aria-hidden="true"></span><strong>{html.escape(x["name"])}</strong>'
+            f' · <span class="state">{STATE_LABELS.get(x["status"], "Not reported")}</span></span>'
+            f'<span class="muted">{html.escape(x.get("summary", ""))}</span>'
+            f'<span class="small muted">Updated {html.escape(str(x.get("updatedAt", ""))[:10])}</span>{guide}{source}</li>')
+
+
+def status_strip(statuses: list, root: str) -> str:
+    headline, detail = status_headline(statuses)
+    state = overall_state(statuses)
+    mini = "".join(
+        f'<li data-campuses="{" ".join(x.get("campusScope", []))}"><span class="dot {x["status"]}" aria-hidden="true"></span>'
+        f'{html.escape(x["name"])}: {STATE_LABELS.get(x["status"], "Not reported")}</li>'
+        for x in statuses if x["status"] != "unknown")  # six "Not reported" lines say nothing the headline doesn't
+    mini = f'<ul class="status-mini systems">{mini}</ul>' if mini else ""
+    return (f'<section class="card status-card {state}" aria-labelledby="status-h">'
+            f'<h2 id="status-h">Service status</h2><p><strong>{headline}</strong><br><span class="small">{detail}</span></p>'
+            f'{mini}'
+            f'<p class="small muted status-fresh">Status built into this site on {pages_built_at()}. It updates when you visit online.</p>'
+            f'<p><a href="{root}status/">See all systems</a></p></section>')
+
+
+def troubleshooter_page(t: dict, root: str, guides: dict, topic_names: dict) -> str:
+    """Every step is plain HTML (open <details> and anchor links), so it works without JavaScript.
+    app.js turns the same markup into a one-question-at-a-time wizard."""
+    order = []
+    seen = set()
+
+    def walk(node_id):  # depth-first from the start, so steps read in a sensible order
+        if node_id in seen:
+            return
+        seen.add(node_id)
+        order.append(node_id)
+        node = next(n for n in t["nodes"] if n["id"] == node_id)
+        for o in node["options"]:
+            if o.get("next"):
+                walk(o["next"])
+    walk(t["startNodeId"])
+    nodes = {n["id"]: n for n in t["nodes"]}
+    number = {nid: i + 1 for i, nid in enumerate(order)}
+    category = t.get("topic") or "other"
+    parts = []
+    for nid in order:
+        n = nodes[nid]
+        opts = []
+        for o in n["options"]:
+            label = html.escape(o["label"])
+            if o.get("next"):
+                opts.append(f'<li><a href="#n-{o["next"]}" data-next="{o["next"]}">{label}</a>'
+                            f' <span class="hint">(go to step {number[o["next"]]})</span></li>')
+            elif o.get("guideSlug"):
+                g = guides[o["guideSlug"]]
+                opts.append(f'<li><a href="{root}guides/{g["slug"]}/" data-guide>{label}</a>'
+                            f' <span class="hint">(read: {html.escape(g["title"])})</span></li>')
+            else:
+                cat = o["escalate"].get("issueCategory", "other")
+                opts.append(f'<li><a href="{root}help/request/?category={cat}&amp;ts={t["id"]}" data-escalate="{cat}">{label}</a>'
+                            f' <span class="hint">(prepare a help request)</span></li>')
+        detail = f'<p class="muted">{html.escape(n["detail"])}</p>' if n.get("detail") else ""
+        parts.append(f'<details open class="ts-node" id="n-{nid}" data-node="{nid}"><summary>Step {number[nid]}: '
+                     f'<span class="q">{html.escape(n["question"])}</span></summary>{detail}<ul class="ts-options">{"".join(opts)}</ul></details>')
+    return (f'<p class="crumb"><a href="{root}troubleshoot/">Fix a problem step by step</a></p>'
+            f'<article class="ts" data-id="{t["id"]}" data-title="{html.escape(t["title"])}" data-category="{category}" data-start="{t["startNodeId"]}">'
+            f'<h1>{html.escape(t["title"])}</h1><p class="lead">{html.escape(t.get("summary", ""))}</p>'
+            f'<div class="ts-wizard card" aria-live="polite" hidden></div>'
+            f'<div class="ts-steps">{"".join(parts)}</div>'
+            f'<p class="small muted">Still stuck? <a href="{root}help/request/?category={category}&amp;ts={t["id"]}">Prepare a help request</a>'
+            f' or see <a href="{root}help/">Get help now</a>.</p></article>')
+
+
+def solved_prompt(g: dict, root: str) -> str:
+    """KCS: "Did this solve your problem?" The No link works without JavaScript."""
+    return (f'<section class="card solved" aria-labelledby="solved-h"><h2 id="solved-h">Did this solve your problem?</h2>'
+            f'<p class="actions"><button class="btn ghost solved-yes" type="button" hidden>Yes</button>'
+            f'<a class="btn ghost" href="{root}help/request/?category={g["topic"]}&amp;guide={g["slug"]}">No, I still need help</a></p>'
+            f'<p class="solved-thanks" aria-live="polite" hidden>Thanks! Glad it helped. Your answer stays on this device.</p></section>')
+
+
+def radios(name: str, options: list, not_sure: str | None = "Not sure, or I'd rather not say") -> str:
+    out = "".join(f'<label class="radio"{" data-campuses=" + chr(34) + camp + chr(34) if camp is not None else ""}>'
+                  f'<input type="radio" name="{name}" value="{value}"> {html.escape(label)}</label>'
+                  for value, label, camp in options)
+    if not_sure:
+        out += f'<label class="radio"><input type="radio" name="{name}" value="" checked> {not_sure}</label>'
+    return out
+
+
 # ---------- Build ----------
 
 def build() -> None:
@@ -211,6 +339,10 @@ def build() -> None:
     systems = sorted([x for x in c["links"] if x.get("system")], key=lambda x: x.get("order", 0))
     checklist = sorted(c["checklist"], key=lambda x: x.get("order", 0))
     dates = sorted(c["dates"], key=lambda d: d["start"])
+    statuses = sorted(c["status"], key=lambda x: x.get("order", 0))
+    trees = c["troubleshooters"]
+    topic_names = {t["slug"]: t["title"] for t in topics}
+    escalation = next((x for x in c["contacts"] if x.get("escalation")), None)
     pages: dict[str, str] = {}
 
     def add(path, title, body, description="", nav=""):
@@ -229,7 +361,9 @@ def build() -> None:
  <p>Help with Wi-Fi and internet, student email, logins, your student ID card and computer repairs. Works without a connection once you've visited.</p>
  <form action="search/" role="search" class="big-search"><input type="search" name="q" placeholder="Search Wi-Fi, email, ID cards and more" aria-label="Search"><button>Search</button></form>
 </section>
+{status_strip(statuses, r) if statuses else ""}
 <a class="card help-now" href="help/"><strong>Get help now</strong><span>ICT Division, security, emergencies</span></a>
+<a class="card fix-it" href="troubleshoot/"><strong>Fix a problem step by step</strong><span class="muted">Wi-Fi, logins and lost ID cards</span></a>
 <section class="right-now" hidden><h2>Right now</h2><ul class="list">{date_items}</ul></section>
 <section><h2>What do you need help with?</h2><ul class="grid">{''.join(f'<li><a class="tile" href="topics/{t["slug"]}/"><strong>{html.escape(t["title"])}</strong><span>{html.escape(t.get("summary", ""))}</span></a></li>' for t in topics)}</ul></section>
 <section><h2>Your systems</h2><p class="muted campus-label"></p><ul class="list systems">{''.join(link_row(x, r, guides) for x in systems)}</ul></section>
@@ -248,6 +382,8 @@ def build() -> None:
  <li class="row"><a href="{r}checklist/"><strong>ICT setup checklist</strong></a><span class="muted">Get your accounts, Wi-Fi and ID card sorted</span></li>
  <li class="row"><a href="{r}faqs/"><strong>All questions</strong></a><span class="muted">Common questions, answered</span></li>
  <li class="row"><a href="{r}dates/"><strong>Dates</strong></a><span class="muted">Service changes and key ICT dates</span></li>
+ <li class="row"><a href="{r}status/"><strong>Service status</strong></a><span class="muted">Wi-Fi, email, the Student Portal and Moodle</span></li>
+ <li class="row"><a href="{r}troubleshoot/"><strong>Fix a problem step by step</strong></a><span class="muted">Answer a few questions to find the fix</span></li>
 </ul>""", nav="Browse")
 
     # Topics
@@ -258,6 +394,11 @@ def build() -> None:
         tc = [x for x in c["contacts"] if x.get("topic") == t["slug"]]
         tl = sorted([x for x in c["links"] if x.get("topic") == t["slug"]], key=lambda x: x.get("order", 0))
         body = f'<p class="crumb"><a href="{r}browse/">Browse</a></p><h1>{html.escape(t["title"])}</h1><p class="lead">{html.escape(t.get("summary", ""))}</p>'
+        tt = [x for x in trees if x.get("topic") == t["slug"]]
+        if tt:
+            body += '<h2>Fix it step by step</h2><ul class="list">' + "".join(
+                f'<li class="row"><a href="{r}troubleshoot/{x["id"]}/"><strong>{html.escape(x["title"])}</strong></a>'
+                f'<span class="muted">{html.escape(x.get("summary", ""))}</span></li>' for x in tt) + "</ul>"
         if tg:
             body += f'<h2>Guides</h2><ul class="list">{"".join(guide_row(g, r) for g in tg)}</ul>'
         if tf:
@@ -271,7 +412,6 @@ def build() -> None:
         add(f"topics/{t['slug']}/", t["title"], body, t.get("summary", ""), nav="Browse")
 
     # Guides
-    topic_names = {t["slug"]: t["title"] for t in topics}
     for g in c["guides"]:
         gl = [links[i] for i in g.get("links", []) if i in links]
         gc = [contacts[i] for i in g.get("contacts", []) if i in contacts]
@@ -289,6 +429,7 @@ def build() -> None:
             body += f'<h2>Forms and links</h2><ul class="list">{"".join(link_row(x, r, guides) for x in gl)}</ul>'
         if gc:
             body += f'<h2>Who can help</h2>{"".join(contact_card(x, r) for x in gc)}'
+        body += solved_prompt(g, r)
         body += f'<p class="small muted">From {html.escape(owner)} · Checked {g["reviewedAt"]}' + (
             f' · Review due {g["reviewDue"]}' if g.get("reviewDue") else "") + "</p>"
         body += '<p class="small muted">If anything here differs from an official UPNG notice, follow the notice.</p>'
@@ -305,6 +446,8 @@ def build() -> None:
 <h1>Get help now</h1>
 <p class="lead">For ICT problems, contact the ICT Division. If you or someone else is in danger, call for help now. Tap a number to call.</p>
 {''.join(contact_card(x, r) for x in urgent)}
+<a class="card fix-it" href="{r}troubleshoot/"><strong>Fix a problem step by step</strong><span class="muted">Wi-Fi, logins and ID cards: answer a few questions first</span></a>
+<a class="card fix-it" href="{r}help/request/"><strong>Prepare a help request</strong><span class="muted">Write the problem down once, then copy or email it to the ICT Division. Works offline.</span></a>
 <h2 id="contacts">Other contacts</h2>
 {''.join(contact_card(x, r) for x in others) or '<p class="muted">All contacts are listed above.</p>'}
 <p><a href="{r}guides/reporting-an-ict-problem/">How to report an ICT problem</a></p>""", nav="Get help")
@@ -314,6 +457,60 @@ def build() -> None:
 <p class="lead">These open the real UPNG and Google sites, so you can check the address before you type a password. This site never asks for your passwords.</p>
 <p class="muted campus-label"></p>
 <ul class="list systems">{''.join(link_row(x, r, guides) for x in systems)}</ul>""", nav="Browse")
+
+    # Service status
+    add("status/", "Service status", f"""<h1>Service status</h1>
+<p class="lead">The last status the ICT Division published for each system. Official notices on the Announcements page always come first.</p>
+<p class="muted campus-label"></p>
+{status_strip(statuses, r).replace(f'<p><a href="{r}status/">See all systems</a></p>', '') if statuses else ''}
+<ul class="list systems">{''.join(status_row(x, r, guides) for x in statuses)}</ul>
+<p><a class="btn ghost" href="https://www.upng.ac.pg/announcements" target="_blank" rel="noopener">Open UPNG announcements</a>
+<a class="btn ghost" href="{r}troubleshoot/">Fix a problem step by step</a></p>""",
+        "Is UPNG Wi-Fi, student email, the Student Portal or Moodle working? The last published status for each system.", nav="Browse")
+
+    # Troubleshooters
+    add("troubleshoot/", "Fix a problem step by step", f"""<h1>Fix a problem step by step</h1>
+<p class="lead">Answer a few quick questions. Most problems can be fixed in a minute, and if not, you'll have everything the ICT Division needs. Works without a connection once you've visited.</p>
+<ul class="list">{''.join(f'<li class="row"><a href="{r}troubleshoot/{x["id"]}/"><strong>{html.escape(x["title"])}</strong></a><span class="muted">{html.escape(x.get("summary", ""))}</span></li>' for x in trees)}</ul>""",
+        "Fix Wi-Fi, login and student ID card problems step by step.", nav="Get help")
+    for t in trees:
+        add(f"troubleshoot/{t['id']}/", t["title"], troubleshooter_page(t, "../../", guides, topic_names),
+            t.get("summary", ""), nav="Get help")
+
+    # Prepare help request (Smart Escalation)
+    rr = "../../"
+    email_link = ""
+    if escalation and escalation.get("emails"):
+        addr = escalation["emails"][0]
+        note = f'<p class="note small">{html.escape(escalation["note"])}</p>' if escalation.get("note") else ""
+        email_link = (f'<a class="btn ghost req-email" href="mailto:{html.escape(addr)}?subject=ICT%20help%20request" '
+                      f'data-email="{html.escape(addr)}">Email {html.escape(addr)}</a>')
+        email_note = note
+    else:
+        email_note = '<p class="small muted">No email address is set up for help requests yet. Copy the summary and use the contacts on Get help now.</p>'
+    systems_opts = [(x["id"], x["name"], " ".join(x.get("campusScope", []))) for x in statuses]
+    add("help/request/", "Prepare a help request", f"""<p class="crumb"><a href="{rr}help/">Get help now</a></p>
+<h1>Prepare a help request</h1>
+<p class="lead">Answer what you can. Nothing is sent until you copy or email the summary, and this works without a connection.</p>
+<form class="request-form" data-version="web {pages_built_at()}">
+<fieldset><legend>Your campus</legend>{radios("campus", [(k, v, None) for k, v in CAMPUS_NAMES.items()])}</fieldset>
+<fieldset><legend>What do you need help with?</legend>{radios("category", [(t["slug"], t["title"], None) for t in topics] + [("other", "Something else", None)], not_sure=None)}</fieldset>
+<fieldset><legend>Which system is affected?</legend>{radios("system", systems_opts)}</fieldset>
+<fieldset><legend>Which describes you?</legend>{radios("student", [(k, v, None) for k, v in STUDENT_NAMES.items()])}</fieldset>
+<label for="req-desc"><strong>What's wrong?</strong></label>
+<p class="small muted" id="req-desc-help">Say what you were trying to do, where you are (building or room) and the error message word for word. Never type your password.</p>
+<textarea id="req-desc" name="description" rows="4" maxlength="1000" aria-describedby="req-desc-help"></textarea>
+<p class="note pw-warn" hidden>This looks like it might include a password. Remove it: the ICT Division will never ask for your password.</p>
+</form>
+<h2>Your help request</h2>
+<p class="small muted">Add your student ID number when you send it. You can also show this page at the ICT Division.</p>
+<pre class="request-preview" aria-live="polite">Fill in the form above to see your help request.</pre>
+<p class="actions"><button class="btn req-copy" type="button" hidden>Copy summary</button>{email_link}</p>
+<p class="req-copied" aria-live="polite" hidden>Copied. Paste it into WhatsApp, an email or a web form.</p>
+{email_note}
+<noscript><p>Without JavaScript, write down: what is wrong, where you are, which device and system, the error message, and your student ID number. Then use <a href="{rr}help/">Get help now</a>.</p></noscript>
+<p class="small muted">Only the details shown above are included. No name, ID number or password is added by this site.</p>""",
+        "Write down your ICT problem once, then copy or email it to the ICT Division.", nav="Get help")
 
     # FAQs
     chips = '<button class="chip" type="button" data-filter="" aria-pressed="true">All</button>' + "".join(
@@ -375,20 +572,26 @@ def build() -> None:
 <li>There are no analytics or advertising trackers. Like any website, the host sees your IP address when you load a page.</li>
 <li>Links to UPNG systems open on those sites. What happens there is covered by <a href="https://upng.ac.pg/images/documents/UPNG_Privacy_Policy.pdf" target="_blank" rel="noopener">UPNG's online privacy policy</a>.</li></ul>""")
 
+    pages["offline.html"] = page("offline/", "Offline", f"""<h1>You're offline</h1>
+<p>This page hasn't been saved on this device yet. Pages you've opened before still work.</p>
+<ul><li><a href="./">Home</a></li><li><a href="help/">Get help now</a> (ICT Division and emergency numbers)</li>
+<li><a href="troubleshoot/">Fix a problem step by step</a></li><li><a href="saved/">Saved guides</a></li></ul>""")[1].replace('data-root="../"', 'data-root="./"').replace('="../', '="./')
     pages["404.html"] = page("404/", "Not found", '<h1>Page not found</h1><p>It may have been removed or renamed. <a href="./">Go to Home</a>.</p>')[1].replace('data-root="../"', 'data-root="./"').replace('="../', '="./')
 
     # Search index: guides, questions, contacts and links
     index = []
     for g in c["guides"]:
         index.append({"k": "Guide", "u": f"guides/{g['slug']}/", "t": g["title"], "s": g.get("summary", ""),
-                      "w": " ".join(g.get("keywords", [])), "x": plain(g["inShort"] + " " + g["body"]), "slug": g["slug"]})
+                      "w": " ".join(g.get("keywords", [])), "x": distinct_words(g["inShort"] + " " + g["body"]), "slug": g["slug"]})
     for f in c["faqs"]:
-        index.append({"k": "Question", "u": f"topics/{f['topic']}/", "t": f["question"], "s": plain(f["answer"])[:160],
-                      "w": "", "x": plain(f["answer"])})
+        index.append({"k": "Question", "u": f"topics/{f['topic']}/", "t": f["question"], "x": plain(f["answer"])})
     for x in c["contacts"]:
         index.append({"k": "Contact", "u": "help/", "t": x["name"], "s": x.get("summary", ""), "w": " ".join(x.get("phones", [])), "x": x.get("note", "")})
     for x in c["links"]:
         index.append({"k": "Link", "u": x["url"], "t": x["title"], "s": x.get("description", ""), "w": host(x["url"]), "x": "", "ext": True})
+    for t in trees:
+        index.append({"k": "Step by step", "u": f"troubleshoot/{t['id']}/", "t": t["title"], "s": t.get("summary", ""),
+                      "w": "", "x": " ".join(n["question"] for n in t["nodes"])})
     for t in topics:
         index.append({"k": "Task group", "u": f"topics/{t['slug']}/", "t": t["title"], "s": t.get("summary", ""), "w": "", "x": ""})
 
@@ -400,9 +603,18 @@ def build() -> None:
         dest = OUT / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(doc, encoding="utf-8")
+    # Empty fields are left out to save bytes; app.js fills them in (a question's summary is its answer).
+    index = [{k: v for k, v in e.items() if v} for e in index]
     (OUT / "search-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # Synonym groups for search: app.js expands "paswod" to the password group, "usis" to UIS...
+    (OUT / "synonyms.json").write_text(json.dumps([g["terms"] for g in c["synonyms"]], ensure_ascii=False,
+                                                  separators=(",", ":")), encoding="utf-8")
+    if WEB_HOST:
+        write_host_files(pages)
     for f in STATIC.iterdir():
-        if f.name != "sw.js":
+        if f.suffix in (".js", ".css") and f.name != "sw.js":
+            (OUT / f.name).write_text(minify(f.read_text(encoding="utf-8"), f.suffix), encoding="utf-8")
+        elif f.name != "sw.js":
             shutil.copy(f, OUT / f.name)
 
     # Precache every page and asset. Pages are cached under their folder URL ("guides/x/").
@@ -410,14 +622,87 @@ def build() -> None:
     digest = hashlib.sha256()
     for p in built:
         digest.update(p.read_bytes())
+    digest.update((STATIC / "sw.js").read_bytes())
     version = digest.hexdigest()[:12]
     files = [(str(p.relative_to(OUT))[:-len("index.html")] or "./") if p.name == "index.html" else str(p.relative_to(OUT))
              for p in built]
+    files = [f for f in files if not f.startswith((".well-known/", "sitemap.xml", "robots.txt", "404.html"))]
     sw = (STATIC / "sw.js").read_text(encoding="utf-8")
     sw = sw.replace("__VERSION__", version).replace("__FILES__", json.dumps(files))
     (OUT / "sw.js").write_text(sw, encoding="utf-8")
-    total = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
-    print(f"Wrote {OUT.relative_to(ROOT)}: {len(pages)} pages, {len(index)} search entries, {total / 1024:.0f} KB total")
+    check_links()
+    # The budget counts what a student's device downloads and keeps: every precached file plus sw.js.
+    # sitemap.xml, robots.txt, assetlinks.json and 404.html are for crawlers and servers.
+    downloaded = [OUT / (f + "index.html" if f.endswith("/") else f) for f in files if f != "./"] + [OUT / "index.html", OUT / "sw.js"]
+    total = sum(p.stat().st_size for p in downloaded)
+    gz = sum(len(gzip.compress(p.read_bytes())) for p in downloaded)
+    print(f"Wrote {OUT.relative_to(ROOT)}: {len(pages)} pages, {len(index)} search entries, {total / 1024:.1f} KB total"
+          f" for a student's device ({gz / 1024:.0f} KB gzipped; budget {SIZE_BUDGET_KB} KB uncompressed), cache version {version}, no broken internal links")
+    if total > SIZE_BUDGET_KB * 1024:
+        sys.exit(f"The site is {total / 1024:.1f} KB, over the {SIZE_BUDGET_KB} KB budget. Trim pages or raise SIZE_BUDGET_KB on purpose.")
+
+
+def distinct_words(text: str) -> str:
+    """A guide's searchable words, each once. Search matches words, so this finds the same guides
+    in about half the bytes."""
+    seen = dict.fromkeys(w.strip(".-") for w in re.findall(r"[a-z0-9@.-]+", plain(text).lower()))
+    return " ".join(w for w in seen if len(w) > 1)
+
+
+def minify(text: str, suffix: str) -> str:
+    """Safe, line-based shrinking for our own hand-written files: drops indentation, blank lines
+    and whole-line comments. Statements never span a line break that this would break."""
+    if suffix == ".css":
+        text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    lines = (line.strip() for line in text.splitlines())
+    return "\n".join(line for line in lines if line and not line.startswith("//")) + "\n"
+
+
+ANDROID_PACKAGE = "app.upnghub"
+CERT_FINGERPRINTS: list[str] = []
+
+
+def write_host_files(pages: dict) -> None:
+    """sitemap.xml, robots.txt and, with --android-cert-sha256, the App Links statement."""
+    base = f"https://{WEB_HOST}/"
+    urls = sorted((name[:-len("index.html")] if name.endswith("index.html") else name) for name in pages
+                  if name.endswith("index.html") and not name.startswith(("search/", "saved/", "settings/")))
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{base}{html.escape(u)}</loc><lastmod>{pages_built_at()}</lastmod></url>\n" for u in urls)
+        + "</urlset>\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
+    if CERT_FINGERPRINTS:
+        statement = [{"relation": ["delegate_permission/common.handle_all_urls"],
+                      "target": {"namespace": "android_app", "package_name": ANDROID_PACKAGE,
+                                 "sha256_cert_fingerprints": CERT_FINGERPRINTS}}]
+        (OUT / ".well-known").mkdir(exist_ok=True)
+        (OUT / ".well-known" / "assetlinks.json").write_text(json.dumps(statement, indent=1) + "\n", encoding="utf-8")
+
+
+def check_links() -> None:
+    """Fails the build if any page links to a file or #anchor that isn't in web/dist/."""
+    broken = []
+    for page_file in OUT.rglob("*.html"):
+        doc = page_file.read_text(encoding="utf-8")
+        ids = set(re.findall(r'\sid="([^"]+)"', doc))
+        for ref in re.findall(r'(?:href|src)="([^"]*)"', doc):
+            ref = html.unescape(ref)
+            if ref.startswith(("http://", "https://", "mailto:", "tel:", "data:")):
+                continue
+            path, _, fragment = ref.partition("#")
+            path = path.split("?")[0]
+            if not path:
+                if fragment and fragment not in ids:
+                    broken.append(f"{page_file.relative_to(OUT)}: #{fragment}")
+                continue
+            target = (page_file.parent / path).resolve()
+            if path.endswith("/") or target.is_dir():
+                target = target / "index.html"
+            if not target.is_file() or OUT.resolve() not in target.parents:
+                broken.append(f"{page_file.relative_to(OUT)}: {ref}")
+    if broken:
+        sys.exit("Broken internal links:\n  " + "\n  ".join(sorted(set(broken))))
 
 
 _BUILT = None
@@ -431,5 +716,25 @@ def pages_built_at() -> str:
     return _BUILT
 
 
-if __name__ == "__main__":
+def main() -> None:
+    global WEB_HOST, ANDROID_PACKAGE
+    parser = argparse.ArgumentParser(description="Build the UPNG ICT Services web app into web/dist/.")
+    parser.add_argument("--web-host", default="", help="domain the site is served from, for example ict.example.ac.pg: "
+                        "adds og:url, sitemap.xml and robots.txt")
+    parser.add_argument("--android-cert-sha256", action="append", default=[], metavar="FINGERPRINT",
+                        help="SHA-256 signing certificate fingerprint (AA:BB:...) for .well-known/assetlinks.json; repeatable")
+    parser.add_argument("--android-package", default=ANDROID_PACKAGE, help="Android applicationId for App Links")
+    args = parser.parse_args()
+    WEB_HOST = args.web_host.removeprefix("https://").strip("/")
+    ANDROID_PACKAGE = args.android_package
+    for fp in args.android_cert_sha256:
+        if not re.fullmatch(r"([0-9A-Fa-f]{2}:){31}[0-9A-Fa-f]{2}", fp):
+            sys.exit(f"--android-cert-sha256 {fp!r}: expected 32 hex pairs separated by colons")
+        CERT_FINGERPRINTS.append(fp.upper())
+    if CERT_FINGERPRINTS and not WEB_HOST:
+        sys.exit("--android-cert-sha256 needs --web-host")
     build()
+
+
+if __name__ == "__main__":
+    main()

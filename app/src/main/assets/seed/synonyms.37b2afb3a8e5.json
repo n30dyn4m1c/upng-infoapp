@@ -1,0 +1,135 @@
+[
+ {
+  "id": "wifi",
+  "terms": [
+   "wifi",
+   "wi-fi",
+   "wi fi",
+   "wireless",
+   "internet",
+   "netwok",
+   "network",
+   "net",
+   "hotspot",
+   "hot spot",
+   "data",
+   "intanet",
+   "waifai",
+   "wai fai",
+   "lan"
+  ]
+ },
+ {
+  "id": "email",
+  "terms": [
+   "email",
+   "e-mail",
+   "e mail",
+   "gmail",
+   "gsuite",
+   "g suite",
+   "google mail",
+   "google",
+   "imel",
+   "emel",
+   "mail"
+  ]
+ },
+ {
+  "id": "password",
+  "terms": [
+   "password",
+   "passwords",
+   "paswod",
+   "pasword",
+   "paswad",
+   "passwod",
+   "pw",
+   "forgot password",
+   "reset password",
+   "locked out"
+  ]
+ },
+ {
+  "id": "uis",
+  "terms": [
+   "uis",
+   "usis",
+   "student portal",
+   "portal",
+   "erp",
+   "results",
+   "registration",
+   "register",
+   "rejista",
+   "course registration"
+  ]
+ },
+ {
+  "id": "moodle",
+  "terms": [
+   "moodle",
+   "mudol",
+   "mudel",
+   "elearning",
+   "e-learning",
+   "online class",
+   "online learning",
+   "lms"
+  ]
+ },
+ {
+  "id": "id-card",
+  "terms": [
+   "id",
+   "id card",
+   "idcard",
+   "student card",
+   "kard",
+   "card",
+   "lost card",
+   "student id card"
+  ]
+ },
+ {
+  "id": "repair",
+  "terms": [
+   "repair",
+   "repairs",
+   "fix",
+   "broken",
+   "bagarap",
+   "faulty",
+   "printer",
+   "projector",
+   "pc",
+   "computer",
+   "laptop"
+  ]
+ },
+ {
+  "id": "scam",
+  "terms": [
+   "scam",
+   "scams",
+   "hacked",
+   "hack",
+   "phishing",
+   "fake",
+   "giaman",
+   "stolen account"
+  ]
+ },
+ {
+  "id": "help",
+  "terms": [
+   "help",
+   "helpdesk",
+   "help desk",
+   "support",
+   "halivim",
+   "contact",
+   "report"
+  ]
+ }
+]

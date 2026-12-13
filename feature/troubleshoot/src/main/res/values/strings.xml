@@ -1,0 +1,21 @@
+<resources>
+    <string name="ts_list_title">Fix a problem step by step</string>
+    <string name="ts_list_intro">Answer a few quick questions. Most problems can be fixed in a minute, and if not, you\'ll have everything the ICT Division needs. Works without a connection.</string>
+    <string name="ts_list_empty">No step-by-step fixes yet</string>
+    <string name="ts_step_of">Question %1$d</string>
+    <string name="ts_previous">Previous question</string>
+    <string name="ts_restart">Start again</string>
+    <string name="ts_not_found_title">Fix not found</string>
+    <string name="ts_not_found_message">It may have been removed or renamed in a content update.</string>
+    <string name="ts_resolved_title">Here\'s your fix</string>
+    <string name="ts_resolved_body">This guide has the steps for your answers.</string>
+    <string name="ts_open_guide">Open the guide</string>
+    <string name="ts_solved_question">Did this solve your problem?</string>
+    <string name="ts_solved_yes">Yes</string>
+    <string name="ts_solved_no">No, I still need help</string>
+    <string name="ts_solved_thanks">Great, glad it\'s fixed. Your answer is kept only on this phone.</string>
+    <string name="ts_stuck_title">Let\'s get you help</string>
+    <string name="ts_stuck_body">The ICT Division can help with this. Prepare a help request: your answers are added for you, so you don\'t have to explain everything again.</string>
+    <string name="ts_prepare_request">Prepare a help request</string>
+    <string name="ts_your_answers">Your answers</string>
+</resources>

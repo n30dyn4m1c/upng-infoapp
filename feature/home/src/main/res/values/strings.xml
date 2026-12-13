@@ -20,4 +20,27 @@
     <string name="home_status_updated">Information updated %1$s</string>
     <string name="home_surveys_open">%1$d survey(s) open</string>
     <string name="home_surveys_cta">Have your say</string>
+    <string name="home_fix_step_by_step">Fix a problem step by step</string>
+    <string name="home_fix_step_by_step_summary">Wi-Fi, logins and lost ID cards</string>
+    <string name="status_title">Service status</string>
+    <string name="status_headline_problem">Problem reported: %1$s</string>
+    <string name="status_headline_ok">No problems reported</string>
+    <string name="status_headline_unknown">Service status not published yet</string>
+    <string name="status_detail_problem">Tap to see what\'s affected and what you can do.</string>
+    <string name="status_detail_ok">Your campus systems were working when last checked.</string>
+    <string name="status_detail_unknown">Check UPNG Announcements for outages. Tap for your systems.</string>
+    <string name="status_live">Checked %1$s</string>
+    <string name="status_cached">Cached · Last checked %1$s</string>
+    <string name="status_bundled">Bundled status — connect to refresh</string>
+    <string name="status_bundled_only">Bundled status built into the app</string>
+    <string name="status_operational">Working</string>
+    <string name="status_degraded">Slow or partly down</string>
+    <string name="status_outage">Down</string>
+    <string name="status_maintenance">Maintenance</string>
+    <string name="status_unknown">Not reported</string>
+    <string name="status_updated">Updated %1$s</string>
+    <string name="status_stale">This was reported a few days ago and may already be fixed.</string>
+    <string name="status_open_guide">Open the guide</string>
+    <string name="status_open_notices">Official notices</string>
+    <string name="status_campus_note">Showing systems for your campus. Change your campus in Settings.</string>
 </resources>

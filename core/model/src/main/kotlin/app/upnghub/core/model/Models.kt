@@ -149,6 +149,8 @@ data class Contact(
     val note: String,
     val source: String?,
     val reviewedAt: LocalDate?,
+    /** The office that Prepare help request emails (the ICT Division). */
+    val escalation: Boolean = false,
 )
 
 /** A key date from an official notice, such as an application deadline. */
@@ -200,7 +202,7 @@ data class Survey(
         (opensAt == null || !now.isBefore(opensAt)) && (closesAt == null || now.isBefore(closesAt))
 }
 
-enum class SearchResultType { GUIDE, FAQ, LINK, TOPIC, CONTACT }
+enum class SearchResultType { GUIDE, FAQ, LINK, TOPIC, CONTACT, TROUBLESHOOTER }
 
 data class SearchResult(
     val type: SearchResultType,
