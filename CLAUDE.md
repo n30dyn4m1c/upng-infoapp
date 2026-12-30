@@ -32,3 +32,5 @@ Offline-first Android app and static web app that help University of Papua New G
 
 ## Docs
 README.md, docs/content.md (bundle format and editing), docs/official-app-redesign-proposal.md (design), docs/firebase-setup.md, brand-assets/README.md (crest usage rules)
+
+- [docs/DECISIONS.md](docs/DECISIONS.md): what Neo has decided. Read it before starting, and add an entry when Neo makes a decision.
